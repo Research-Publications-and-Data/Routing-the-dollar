@@ -276,6 +276,10 @@ def main():
         print("STATUS: ALL CHECKS PASSED")
     else:
         print("STATUS: SOME CHECKS FAILED — review above")
+    print("\nCOVERAGE NOTE: this harness mainly checks the gateway registry, coverage, concentration and")
+    print("SVB tier-share figures, plus a few event-study, correlation and yield-spread results and the")
+    print("presence of shipped files. It does not check the aggregate securities-held-outright (WSHOSHO)")
+    print("results of Section IV.A, the size measurements or the multi-chain tier shares (paper Appendix C).")
     print("=" * 70)
 
     return 1 if FAIL > 0 else 0
