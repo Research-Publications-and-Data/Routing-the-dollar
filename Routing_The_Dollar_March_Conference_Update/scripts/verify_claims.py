@@ -256,15 +256,28 @@ def main():
     try:
         ys = pd.read_csv(DATA_PROC / "yield_spread_robustness.csv")
         check("Yield-spread robustness CSV exists", len(ys) > 0, f"{len(ys)} rows")
-        fwd_lag1 = ys[(ys["lag"] == 1) & (ys["direction"] == "spread_to_growth")]
-        if len(fwd_lag1) > 0:
-            f_val = float(fwd_lag1.iloc[0]["F_stat"])
-            p_val = float(fwd_lag1.iloc[0]["p_value"])
-            check("Spread → growth significant at lag 1",
-                  p_val < 0.01,
-                  f"F={f_val:.2f}, p={p_val:.4f}")
+        if "spread_source" not in ys.columns:      # files written before the Compound rows existed
+            ys["spread_source"] = "aave_v3"
+
+        def f_at(source, direction, lag):
+            row = ys[(ys["spread_source"] == source) & (ys["direction"] == direction) & (ys["lag"] == lag)]
+            return (float(row.iloc[0]["F_stat"]), float(row.iloc[0]["p_value"])) if len(row) else None
+
+        fwd = f_at("aave_v3", "spread_to_growth", 1)
+        if fwd is not None:
+            check("Spread → growth significant at lag 1", fwd[1] < 0.01, f"F={fwd[0]:.2f}, p={fwd[1]:.4f}")
         else:
             skip("Spread → growth lag 1", "no lag-1 forward row found")
+        # The F values the paper prints (Section IV.A.1, "Yield spread channel" and its footnote): each must be the value computed here.
+        for label, source, direction, lag, printed in (
+                ("Aave spread → growth F at lag 1 is the printed 11.30", "aave_v3", "spread_to_growth", 1, 11.30),
+                ("Supply growth → Aave spread F at lag 2 is the printed 9.40", "aave_v3", "reverse", 2, 9.40),
+                ("Compound spread → growth F at lag 1 is the printed 8.61", "compound_v3", "spread_to_growth", 1, 8.61)):
+            got = f_at(source, direction, lag)
+            if got is None:
+                skip(label, "row not found in yield_spread_robustness.csv")
+            else:
+                check(label, abs(got[0] - printed) <= 0.05, f"F={got[0]:.2f} (printed {printed:.2f})")
     except FileNotFoundError:
         skip("Yield-spread Granger", "yield_spread_robustness.csv not found")
 
