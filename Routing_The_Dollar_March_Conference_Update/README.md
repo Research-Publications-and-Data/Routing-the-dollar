@@ -57,7 +57,8 @@ Routing_The_Dollar_March_Conference_Update/
 | `data/processed/quadrivariate_robustness.csv` | Johansen trace stats for baseline, +DTWEXBGS, +VIX |
 | `data/processed/quadrivariate_alpha.csv` | VECM alpha coefficients for quadrivariate systems |
 | `data/processed/quadrivariate_unit_roots.csv` | ADF unit root tests on all 5 series |
-| `data/processed/yield_spread_robustness.csv` | Granger F-stats at lags 1–4, both directions |
+| `data/processed/yield_spread_robustness.csv` | Granger F-stats at lags 1–4, both directions, for the Aave V3 and Compound V3 spreads |
+| `data/raw/compound_v3_usdc_daily.csv` | Daily Compound V3 USDC (Ethereum) rates from the DefiLlama yields API: apy, apy_base and supply_rate (the base lending rate, used for the Compound spread), February 2023 to February 2026 |
 
 ## Reproduction
 
@@ -111,7 +112,8 @@ python phase2_phase3_compute.py     # CLII robustness (no-freeze, PCA)
 
 # Sprint 5: Quadrivariate + yield-spread robustness
 python 16_quadrivariate_robustness.py      # DTWEXBGS + VIX quadrivariate Johansen
-python 17_yield_spread_robustness.py       # Compound yield-spread Granger causality
+python build_exhibit4_data.py              # Exhibit 4 weekly series: ten-token basket, percent change, 155 weeks
+python 17_yield_spread_robustness.py       # Yield-spread Granger causality, Aave V3 and Compound V3 spreads
 
 # Verification
 python verify_claims.py             # Verify paper statistics

@@ -53,3 +53,11 @@
 - Added Appendix J: eurodollar analogy development
 - 32 exhibit caption edits for accuracy
 - 27 exhibit images replaced with v2 versions
+
+## Yield-Spread Reproducibility
+
+- build_exhibit4_data.py builds Exhibit 4 from the ten-token package basket (Section III.C), the same total_supply column the cointegration tests use, in weekly percent change over the 155 weeks from 2023-02-15 to 2026-01-28. It had used the 18-token stablecoin_supply_extended series in log change, which gave lag-1 F = 10.36 where the manuscript prints 11.30; the verification line it printed (mean spread -0.24, r = -0.47, n = 155) now holds. The DefiLlama pool id in its header is corrected, and the script no longer requires a /home/user/Claude/handoff directory (set ROUTING_HANDOFF_DIR to mirror the figures there).
+- exhibit4_yield_spread_weekly.csv and exhibit4_spread_growth.csv are regenerated and now hold the same 155 weeks.
+- Added data/raw/compound_v3_usdc_daily.csv (DefiLlama yields API, Compound V3 USDC on Ethereum, base lending rate). The manifest already listed a Compound V3 USDC rate; no file shipped.
+- 17_yield_spread_robustness.py now reproduces what the revised manuscript prints: Aave lag-1 F = 11.30, reverse lag-2 F = 9.40, Compound lag-1 F = 8.61 (p = 0.004), correlation of the two spreads 0.76. The Compound values earlier versions of the paper printed (F = 17.70, Aave on the same window F = 14.42, r = 0.84) were not reproducible from any Compound series and are replaced in the revised manuscript. The March conference version shipped in this folder (Routing_the_Dollar_March_Conference_Update.docx and .pdf, paper_v25.md) is the earlier text and still prints them, and media/exhibit13_yield_spread.png still plots the earlier 18-token series; regenerate it with build_exhibit4_data.py to plot the ten-token series.
+- verify_claims.py checks those F values (within 0.05), not only p < 0.01.
