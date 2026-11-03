@@ -9,8 +9,6 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_RAW = ROOT / "data" / "raw"
 DATA_PROC = ROOT / "data" / "processed"
 
-sys.path.insert(0, str(ROOT / "config"))
-
 PASS = 0
 FAIL = 0
 SKIP = 0
@@ -158,26 +156,23 @@ def main():
 
     # --- FOMC events ---
     print("\n[FOMC Event Study]")
-    # Paper's FOMC claim refers to the 19 dates in config/settings.py
-    # The CSV may contain more events from extended analysis
+    # The manuscript's event study covers all 25 FOMC policy decisions in the primary sample
+    # (February 2023 through January 2026), and Table 5 reports their split: 7 dovish, 11 neutral,
+    # 7 hawkish. The labels ship in fomc_events.csv. The 19-date list in config/settings.py (5 dovish,
+    # 9 neutral, 5 hawkish) is the conference version's, not what the manuscript reports now.
     try:
-        sys.path.insert(0, str(ROOT / "config"))
-        from settings import FOMC_DATES
-        n = len(FOMC_DATES)
-        check("FOMC n = 19 events (config)", n == 19, f"got {n}")
-        classes = {}
-        for _, _, cls in FOMC_DATES:
-            classes[cls] = classes.get(cls, 0) + 1
-        check("FOMC: 5 dovish, 9 neutral, 5 hawkish",
-              classes.get("dovish", 0) == 5 and classes.get("neutral", 0) == 9
-              and classes.get("hawkish", 0) == 5,
-              f"got {classes}")
-    except ImportError:
-        try:
-            fomc = pd.read_csv(DATA_PROC / "fomc_events.csv")
-            check("FOMC events CSV exists", len(fomc) > 0, f"{len(fomc)} rows")
-        except FileNotFoundError:
-            skip("FOMC events", "neither config nor CSV found")
+        fomc = pd.read_csv(DATA_PROC / "fomc_events.csv")
+        check("FOMC n = 25 events (fomc_events.csv)", len(fomc) == 25, f"got {len(fomc)}")
+        if "classification" in fomc.columns:
+            classes = fomc["classification"].value_counts().to_dict()
+            check("FOMC: 7 dovish, 11 neutral, 7 hawkish (Table 5)",
+                  classes.get("dovish", 0) == 7 and classes.get("neutral", 0) == 11
+                  and classes.get("hawkish", 0) == 7,
+                  f"got {classes}")
+        else:
+            skip("FOMC class split", f"no classification column; columns: {list(fomc.columns)}")
+    except FileNotFoundError:
+        skip("FOMC events", "fomc_events.csv not found")
 
     # --- Rolling correlation, MBS holdings vs supply (Exhibit 6) ---
     # WSHOMCB is FRED's Securities Held Outright: Mortgage-Backed Securities, the Federal Reserve's
