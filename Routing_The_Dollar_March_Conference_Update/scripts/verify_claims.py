@@ -129,43 +129,32 @@ def main():
     except FileNotFoundError:
         skip("Tier 1 share", "shares file not found")
 
-    # --- Zero tier changes (no-freeze) ---
+    # --- CLII no-freeze robustness ---
+    # The shipped clii_nofreeze_robustness.csv carries a Robinhood row (0.75, 0.50, 0.85, 0.90, 0.75)
+    # that differs from the Table B2 row the paper prints (0.90, 0.55, 0.65, 0.85, 0.75); the other
+    # rows match. On Table B2 the no-freeze reweighting (freeze weight 0, remaining weights rescaled)
+    # moves Robinhood from 0.7475 to 0.7719, above the Tier 1 cutoff of 0.75, so one entity changes
+    # tier, as the manuscript reports. A zero-change check on the CSV therefore tests a claim the
+    # manuscript does not make.
     print("\n[CLII No-Freeze Robustness]")
-    try:
-        nf = pd.read_csv(DATA_PROC / "clii_nofreeze_robustness.csv")
-        tc_col = [c for c in nf.columns if "tier_changed" in c.lower() or "tier_change" in c.lower()]
-        if tc_col:
-            n_changes = nf[tc_col[0]].sum()
-            check("Zero tier changes (no-freeze)", n_changes == 0, f"got {n_changes} changes")
-        else:
-            # Check if baseline and nofreeze tiers match
-            if "baseline_tier" in nf.columns and "nofreeze_tier" in nf.columns:
-                n_changes = (nf["baseline_tier"] != nf["nofreeze_tier"]).sum()
-                check("Zero tier changes (no-freeze)", n_changes == 0, f"got {n_changes} changes")
-            else:
-                skip("Zero tier changes", f"columns: {list(nf.columns)}")
-    except FileNotFoundError:
-        skip("Zero tier changes", "clii_nofreeze_robustness.csv not found")
+    skip("No-freeze reweighting on the printed Table B2 scores",
+         "the shipped CSV's Robinhood row differs from Table B2's; on Table B2 Robinhood moves into Tier 1")
 
-    # --- Cointegration / Johansen ---
+    # --- Cointegration (the file's presence only) ---
+    # The trace pin that used to sit here (30.68) never executed: vecm_reconciliation.json has no
+    # trace_stat key, so the branch always fell through to the presence check below. 30.68 is the
+    # baseline statistic in quadrivariate_robustness.csv. The paper prints it as the published
+    # statistic and puts it at p = 0.13 under an estimation-free null, while its conditional null puts
+    # the same system at p = 0.036 to 0.043, so no check pins the value here.
     print("\n[Cointegration]")
     try:
         with open(DATA_PROC / "vecm_reconciliation.json") as f:
             vecm = json.load(f)
-        # The key structure varies; look for trace stat in various locations
-        trace = (vecm.get("johansen", {}).get("trace_stat")
-                 or vecm.get("trace_stat")
-                 or vecm.get("specification", {}).get("trace_stat") if isinstance(vecm.get("specification"), dict) else None)
-        if trace is not None:
-            check("Johansen trace ~30.68", abs(float(trace) - 30.68) < 5,
-                  f"got {trace}")
-        else:
-            # Just verify the file exists and has cointegration info
-            has_coint = any(k for k in vecm.keys() if "cointegrat" in k.lower() or "beta" in k.lower())
-            check("VECM reconciliation has cointegration data", has_coint,
-                  f"keys: {list(vecm.keys())[:6]}")
+        has_coint = any(k for k in vecm.keys() if "cointegrat" in k.lower() or "beta" in k.lower())
+        check("VECM reconciliation has cointegration data", has_coint,
+              f"keys: {list(vecm.keys())[:6]}")
     except FileNotFoundError:
-        skip("Johansen trace", "vecm_reconciliation.json not found")
+        skip("VECM reconciliation", "vecm_reconciliation.json not found")
 
     # --- FOMC events ---
     print("\n[FOMC Event Study]")
@@ -190,21 +179,26 @@ def main():
         except FileNotFoundError:
             skip("FOMC events", "neither config nor CSV found")
 
-    # --- r = -0.94 ---
-    print("\n[Headline Correlation]")
+    # --- Rolling correlation, MBS holdings vs supply (Exhibit 6) ---
+    # WSHOMCB is FRED's Securities Held Outright: Mortgage-Backed Securities, the Federal Reserve's
+    # mortgage-backed-securities holdings, not total assets. The manuscript reports that the 180-day
+    # rolling correlation of this series with supply averages -0.94 after the September 2024 rate cut
+    # (Exhibit 6); the check requires the mean to round to that figure.
+    print("\n[Rolling Correlation (Exhibit 6)]")
     try:
         unified = pd.read_csv(DATA_PROC / "unified_extended_dataset.csv",
                               index_col=0, parse_dates=True)
         weekly = unified[["total_supply", "WSHOMCB"]].resample("W-WED").last().dropna()
-        primary = weekly["2023-02-01":"2026-01-31"]
-        if len(primary) > 10:
-            r = primary["total_supply"].corr(primary["WSHOMCB"])
-            check("r = -0.94 (Fed assets vs supply)", abs(r - (-0.94)) < 0.05,
-                  f"got r = {r:.4f} (n={len(primary)})")
+        r180 = weekly["total_supply"].rolling(180 // 7).corr(weekly["WSHOMCB"])
+        after_cut = r180["2024-09-18":].dropna()
+        if len(after_cut) > 10:
+            r = after_cut.mean()
+            check("MBS holdings (WSHOMCB) vs supply: 180-day rolling r averages -0.94 after the Sept 2024 cut",
+                  abs(r - (-0.94)) < 0.005, f"got r = {r:.4f} (n={len(after_cut)} weeks)")
         else:
-            skip("r = -0.94", f"only {len(primary)} weeks in primary window")
+            skip("Rolling correlation after the Sept 2024 cut", f"only {len(after_cut)} weeks after the cut")
     except FileNotFoundError:
-        skip("r = -0.94", "unified_extended_dataset.csv not found")
+        skip("Rolling correlation after the Sept 2024 cut", "unified_extended_dataset.csv not found")
 
     # --- Placebo ---
     print("\n[Placebo Analysis]")
@@ -235,18 +229,20 @@ def main():
         # Baseline should be cointegrated
         base_row = qr[qr["system"] == "baseline"]
         if len(base_row) > 0:
-            check("Baseline rank >= 1",
+            check("Baseline (MBS series) rank >= 1 at the asymptotic critical value",
                   int(base_row.iloc[0]["rank"]) >= 1,
                   f"rank={base_row.iloc[0]['rank']}")
-        # VIX system should survive
-        vix_row = qr[qr["system"].str.contains("VIX", case=False, na=False)]
-        if len(vix_row) > 0:
-            check("+ VIXCLS survives (rank >= 1)",
-                  bool(vix_row.iloc[0].get("survives", False)),
-                  f"rank={vix_row.iloc[0]['rank']}, "
-                  f"trace={vix_row.iloc[0].get('trace_r0', '?')}")
     except FileNotFoundError:
         skip("Quadrivariate robustness", "quadrivariate_robustness.csv not found")
+    # The CSV's survives flag compares trace statistics with asymptotic critical values on the earlier
+    # drafts' mortgage-backed-securities systems (scripts/16_quadrivariate_robustness.py builds them
+    # from WSHOMCB). The manuscript replaced those verdicts: for the VIX system on securities held
+    # outright, under a conditional critical value re-derived for the system, the rank is not
+    # preserved (Exhibit 20). A pass on the flag therefore tests a claim the manuscript withdraws.
+    # The producer for Exhibit 20 is not in this package.
+    skip("VIX four-variable system rank verdict",
+         "the shipped flag compares a trace statistic with the asymptotic critical value on the earlier drafts' "
+         "MBS system; the paper's verdict is on securities held outright and its producer is not in this package")
 
     try:
         qa = pd.read_csv(DATA_PROC / "quadrivariate_alpha.csv")
