@@ -3,11 +3,12 @@
 Expected inputs (drop into data/raw/):
   data/raw/dtb3_daily.csv           — columns: date, DTB3
   data/raw/aave_v3_usdc_daily.csv   — columns: date, supply_rate
+  data/processed/unified_extended_dataset.csv  (total_supply of the ten-token package basket; ships with the package)
 
 Data sourcing:
   DTB3: FRED download → https://fred.stlouisfed.org/series/DTB3 → CSV
   Aave V3 USDC rate: DefiLlama yields API →
-    https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f063d
+    https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501
     (Aave V3 Ethereum USDC pool; average hourly snapshots to daily)
 
 Processing:
@@ -15,8 +16,10 @@ Processing:
   2. Load Aave V3 rate (daily)
   3. Compute spread = DTB3 - aave_rate (both in percentage points)
   4. Resample to weekly (Wednesday) to match cointegration sample
-  5. Load stablecoin_supply_extended.csv, compute weekly log-difference
-  6. Align on date, trim to Feb 2023 – Jan 2026 (T = 155 weeks)
+  5. Load the weekly (Wednesday) total supply of the ten-token package basket (Section III.C), the same
+     total_supply column the cointegration tests use
+  6. Align spread and supply on date and take the percent change in supply within the aligned weeks (the first
+     aligned week has no predecessor and drops); sample Feb 2023 – Jan 2026 (T = 155 weeks)
   7. Verify: print mean spread, correlation, n
   8. Generate chart using exact layout from layout preview
 
@@ -33,6 +36,7 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 from pathlib import Path
 import sys
+import os
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -42,10 +46,10 @@ MEDIA = BASE / 'media'
 DATA_RAW = BASE / 'data' / 'raw'
 DATA_PROC = BASE / 'data' / 'processed'
 
-HANDOFF = Path('/home/user/Claude/handoff')
-HF_MEDIA = HANDOFF / 'media'
-HF_EXHI = HANDOFF / 'exhibits'
-for d in [MEDIA, HF_MEDIA, HF_EXHI, DATA_PROC]:
+# Optional mirror of the figures: set ROUTING_HANDOFF_DIR to also write them under that directory.
+HANDOFF = Path(os.environ['ROUTING_HANDOFF_DIR']) if os.environ.get('ROUTING_HANDOFF_DIR') else None
+OUT_DIRS = [MEDIA] + ([HANDOFF / 'media', HANDOFF / 'exhibits'] if HANDOFF else [])
+for d in OUT_DIRS + [DATA_PROC]:
     d.mkdir(parents=True, exist_ok=True)
 
 # ── Colors ───────────────────────────────────────────────────
@@ -55,7 +59,7 @@ GREEN = '#339933'
 
 
 def save_all(fig, name):
-    for d in [MEDIA, HF_MEDIA, HF_EXHI]:
+    for d in OUT_DIRS:
         fig.savefig(d / name, dpi=300, bbox_inches='tight', facecolor='white')
         print(f'  Saved: {d / name}')
     plt.close(fig)
@@ -93,8 +97,8 @@ def load_aave_rate():
     if not path.exists():
         print(f"  ERROR: {path} not found.")
         print(f"  Source: DefiLlama yields API")
-        print(f"  Pool ID: aa70268e-4b52-42bf-a116-608b370f063d")
-        print(f"  URL: https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f063d")
+        print(f"  Pool ID: aa70268e-4b52-42bf-a116-608b370f9501")
+        print(f"  URL: https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501")
         print(f"  Save as CSV with columns: date, supply_rate")
         return None
 
@@ -111,17 +115,17 @@ def load_aave_rate():
     return df
 
 
-def load_supply_growth():
-    """Load stablecoin supply and compute weekly log-difference growth."""
-    path = DATA_RAW / 'stablecoin_supply_extended.csv'
+def load_weekly_supply():
+    """Weekly (Wednesday) total supply of the ten-token package basket (Section III.C): the columns are labelled USDT, USDC, DAI,
+    BUSD, TUSD, FDUSD, PYUSD, USDe, USDS and USD0; in the package DAI holds TerraUSD, TUSD holds Dai and TrueUSD is omitted.
+    This is the total_supply column of the cointegration dataset."""
+    path = DATA_PROC / 'unified_extended_dataset.csv'
     df = pd.read_csv(path, index_col=0, parse_dates=True)
     supply = df['total_supply'].dropna()
     weekly = supply.resample('W-WED').last().dropna()
     weekly = weekly['2023-02-01':'2026-01-31']
-    growth = np.log(weekly).diff() * 100  # percent log-diff
-    growth = growth.dropna()
-    print(f"  Supply growth: {len(growth)} weekly obs")
-    return growth
+    print(f"  Weekly supply: {len(weekly)} obs")
+    return weekly
 
 
 def generate_chart(spread_weekly, growth, output_name='exhibit13_yield_spread.png'):
@@ -205,7 +209,7 @@ def main():
     # Load inputs
     dtb3 = load_dtb3()
     aave = load_aave_rate()
-    growth = load_supply_growth()
+    supply = load_weekly_supply()
 
     if dtb3 is None or aave is None:
         print("\n  MISSING INPUT DATA. Cannot generate from real data.")
@@ -215,7 +219,7 @@ def main():
         print("\n  To get DTB3:")
         print("    https://fred.stlouisfed.org/series/DTB3 -> Download CSV")
         print("\n  To get Aave V3 USDC rate:")
-        print("    https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f063d")
+        print("    https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501")
         print("    Or use DefiLlama API to pull daily yield snapshots.")
         sys.exit(1)
 
@@ -232,14 +236,14 @@ def main():
     spread_weekly = spread_daily.resample('W-WED').last()
     spread_weekly = spread_weekly['2023-02-01':'2026-01-31'].dropna()
 
-    # Align with growth on shared dates
+    # Align spread and weekly supply on shared dates, then take the percent change in supply within the aligned
+    # weeks: the first aligned week has no predecessor and drops, which leaves the paper's 155 weeks.
     aligned = pd.DataFrame({
         'spread': spread_weekly,
-        'growth': growth
+        'supply': supply
     }).dropna()
-
-    # Trim to 155 weeks
-    aligned = aligned.iloc[:155]
+    aligned['growth'] = aligned['supply'].pct_change() * 100
+    aligned = aligned.dropna()[['spread', 'growth']]
     n = len(aligned)
 
     # Verification
@@ -260,6 +264,9 @@ def main():
     # Save processed data
     aligned.to_csv(DATA_PROC / 'exhibit4_spread_growth.csv')
     print(f"  Saved: {DATA_PROC / 'exhibit4_spread_growth.csv'}")
+    # 17_yield_spread_robustness.py reads the same weeks under the column name supply_growth
+    aligned.rename(columns={'growth': 'supply_growth'}).to_csv(DATA_PROC / 'exhibit4_yield_spread_weekly.csv')
+    print(f"  Saved: {DATA_PROC / 'exhibit4_yield_spread_weekly.csv'}")
 
     # Decide output filename based on verification
     mean_ok = abs(mean_spread - (-0.24)) < 0.1
