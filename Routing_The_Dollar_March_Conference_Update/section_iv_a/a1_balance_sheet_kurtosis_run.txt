@@ -1,0 +1,6 @@
+weekly panel T = 157, 2023-02-01 to 2026-01-28; excess kurtosis of weekly log changes:
+  WALCL    total assets                   41.5952
+  WSHOSHO  securities held outright        0.0238
+  WSHOMCB  mortgage-backed securities      0.0441
+wrote a1_balance_sheet_kurtosis.json
+EXIT=0
