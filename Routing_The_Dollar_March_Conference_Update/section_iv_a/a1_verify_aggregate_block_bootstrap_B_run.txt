@@ -1,0 +1,15 @@
+inputs: the package's data files; WALCL column present in raw = True
+T=157
+
+### the aggregate under three null designs (seed 8675309)
+null design                          trace    cv95       p       MC 95 pct CI
+Gaussian RW, supply moments          46.01   44.21  0.0315   [0.0271, 0.0359]
+i.i.d. resample of supply diffs      46.01   44.07  0.0267   [0.0226, 0.0307]
+BLOCK bootstrap, mean 8 weeks        46.01   44.01  0.0318   [0.0274, 0.0363]
+
+### placebo under the BLOCK design
+BTC market cap                       28.11   43.45  0.7750
+ETH market cap                       31.50   42.89  0.5302
+wrote a1_verify_aggregate_block_bootstrap_B.json
+[a1_v50_run_corrected] mode=B corrected_frames=[2588]
+EXIT=0

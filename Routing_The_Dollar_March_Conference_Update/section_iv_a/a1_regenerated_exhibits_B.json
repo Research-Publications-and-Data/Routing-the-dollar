@@ -1,0 +1,9 @@
+{
+  "roots_outside_unit_circle": 2,
+  "max_abs_root": 1.0047837704339229,
+  "T": 157,
+  "irf_point_outside_own_band": "0/45",
+  "fevd_policy_share_26w": 2.18,
+  "persistence_psi_52": 0.2858,
+  "persistence_psi_520": 1.6875
+}

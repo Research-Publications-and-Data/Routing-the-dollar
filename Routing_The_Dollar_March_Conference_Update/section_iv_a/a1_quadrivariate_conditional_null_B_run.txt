@@ -1,0 +1,31 @@
+============================================================================================================
+A1 FOUR-VARIABLE SYSTEMS UNDER A CONDITIONAL NULL (size 0.05 by construction at any dimension)
+============================================================================================================
+T = 157; balance-sheet series = securities held outright (WSHOSHO); lag 8; 2500 draws per cell; seed 90210
+The conditional critical value is re-derived FOR EACH SYSTEM. The published exercise
+compared every four-variable statistic to a single asymptotic cv95 of 47.85, which is why
+adding almost anything appeared to 'preserve rank': the statistic grows with dimension and
+the yardstick did not.
+
+  system                                LB p   trace  cond cv  asym cv       p       MC 95 pct CI  verdict
+  baseline trivariate                  0.357   46.01    43.19    29.80  0.0232   [0.0173, 0.0291]  rank 1
+
+  --- Exhibit 20: competing macro variables ------------------------------------------------------------
+  + SOFR                               0.397   79.97    72.20    47.85  0.0116   [0.0074, 0.0158]  rank 1  [published: 49.76 > 47.85]
+  + DTWEXBGS                           0.133   70.55    68.72    47.85  0.0352   [0.0280, 0.0424]  rank 1  [published: 60.26 > 47.85]
+  + VIXCLS                             0.344   76.48    77.29    47.85  0.0608   [0.0514, 0.0702]  rank 0  [published: 55.05 > 47.85]
+  + DFF                                0.365   78.61    73.55    47.85  0.0172   [0.0121, 0.0223]  rank 1  [published: 46.57 < 47.85]
+  + DGS10                              0.407   64.75    65.44    47.85  0.0584   [0.0492, 0.0676]  rank 0  [published: 43.56 < 47.85]
+
+  --- Appendix D: crypto-cycle controls -----------------------------------------------------------------
+  + log BTC                            0.322   61.81    63.21    47.85  0.0736   [0.0634, 0.0838]  rank 0  [published: 56.91 > 47.85]
+  + log ETH                            0.368   56.81    68.28    47.85  0.4068   [0.3875, 0.4261]  rank 0  [published: 47.67 < 47.85]
+
+  3 of 7 four-variable systems reject under the conditional null.
+  Every one of them clears the asymptotic cv95 of 47.85 on trace alone, which is what the
+  published exercise reported; the conditional critical values show how much of that was
+  the dimension of the system rather than the strength of the relationship.
+
+wrote a1_quadrivariate_conditional_null_B.json
+[a1_v50_run_corrected] mode=B corrected_frames=[2588]
+EXIT=0

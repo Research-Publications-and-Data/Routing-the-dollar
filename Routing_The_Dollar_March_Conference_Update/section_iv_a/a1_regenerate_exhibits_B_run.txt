@@ -1,0 +1,7 @@
+headline system: T=157, lag 8, roots outside unit circle = 2, max |root| = 1.0048
+exhibit 1: 500 recursive replications; point outside its own band 0/45
+exhibit 2: policy share at 26 weeks = 2.2 percent
+exhibit 3: psi(52)=0.286, psi(520)=1.687
+wrote exhibit01.png, exhibit02.png, exhibit03.png, exhibit20.png
+[a1_v50_run_corrected] mode=B corrected_frames=[2588]
+EXIT=0

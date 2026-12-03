@@ -1,0 +1,47 @@
+T=157  (package inputs read from its data files; WALCL from the cache beside this script)
+
+balance-sheet variable           null                 lag   trace    cv95       p   size  verdict
+all securities held outright     asymptotic             8   46.01   29.80    n/a   0.717  REJECT
+all securities held outright     asymptotic            10   54.08   29.80    n/a   0.875  REJECT
+all securities held outright     simulate-all-3         8   46.01   35.61  0.0050  0.350  REJECT
+all securities held outright     simulate-all-3        10   54.08   36.94  0.0005  0.475  REJECT
+all securities held outright     conditional-gauss      8   46.01   43.67  0.0250  0.050  REJECT
+all securities held outright     conditional-gauss     10   54.08   46.06  0.0060  0.050  REJECT
+all securities held outright     conditional-block      8   46.01   43.79  0.0285  0.050  REJECT
+all securities held outright     conditional-block     10   54.08   45.65  0.0070  0.050  REJECT
+Treasuries held outright         asymptotic             8   41.48   29.80    n/a   0.208  REJECT
+Treasuries held outright         asymptotic            10   54.51   29.80    n/a   0.967  REJECT
+Treasuries held outright         simulate-all-3         8   41.48   34.72  0.0105  0.100  REJECT
+Treasuries held outright         simulate-all-3        10   54.51   37.62  0.0010  0.400  REJECT
+Treasuries held outright         conditional-gauss      8   41.48   36.70  0.0110  0.050  REJECT
+Treasuries held outright         conditional-gauss     10   54.51   47.33  0.0050  0.050  REJECT
+Treasuries held outright         conditional-block      8   41.48   38.12  0.0235  0.050  REJECT
+Treasuries held outright         conditional-block     10   54.51   47.26  0.0095  0.050  REJECT
+MBS held outright                asymptotic             8   30.67   29.80    n/a   0.025  REJECT
+MBS held outright                asymptotic            10   38.48   29.80    n/a   0.317  REJECT
+MBS held outright                simulate-all-3         8   30.67   35.45  0.1460  0.008  no
+MBS held outright                simulate-all-3        10   38.48   37.18  0.0405  0.100  REJECT
+MBS held outright                conditional-gauss      8   30.67   29.74  0.0395  0.050  REJECT
+MBS held outright                conditional-gauss     10   38.48   38.33  0.0480  0.050  REJECT
+MBS held outright                conditional-block      8   30.67   30.70  0.0510  0.050  no
+MBS held outright                conditional-block     10   38.48   40.63  0.0810  0.050  no
+total assets                     asymptotic             8   62.73   29.80    n/a   1.000  REJECT
+total assets                     asymptotic            10   68.30   29.80    n/a   1.000  REJECT
+total assets                     simulate-all-3         8   62.73   35.27  0.0000  1.000  REJECT
+total assets                     simulate-all-3        10   68.30   36.70  0.0005  1.000  REJECT
+total assets                     conditional-gauss      8   62.73   66.33  0.1520  0.050  no
+total assets                     conditional-gauss     10   68.30   72.88  0.1640  0.050  no
+total assets                     conditional-block      8   62.73   67.05  0.1510  0.050  no
+total assets                     conditional-block     10   68.30   72.25  0.1250  0.050  no
+
+SUMMARY: 25 of 32 specifications reject.
+  Of the 19 cells whose test size is in [0.02, 0.10], 13 reject.
+  Of the 13 cells whose size is OUTSIDE that band, 12 reject.
+
+  reject rate by variable, VALID cells only:
+    all securities held outright     4 of 4
+    Treasuries held outright         5 of 5
+    MBS held outright                4 of 6
+    total assets                     0 of 4
+[a1_v50_run_corrected] mode=B corrected_frames=[2588]
+EXIT=0
