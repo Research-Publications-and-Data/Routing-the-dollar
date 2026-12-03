@@ -15,7 +15,8 @@ Usage: python3 -I a1_v50_run_corrected.py <MODE> <producer.py> [producer args]
 Detection: any DataFrame read through pandas.read_csv whose columns include DAI_mcap, TUSD_mcap,
 FDUSD_mcap and total_supply (the 10-token schema). The 18-token file has no TUSD_mcap and is untouched.
 The count of corrected frames is printed to stderr; a corrected-basket run that reports [] corrected
-nothing and must not be used.
+nothing and must not be used. The wrapper sets A1_BASKET=<MODE> in the environment, and the producers in
+this folder name a MODE B output with a _B suffix (for example a1_multiverse_B.json).
 
 INPUT. data/defillama_stablecoin7_trueusd_2026-10-19.json, a byte copy of
 https://stablecoins.llama.fi/stablecoincharts/all?stablecoin=7 retrieved 2026-10-19.
@@ -60,6 +61,7 @@ def read_csv(*a, **k):
 
 
 pd.read_csv = read_csv
+os.environ["A1_BASKET"] = MODE
 try:
     runpy.run_path(script, run_name="__main__")
 finally:

@@ -116,7 +116,7 @@ def main():
     ap.add_argument("--ns", type=int, default=2000, help="draws per lag-grid and regime cell")
     ap.add_argument("--ns-headline", type=int, default=6000, help="draws for the two lag-8 cells")
     ap.add_argument("--seed", type=int, default=20261009)
-    ap.add_argument("--basket", choices=("package", "B"), default="package",
+    ap.add_argument("--basket", choices=("package", "B"), default="B" if os.environ.get("A1_BASKET") == "B" else "package",
                     help="B: the corrected basket, run under a1_v50_run_corrected.py B (pins its control at 46.01)")
     a = ap.parse_args()
     global HEADLINE_TRACE, OUT
