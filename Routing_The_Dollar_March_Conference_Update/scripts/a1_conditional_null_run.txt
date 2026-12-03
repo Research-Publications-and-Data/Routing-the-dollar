@@ -1,0 +1,44 @@
+========================================================================================================
+A1 UNDER A CONDITIONAL RANDOMISATION NULL (size 0.05 by construction)
+========================================================================================================
+Two independent seeds are run for every headline cell. 'REJECTS' requires the Monte Carlo
+confidence interval to sit ENTIRELY below 0.05; a point estimate under 0.05 whose interval
+straddles it is reported as 'marginal', because that is what it is.
+
+  cell                                      T   trace    cv95       p       MC 95 pct CI  verdict
+  -- seed 31415 ------------------------------------------------------------------------------
+  MBS holdings, stablecoin supply         157   30.68   29.81  0.0383   [0.0335, 0.0432]  REJECTS
+  MBS holdings, BTC market cap (placebo)  157   20.71   29.48  0.3570   [0.3449, 0.3691]  does not reject
+  MBS holdings, ETH market cap (placebo)  157   20.41   29.44  0.3923   [0.3800, 0.4047]  does not reject
+  -- seed 999983 ------------------------------------------------------------------------------
+  MBS holdings, stablecoin supply         157   30.68   30.08  0.0427   [0.0376, 0.0478]  REJECTS
+  MBS holdings, BTC market cap (placebo)  157   20.71   29.74  0.3663   [0.3541, 0.3785]  does not reject
+  MBS holdings, ETH market cap (placebo)  157   20.41   29.65  0.3848   [0.3725, 0.3971]  does not reject
+
+  -- null design sensitivity for the drawn series, seed 20260825 ------------------------------
+  MBS holdings, Gaussian RW, supply moments  157   30.68   29.77  0.0372   [0.0324, 0.0420]  REJECTS
+  MBS holdings, i.i.d. resample of supply diffs  157   30.68   29.81  0.0380   [0.0332, 0.0428]  REJECTS
+  MBS holdings, block bootstrap, mean 8 weeks  157   30.68   31.25  0.0577   [0.0518, 0.0636]  does not reject
+
+  -- balance-sheet series: which one can be conditioned on? ----------------------------------
+  WSHOMCB (programmatic, cap-driven runoff)  157   30.68   29.81  0.0410   [0.0349, 0.0471]  REJECTS
+  WALCL (includes 2023 emergency lending)  157   61.56   66.95  0.1915   [0.1793, 0.2037]  does not reject
+     WALCL's conditional cv95 (67.0) EXCEEDS its own observed trace (61.6):
+     an unrelated random walk routinely out-scores the real dependent series against it.
+
+  -- lag grid, MBS holdings ------------------------------------------------------------------
+  lag 4 (Ljung-Box 0.011, INADEQUATE)     157   24.88   30.81  0.2625   [0.2489, 0.2761]  does not reject
+  lag 6 (Ljung-Box 0.095, adequate)       157   23.58   30.50  0.2908   [0.2767, 0.3048]  does not reject
+  lag 8 (Ljung-Box 0.171, adequate)       157   30.68   29.52  0.0362   [0.0305, 0.0420]  REJECTS
+  lag 10 (Ljung-Box 0.118, adequate)      157   40.03   38.52  0.0360   [0.0302, 0.0418]  REJECTS
+  lag 12 (Ljung-Box 0.171, adequate)      157   32.92   40.24  0.2117   [0.1991, 0.2244]  does not reject
+
+  -- regime split at the first FOMC cut, 2024-09-18 ------------------------------------------
+  tightening                               85   45.38   45.44  0.0505   [0.0437, 0.0573]  does not reject
+  easing                                   72   37.75   37.66  0.0493   [0.0425, 0.0560]  marginal
+     The published pattern (strong in QT, absent in easing) does NOT survive and reverses.
+     Both subsamples are marginal and indistinguishable from each other. The published
+     contrast came from reading subsample statistics against a FULL-SAMPLE critical value.
+
+wrote a1_conditional_null.json
+EXIT=0
