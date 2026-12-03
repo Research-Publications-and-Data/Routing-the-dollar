@@ -1,0 +1,160 @@
+  DTWEXBGS: package copy ends 2025-01-31 (109 rows); re-fetched copy ends 2026-08-21 (5174 rows)
+  VIXCLS: package copy ends 2025-01-31 (109 rows); re-fetched copy ends 2026-08-21 (9257 rows)
+
+========================================================================================
+A1 ROBUSTNESS BATTERY RE-ESTIMATED ON FED TOTAL ASSETS (WALCL)
+========================================================================================
+sample: 157 weeks, 2023-02-01 to 2026-01-28; lag 8 held fixed at the published lag; 2000 simulations per estimation-free null; seed 20260825
+
+========================================================================================
+PART 1. EXHIBIT 20: QUADRIVARIATE ROBUSTNESS TO COMPETING MACRO VARIABLES
+========================================================================================
+Published (asymptotic cv95 47.85): baseline 30.68 / 29.80; +SOFR 49.76; +DTWEXBGS 60.26;
++VIX 55.05; +DFF 46.57 (borderline); +DGS10 43.56 (fails).
+
+  --- PUBLISHED log MBS, log RRP ---
+  system                                T    LB p    trace   EFcv95  sized p  asym cv95  asym size  verdict
+  baseline trivariate                 157   0.171    30.68    35.23   0.1250      29.80     0.1520  rank 0
+  + SOFR                              157   0.430    47.29    59.75   0.2970      47.85     0.2820  rank 0
+  + DTWEXBGS                          157   0.176    60.43    60.98   0.0535      47.85     0.3085  rank 0
+  + VIXCLS                            157   0.246    57.35    60.35   0.0900      47.85     0.3075  rank 0
+  + DFF                               157   0.273    45.42    59.20   0.3700      47.85     0.2750  rank 0
+  + DGS10                             157   0.117    57.76    60.34   0.0695      47.85     0.2835  rank 0
+
+  --- CORRECTED log WALCL, RRP lvl ---
+  system                                T    LB p    trace   EFcv95  sized p  asym cv95  asym size  verdict
+  baseline trivariate                 157   0.643    51.60    35.47   0.0020      29.80     0.1500  rank 1
+  + SOFR                              157   0.650    63.88    60.20   0.0330      47.85     0.2805  rank 1
+  + DTWEXBGS                          157   0.365    68.03    60.44   0.0110      47.85     0.2960  rank 1
+  + VIXCLS                            157   0.587    77.03    59.88   0.0015      47.85     0.2880  rank 1
+  + DFF                               157   0.740    61.12    59.81   0.0395      47.85     0.2930  rank 1
+  + DGS10                             157   0.511    80.12    59.98   0.0005      47.85     0.2840  rank 1
+
+  Published baseline reproduces: trace 30.68 against the published 30.68 -> PASS
+  The 'asym size' column is the measured size of the nominal 5 percent asymptotic test on
+  each system's own null. Every published Exhibit 20 verdict was read against cv95 47.85.
+
+========================================================================================
+PART 2. APPENDIX D: CRYPTO-CYCLE CONTROLS ADDED TO THE SYSTEM
+========================================================================================
+Published: + log BTC trace 56.91 against cv95 47.85 at lag 8, passing 4 of 5 lags
+(6, 8, 10, 12); + log ETH rank 0 at lag 8, missing by 0.18 (47.67 against 47.85),
+passing at 10 and 12 only.
+
+  --- PUBLISHED log MBS, log RRP ---
+  system                                T    LB p    trace   EFcv95  sized p  asym cv95  asym size  verdict
+  + log BTC                           157   0.200    56.91    60.27   0.0875      47.85     0.3025  rank 0
+  + log ETH                           157   0.228    47.67    60.35   0.3040      47.85     0.2975  rank 0
+    lag grid, sized p by lag:
+      + log BTC: lag4 p=0.132   lag6 p=0.162   lag8 p=0.083   lag10 p=0.047*  lag12 p=0.279    -> 1 of 5 lags reject
+      + log ETH: lag4 p=0.404   lag6 p=0.427   lag8 p=0.310   lag10 p=0.201   lag12 p=0.371    -> 0 of 5 lags reject
+
+  --- CORRECTED log WALCL, RRP lvl ---
+  system                                T    LB p    trace   EFcv95  sized p  asym cv95  asym size  verdict
+  + log BTC                           157   0.720    69.65    60.07   0.0095      47.85     0.3090  rank 1
+  + log ETH                           157   0.786    62.89    60.07   0.0325      47.85     0.2770  rank 1
+    lag grid, sized p by lag:
+      + log BTC: lag4 p=0.024*  lag6 p=0.015*  lag8 p=0.013*  lag10 p=0.021*  lag12 p=0.011*   -> 5 of 5 lags reject
+      + log ETH: lag4 p=0.407   lag6 p=0.613   lag8 p=0.035*  lag10 p=0.013*  lag12 p=0.030*   -> 3 of 5 lags reject
+
+
+========================================================================================
+PART 3. DOLLAR-SPECIFICITY PLACEBO: BTC AND ETH IN PLACE OF STABLECOIN SUPPLY
+========================================================================================
+This is the test that makes the headline interpretable. The manuscript's claim is that
+Bitcoin and Ethereum do NOT cointegrate with the Fed variables at any of 5 lags, so the
+relationship is specific to dollar-denominated stablecoins rather than a shared trend
+between the Fed balance sheet and crypto generally. Published: 0 of 5 lags for each.
+
+The two corrections are CROSSED against the three dependent series rather than applied
+together, because a placebo that fails under only one of them localises the cause and a
+placebo that fails under both does not. The stablecoin arm is the positive control: a
+falsification means nothing unless the real system rejects on the SAME null.
+
+  balance sheet  ON RRP   dependent         LB p    trace   EFcv95  sized p  verdict
+  MBS (published) log      supply (control)   0.171    30.68    35.51   0.1405  rank 0
+  MBS (published) log      BTC market cap   0.063    20.71    35.03   0.6015  rank 0
+  MBS (published) log      ETH market cap   0.098    20.41    35.30   0.6135  rank 0
+  MBS (published) levels   supply (control)   0.327    41.67    35.85   0.0180  rank 1
+  MBS (published) levels   BTC market cap   0.206    23.96    35.09   0.3965  rank 0
+  MBS (published) levels   ETH market cap   0.143    27.06    34.97   0.2585  rank 0
+
+  WALCL (corrected) log      supply (control)   0.231    61.56    35.03   0.0000  rank 1
+  WALCL (corrected) log      BTC market cap   0.171    52.93    35.54   0.0000  rank 1
+  WALCL (corrected) log      ETH market cap   0.126    60.19    35.48   0.0000  rank 1
+  WALCL (corrected) levels   supply (control)   0.643    51.60    35.41   0.0005  rank 1
+  WALCL (corrected) levels   BTC market cap   0.882    53.77    35.20   0.0005  rank 1
+  WALCL (corrected) levels   ETH market cap   0.741    53.49    34.93   0.0005  rank 1
+
+  LOCALISATION
+    placebo holds with MBS and log ON RRP      : YES
+    placebo holds with MBS and ON RRP levels   : YES
+    placebo holds with WALCL and ON RRP levels : NO
+
+    The ON RRP transform leaves the placebo intact. The BALANCE-SHEET VARIABLE is what
+    breaks it: on Fed TOTAL ASSETS, Bitcoin and Ethereum cointegrate with the Fed
+    variables as strongly as stablecoin supply does. The correction that raises the
+    headline trace statistic is the same correction that removes the evidence that the
+    relationship is dollar-specific. Both cannot be claimed at once.
+
+========================================================================================
+PART 3b. IS THE PLACEBO FAILURE ROBUST, OR AN ARTIFACT OF LAG OR OF MARCH 2023?
+========================================================================================
+Two ways a single-lag placebo failure could be an artifact: it holds at other lags, or it
+is driven by the March 2023 bank-failure episode, when WALCL jumped about $0.30tn in one
+week on BTFP and discount-window lending while Bitcoin rallied. WSHOMCB has no such jump.
+
+  across lags, corrected spec (log WALCL, ON RRP levels), sized p:
+    dependent                lag4        lag6        lag8       lag10       lag12
+    supply (control)       0.169       0.429       0.002*      0.000*      0.003*
+    BTC market cap         0.072       0.009*      0.000*      0.003*      0.000*
+    ETH market cap         0.595       0.273       0.000*      0.002*      0.001*
+
+  WALCL largest weekly jump +0.297tn on 2023-03-15; WSHOMCB largest +0.000tn
+  dropping the bank-failure window, lag 8:
+    window                              T                  supply                     BTC                     ETH
+    full sample                       157     trace 51.6 p=0.000*     trace 53.8 p=0.000*     trace 53.5 p=0.000*
+    from 2023-05, drops BTFP          144     trace 40.6 p=0.018*      trace 36.5 p=0.050      trace 33.9 p=0.077
+    from 2023-08                      131     trace 51.8 p=0.000*     trace 40.6 p=0.018*     trace 43.8 p=0.008*
+
+  A placebo failure that survives both checks is a property of the variable, not of a lag
+  choice or of one episode.
+
+========================================================================================
+PART 4. PER-ISSUER SYSTEMS: USDT AND USDC SEPARATELY
+========================================================================================
+Published: 'Both USDT and USDC individually cointegrate with Fed variables at
+complementary lag structures (USDT at lags 10, 12; USDC at lags 4, 6).'
+
+  --- PUBLISHED log MBS, log RRP ---
+    USDT (T=157): lag4 p=0.603   lag6 p=0.618   lag8 p=0.642   lag10 p=0.090   lag12 p=0.123    -> 0 of 5 lags reject
+    USDC (T=157): lag4 p=0.031*  lag6 p=0.003*  lag8 p=0.602   lag10 p=0.293   lag12 p=0.260    -> 2 of 5 lags reject
+
+  --- CORRECTED log WALCL, RRP lvl ---
+    USDT (T=157): lag4 p=0.348   lag6 p=0.119   lag8 p=0.000*  lag10 p=0.000*  lag12 p=0.001*   -> 3 of 5 lags reject
+    USDC (T=157): lag4 p=0.002*  lag6 p=0.005*  lag8 p=0.001*  lag10 p=0.004*  lag12 p=0.007*   -> 5 of 5 lags reject
+
+
+========================================================================================
+PART 5. QT-SUBSAMPLE DOLLAR-STRENGTH AND RISK-APPETITE SYSTEMS
+========================================================================================
+Published: 'Both controls also preserve rank in the QT subsample (DTWEXBGS trace = 63.35;
+VIX trace = 51.29; cv95 = 47.85).' Split at the first FOMC cut, 2024-09-18.
+
+  --- PUBLISHED log MBS, log RRP, QT subsample T=85 ---
+  system                                T    LB p    trace   EFcv95  sized p  asym cv95  asym size  verdict
+  baseline trivariate                  85   0.688    45.38    43.39   0.0340      29.80     0.3715  rank 1
+  + DTWEXBGS                           85   0.463    68.56    78.88   0.1655      47.85     0.7420  rank 0
+  + VIXCLS                             85   0.489    63.00    80.30   0.2940      47.85     0.7660  rank 0
+
+  --- CORRECTED log WALCL, RRP lvl, QT subsample T=85 ---
+  system                                T    LB p    trace   EFcv95  sized p  asym cv95  asym size  verdict
+  baseline trivariate                  85   0.263    53.30    41.88   0.0025      29.80     0.3510  rank 1
+  + DTWEXBGS                           85   0.167    80.54    76.70   0.0295      47.85     0.7820  rank 1
+  + VIXCLS                             85   0.326    72.55    80.07   0.1160      47.85     0.7585  rank 0
+
+  Critical values in the subsample are LARGER than in the full sample because T is
+  smaller. The published numbers were read against the same 47.85 used at T=157.
+
+wrote a1_walcl_robustness.json
+EXIT=0

@@ -1,0 +1,291 @@
+
+==============================================================================
+A1 SECTION IV.A RE-ESTIMATION ON FED TOTAL ASSETS (WALCL)
+==============================================================================
+sample: 157 weeks, 2023-02-01 to 2026-01-28
+  WSHOMCB (published, MBS holdings) $2.02T to $2.62T
+  WALCL   (corrected, total assets) $6.54T to $8.73T
+  ON RRP  $2,304bn to $1.103bn (log range 7.64)
+  log correlation of the two balance-sheet series: +0.9736
+
+==============================================================================
+PART 0. POSITIVE CONTROL: does the PUBLISHED pipeline reproduce its own committed output?
+==============================================================================
+The control target is the replication package's own committed reconciliation file
+data/processed/vecm_reconciliation.json, NOT the manuscript's rendering of it. Those
+two disagree, and Part 0b measures the disagreement rather than absorbing it.
+
+control target                 reproduced    committed   verdict
+AIC lag = 8                             8            8   PASS
+k_ar_diff = 7                           7            7   PASS
+T_effective = 149                     149          149   PASS
+trace = 30.68 (paper)               30.68        30.68   PASS
+asym cv95 = 29.80 (paper)            29.8         29.8   PASS
+max-eig = 23.71 (paper)             23.71        23.71   PASS
+max-eig cv95 = 21.13 (paper)        21.13        21.13   PASS
+beta[WSHOMCB]                         1.0          1.0   PASS
+alpha[WSHOMCB]                   0.002713     0.002713   PASS
+alpha SE[WSHOMCB]                0.000434     0.000434   PASS
+alpha t[WSHOMCB]                    6.256        6.256   PASS
+beta[RRPONTSYD]                 -0.108235    -0.108235   PASS
+alpha[RRPONTSYD]                -0.153319    -0.153319   PASS
+alpha SE[RRPONTSYD]              0.134708     0.134708   PASS
+alpha t[RRPONTSYD]                 -1.138       -1.138   PASS
+beta[total_supply]              -0.626819    -0.626819   PASS
+alpha[total_supply]             -0.003547    -0.003547   PASS
+alpha SE[total_supply]           0.002232     0.002232   PASS
+alpha t[total_supply]              -1.589       -1.589   PASS
+
+  POSITIVE CONTROL: PASS, the published pipeline reproduces exactly on this machine
+
+==============================================================================
+PART 0b. MANUSCRIPT TABLE 3 AGAINST THE PACKAGE'S OWN COMMITTED OUTPUT
+==============================================================================
+Found by the Part 0 control, independent of the WSHOMCB defect: the manuscript's
+Table 3 ON RRP row does not match what the replication package's own pipeline produced.
+
+  row            quantity   manuscript      package   reproduced   status
+  WSHOMCB        alpha           0.003     0.002713     0.002713   agrees at printed precision
+  WSHOMCB        SE             0.0004     0.000434     0.000434   agrees at printed precision
+  WSHOMCB        t               6.256        6.256      6.25575   agrees at printed precision
+  RRPONTSYD      alpha          -0.157    -0.153319    -0.153319   DRIFT
+  RRPONTSYD      SE             0.1347     0.134708     0.134708   agrees at printed precision
+  RRPONTSYD      t              -1.166       -1.138    -1.138161   DRIFT
+  total_supply   alpha          -0.004    -0.003547    -0.003547   agrees at printed precision
+  total_supply   SE             0.0022     0.002232     0.002232   agrees at printed precision
+  total_supply   t              -1.589       -1.589    -1.589196   agrees at printed precision
+
+  2 manuscript cell(s) drift from the package output that produced them.
+  Consequence for the prose: the manuscript's 'approximately 52 times faster' derives
+  from the drifted pair (52x); the package values give 56.5x.
+  This cycle supersedes Table 3 entirely, so these cells are replaced rather than patched.
+
+==============================================================================
+PART 1. UNIT ROOTS ON THE NEWLY ENTERED SERIES
+==============================================================================
+The paper asserts all principal series are I(1) by joint ADF and KPSS. That claim was
+made for log WSHOMCB and log ON RRP. It must be re-made for log WALCL and, because the
+transform changed, for ON RRP in LEVELS.
+
+series                                      ADF lvl p  ADF dif p  KPSS lvl p   verdict
+log WALCL (new balance-sheet variable)         0.6236     0.0000      0.0100      I(1)
+log WSHOMCB (published, for comparison)        0.9914     0.0000      0.0100      I(1)
+ON RRP LEVELS (new transform)                  0.3925     0.0016      0.0100      I(1)
+log ON RRP (published, for comparison)         0.9536     0.0000      0.0100      I(1)
+log total supply                               0.9616     0.0248      0.0100      I(1)
+
+
+  ADF on differences uses a fixed 4 lags, not autolag='AIC'. On this sample AIC selects
+  12 to 13 lags on a 156-observation differenced series and then fails to reject a unit
+  root in the DIFFERENCE of both balance-sheet series (log WALCL p=0.62, log WSHOMCB
+  p=0.19). That is an artifact of the lag rule, not evidence of I(2): at 1 or 4 lags both
+  reject at p<0.0001 and KPSS on the differences fails to reject stationarity. The
+  package's own 02_cointegration.py uses autolag='AIC', so the package's committed ADF
+  battery does not in fact support the manuscript's 'all principal series are I(1)'
+  sentence for the balance-sheet series, even though the claim itself is correct.
+  KPSS p-values are reported at the statsmodels table bound; 0.01 means 'at or below'.
+
+==============================================================================
+PART 2. JOHANSEN ACROSS SPECIFICATIONS AND LAGS, SIZED ON THE ESTIMATION-FREE NULL
+==============================================================================
+AIC lag selection on the levels VAR (maxlags=8), per specification:
+  PUBLISHED   log MBS,   log RRP   AIC lag = 8
+  var only    log WALCL, log RRP   AIC lag = 2
+  transf only log MBS,   RRP lvl   AIC lag = 5
+  CORRECTED   log WALCL, RRP lvl   AIC lag = 2
+
+specification                     lag    LB p  adeq    trace   EFcv95       p   maxeig   EFcv95       p
+PUBLISHED   log MBS,   log RRP      2   0.000    no    21.95    31.35   0.342    18.18    22.13   0.150
+PUBLISHED   log MBS,   log RRP      3   0.000    no    19.97    30.95   0.491    16.18    21.82   0.257
+PUBLISHED   log MBS,   log RRP      4   0.011    no    24.88    32.08   0.260    19.21    22.73   0.138
+PUBLISHED   log MBS,   log RRP      6   0.095   YES    23.58    33.53   0.338    17.09    23.55   0.256
+PUBLISHED   log MBS,   log RRP      8   0.171   YES    30.68    35.29   0.131    23.71    25.23   0.071
+PUBLISHED   log MBS,   log RRP     10   0.118   YES    40.03    36.38   0.019    28.39    25.19   0.023
+PUBLISHED   log MBS,   log RRP     12   0.171   YES    32.92    39.16   0.154    21.28    27.30   0.209
+PUBLISHED   log MBS,   log RRP     14   0.981   YES    23.42    41.92   0.677    11.59    29.32   0.889
+var only    log WALCL, log RRP      2   0.013    no    28.79    30.22   0.073    18.50    21.23   0.114
+var only    log WALCL, log RRP      3   0.008    no    25.43    31.13   0.182    15.42    22.10   0.306
+var only    log WALCL, log RRP      4   0.009    no    26.21    31.09   0.162    14.86    22.43   0.371
+var only    log WALCL, log RRP      6   0.092   YES    21.93    33.71   0.450    13.47    23.94   0.532
+var only    log WALCL, log RRP      8   0.231   YES    61.56    34.87   0.000    43.73    25.02   0.000
+var only    log WALCL, log RRP     10   0.346   YES    67.33    37.65   0.000    40.81    26.66   0.001
+var only    log WALCL, log RRP     12   0.863   YES    51.31    39.98   0.005    29.15    27.73   0.034
+var only    log WALCL, log RRP     14   0.731   YES    32.58    41.67   0.236    17.60    29.59   0.472
+transf only log MBS,   RRP lvl      2   0.000    no    56.93    29.88   0.000    40.47    21.25   0.000
+transf only log MBS,   RRP lvl      3   0.000    no    47.12    31.51   0.000    36.31    22.47   0.000
+transf only log MBS,   RRP lvl      4   0.054   YES    47.51    32.17   0.001    31.09    22.70   0.003
+transf only log MBS,   RRP lvl      6   0.228   YES    42.52    33.48   0.005    24.79    23.78   0.036
+transf only log MBS,   RRP lvl      8   0.327   YES    41.67    35.77   0.013    28.01    24.70   0.018
+transf only log MBS,   RRP lvl     10   0.245   YES    50.57    37.36   0.002    37.78    26.42   0.001
+transf only log MBS,   RRP lvl     12   0.081   YES    38.98    39.58   0.057    29.30    27.45   0.032
+transf only log MBS,   RRP lvl     14   0.908   YES    39.77    42.36   0.082    28.22    29.34   0.070
+CORRECTED   log WALCL, RRP lvl      2   0.080   YES    45.08    29.83   0.001    20.08    21.44   0.081
+CORRECTED   log WALCL, RRP lvl      3   0.784   YES    30.36    30.92   0.061    14.09    22.10   0.420
+CORRECTED   log WALCL, RRP lvl      4   0.839   YES    27.33    31.96   0.149    13.26    22.44   0.520
+CORRECTED   log WALCL, RRP lvl      6   0.832   YES    22.34    32.64   0.450    11.59    23.20   0.720
+CORRECTED   log WALCL, RRP lvl      8   0.643   YES    51.60    35.21   0.001    35.95    24.49   0.001
+CORRECTED   log WALCL, RRP lvl     10   0.827   YES    56.25    37.15   0.001    37.64    26.37   0.002
+CORRECTED   log WALCL, RRP lvl     12   0.984   YES    53.25    39.33   0.003    31.35    27.51   0.018
+CORRECTED   log WALCL, RRP lvl     14   0.988   YES    47.09    42.07   0.019    23.34    29.25   0.173
+
+  'adeq' is the worst-equation Ljung-Box p at lag 10 on the VECM residuals, gate p > 0.05.
+  Sized p-values use the estimation-free null; asymptotic critical values are not used.
+
+==============================================================================
+PART 3. HEADLINE SYSTEM: VECM ON THE CORRECTED SPECIFICATION
+==============================================================================
+Lag held at 8, the lag the PUBLISHED specification selected by AIC. Information criteria
+re-select to 2 (BIC, HQIC) or 3 (AIC) on the corrected system (AIC at maxlags=8 gives 2). Re-selecting would change the variable and the lag at once, and the change in
+the statistic could then not be attributed to either. Lag 8 is the minimal pair. The lag
+profile in Part 2 reports what happens at every other lag, including the ones that fail.
+
+specification: log WALCL, ON RRP in levels, log total supply.  T = 157 weeks, AIC lag = 8 (k_ar_diff = 7)
+  trace(r=0)         51.60   EF cv95  34.94   sized p 0.0003   (asymptotic cv95 29.80)
+  max-eig(r=0)       35.95   EF cv95  24.43   sized p 0.0010   (asymptotic cv95 21.13)
+  trace(r<=1)        15.65   asymptotic cv95 15.49  ->  rank = 1
+  measured SIZE of the asymptotic 5 percent trace test on this null: 0.1578
+
+  VECM, no deterministic (as published pipeline estimated)
+    beta (normalised on log WALCL) = [1.0, +0.000053, -0.5935]
+      the ON RRP element is per $bn of the facility, not per log point, because
+      ON RRP now enters in levels; a $100bn drain moves the equilibrium by 0.0053 log points of WALCL.
+    variable                         alpha         SE        t         p
+    WALCL (Fed total assets)     -0.004599   0.000479   -9.596    0.0000***
+    RRPONTSYD (ON RRP, $bn)     -35.750989   9.937494   -3.598    0.0003***
+    total_supply                 -0.000345   0.001600   -0.216    0.8293
+    worst-equation Ljung-Box p (lag 10): 0.6434  ->  adequate
+
+  VECM, restricted constant (as the trace test specifies)
+    beta (normalised on log WALCL) = [1.0, -0.000094, +0.3082]
+      the ON RRP element is per $bn of the facility, not per log point, because
+      ON RRP now enters in levels; a $100bn drain moves the equilibrium by 0.0094 log points of WALCL.
+    variable                         alpha         SE        t         p
+    WALCL (Fed total assets)      0.020952   0.002181    9.608    0.0000***
+    RRPONTSYD (ON RRP, $bn)     173.816803  44.960432    3.866    0.0001***
+    total_supply                 -0.000225   0.007285   -0.031    0.9754
+    worst-equation Ljung-Box p (lag 10): 0.5971  ->  adequate
+
+  published, for the side-by-side the manuscript needs:
+    beta = [1.0, -0.108, -0.627]   (both elements per log point)
+    alpha[WSHOMCB (MBS holdings)  ] = +0.002713  t = 6.256  p = 0.0000
+    alpha[RRPONTSYD (log)         ] = -0.153319  t = -1.138  p = 0.2551
+    alpha[total_supply            ] = -0.003547  t = -1.589  p = 0.1120
+
+==============================================================================
+PART 4. JOHANSEN (1995) WEAK EXOGENEITY LR TEST ON THE CORRECTED SYSTEM
+==============================================================================
+  S-matrix reconstruction control: max eigenvalue difference 1.42e-15  (PASS);  T_eff = 149
+  restriction                               LR  df          p   verdict
+  alpha[WALCL (Fed total assets)   ] = 0    0.6413   1   0.423228   fail to reject: weakly exogenous
+  alpha[RRPONTSYD (ON RRP, levels) ] = 0    1.3993   1   0.236835   fail to reject: weakly exogenous
+  alpha[total_supply               ] = 0    2.6352   1   0.104518   fail to reject: weakly exogenous
+
+==============================================================================
+PART 5. FORECAST ERROR VARIANCE DECOMPOSITION (Exhibit 2)
+==============================================================================
+Cholesky ordering matches the published exhibit: balance sheet, ON RRP, supply.
+
+   horizon   Fed->supply  RRP->supply  own->supply    policy total
+         1          0.3%         0.4%        99.3%            0.7%
+         4          0.2%         1.5%        98.3%            1.7%
+         8          0.3%         2.1%        97.6%            2.4%
+        12          0.3%         3.1%        96.6%            3.4%
+        26          0.3%         4.4%        95.2%            4.8%
+
+  published claim at 26 weeks: Fed and ON RRP innovations jointly account for 13.9 percent.
+  re-estimated on WALCL:       4.8 percent.
+
+==============================================================================
+PART 6. IRF BOOTSTRAP CONFIDENCE BANDS (Exhibit 1), RECURSIVE SCHEME
+==============================================================================
+The published scheme (scripts/10_irf_bootstrap.py) sets boot_y = fittedvalues + resampled
+residuals. fittedvalues are one-step-ahead LEVELS predictions, so that path never
+propagates a resampled shock through the system's own dynamics and the resampled series
+is not a draw from the fitted process. Both schemes are run here and scored by the one
+property a bootstrap band must have: it must contain its own point estimate.
+
+  scheme                              reps    point outside its own 90 pct band
+  published: fitted + resampled noise   500                                20/45
+  recursive (used here)                500                                 0/45
+
+  Recursive 90 percent bands on the SUPPLY response, by shock source and horizon:
+  shock                  h      point         lo         hi  excludes zero
+  Fed total assets       4   -0.33693   -1.38007    0.64657  no
+  Fed total assets       8   -0.44706   -2.17395    1.17904  no
+  Fed total assets      13   -0.59957   -2.75553    1.43116  no
+  Fed total assets      26   -0.67912   -3.06323    1.82530  no
+  ON RRP                 4   -0.00005   -0.00013    0.00002  no
+  ON RRP                 8   -0.00011   -0.00023    0.00001  no
+  ON RRP                13   -0.00015   -0.00032    0.00001  no
+  ON RRP                26   -0.00018   -0.00039    0.00003  no
+  supply                 4    2.46159    1.85729    2.87437  YES
+  supply                 8    3.19832    2.20215    3.88074  YES
+  supply                13    3.88787    2.21731    4.85800  YES
+  supply                26    4.35594    1.91145    6.22776  YES
+
+  8 of 8 cross-variable supply responses are insignificant at 90 percent, which is
+  the manuscript's own reading: the equilibrium evidence is carried by the cointegration
+  and the FEVD, not by individual impulse responses.
+
+==============================================================================
+PART 7. PERSISTENCE PROFILE AND HALF-LIFE (Exhibit 3)
+==============================================================================
+Pesaran and Shin (1996): psi(h) = beta' C(h) Sigma beta / beta' Sigma beta, where C(h)
+are the level-VAR moving-average matrices. For a rank-1 system beta'C(h) -> 0, so a
+correctly specified profile starts at 1 and decays to 0. Whether it does is a
+SPECIFICATION TEST, not a formatting detail, and it is the first thing checked here.
+
+  system                          roots >1  max|root|   psi(26)   psi(52)   psi(520)   half-life
+  PUBLISHED log MBS, log RRP             3     1.0228     0.525    -0.229  27337.860     3 weeks
+  CORRECTED log WALCL, RRP lvl           0     1.0000     3.161     2.447      0.007   178 weeks
+
+  READ THIS BEFORE QUOTING A HALF-LIFE.
+  The PUBLISHED system is EXPLOSIVE: 3 companion roots lie outside the
+  unit circle (largest 1.0228), so its profile does not decay, it DIVERGES: psi(520) = 27,338.
+  Its published 'half-life of approximately 5 weeks' is the first downcrossing of 0.5 in an
+  oscillation that runs from -0.258 to 1.036 inside the first year and then diverges.
+  A first downcrossing of a divergent oscillation is not a half-life, and a smoothing
+  window applied to it does not make it one.
+
+  The CORRECTED system is STABLE: 0 roots outside the unit circle. Its profile is a
+  genuine persistence profile and does converge to zero (psi(520) = 0.007), but slowly:
+  it rises to 3.21 before turning over and first falls below 0.5 at h = 178 weeks.
+  178 weeks EXCEEDS THE 157-WEEK SAMPLE, so it is an extrapolation of the fitted
+  dynamics rather than a duration the data resolve. The defensible claim is that
+  equilibrium adjustment is slow, not that it takes a specific number of weeks.
+
+==============================================================================
+PART 8. BIVARIATE ENGLE-GRANGER AND LEVEL CORRELATIONS
+==============================================================================
+  Engle-Granger, supply on WSHOMCB (published)    tau =  -2.922   p = 0.1298   -> borderline / fails
+  Engle-Granger, supply on WALCL (corrected)      tau =  -1.115   p = 0.8787   -> borderline / fails
+
+  Level correlations with total supply (the manuscript quotes r = -0.94 for the
+  balance-sheet series and calls it the strongest pairwise relationship):
+    WSHOMCB (published)    r = -0.9472
+    WALCL (corrected)      r = -0.8760
+    ON RRP levels          r = -0.7400
+
+==============================================================================
+PART 9. REGIME DEPENDENCE ON THE CORRECTED SPECIFICATION
+==============================================================================
+Split at the first FOMC rate cut, 2024-09-18. The manuscript says it splits 'at September
+2024 (the first rate cut)' and reports T=83 and T=74; those sizes correspond to a split at
+2024-09-04, two weeks BEFORE the cut. The cut date gives 85 and 72. Both are reported.
+
+  regime       spec                                T  lag    trace   EFcv95       p
+  tighten cut  PUBLISHED log MBS, log RRP         85    8    45.38    42.37   0.028
+  tighten cut  CORRECTED log WALCL, RRP lvl       85    8    53.30    42.51   0.004
+  easing cut   PUBLISHED log MBS, log RRP         72    8    37.75    47.56   0.221
+  easing cut   CORRECTED log WALCL, RRP lvl       72    8    33.23    47.02   0.362
+  tighten pub  PUBLISHED log MBS, log RRP         83    8    44.31    43.69   0.044
+  tighten pub  CORRECTED log WALCL, RRP lvl       83    8    52.57    42.89   0.006
+  easing pub   PUBLISHED log MBS, log RRP         74    8    45.21    45.70   0.059
+  easing pub   CORRECTED log WALCL, RRP lvl       74    8    40.74    46.34   0.117
+
+  Published, on asymptotic critical values: tightening trace 48.18, easing 17.71.
+  Regime critical values are LARGER than the full-sample ones because T is smaller,
+  which is exactly the finite-sample effect the asymptotic test misses.
+
+wrote a1_walcl_reestimation.json
+EXIT=0

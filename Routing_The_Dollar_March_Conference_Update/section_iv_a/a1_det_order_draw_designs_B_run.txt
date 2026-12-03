@@ -1,0 +1,10 @@
+det0 observed trace 46.01 (46.01 means corrected basket)
+{"det": -1, "drift": true, "start_at_ls0": false, "trace": 36.4991832536824, "cv95": 47.92833104568955, "p": 0.4211666666666667, "se": 0.006374235974550931, "draws": 6000, "seed": 20261010}
+{"det": -1, "drift": false, "start_at_ls0": false, "trace": 36.4991832536824, "cv95": 42.3760167457976, "p": 0.171, "se": 0.004860709824706676, "draws": 6000, "seed": 20261010}
+{"det": -1, "drift": true, "start_at_ls0": true, "trace": 36.4991832536824, "cv95": 44.96102718299706, "p": 0.3145, "se": 0.005994299375239779, "draws": 6000, "seed": 20261010}
+{"det": -1, "drift": false, "start_at_ls0": true, "trace": 36.4991832536824, "cv95": 36.90083569356966, "p": 0.056, "se": 0.002968276716660134, "draws": 6000, "seed": 20261010}
+{"det": 1, "drift": true, "start_at_ls0": false, "trace": 26.235367069659514, "cv95": 31.228638094290847, "p": 0.1545, "se": 0.004666007393907558, "draws": 6000, "seed": 20261011}
+{"det": 1, "drift": true, "start_at_ls0": true, "trace": 26.235367069659514, "cv95": 31.22863809428991, "p": 0.1545, "se": 0.004666007393907558, "draws": 6000, "seed": 20261011}
+wrote a1_det_order_draw_designs_B.json
+[a1_v50_run_corrected] mode=B corrected_frames=[2588]
+EXIT=0
