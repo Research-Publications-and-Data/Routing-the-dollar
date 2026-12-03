@@ -26,6 +26,9 @@ python3 robustness_variants.py                                                # 
 python3 a1_balance_sheet_kurtosis.py
 python3 a1_walcl_core_reestimation.py
 python3 a1_walcl_robustness_reestimation.py
+python3 a1_money_market_granger.py
+python3 a1_gregory_hansen.py
+python3 a1_null_calibration.py --draws 200                                    # also the default 15-draw screen
 python3 -I a1_v50_run_corrected.py B weakexog_vs_exclusion.py .. . weak_exogeneity_B.json   # corrected basket
 python3 -I a1_v50_run_corrected.py B a1_v48_onrrp_levels_null.py --basket B
 python3 -I a1_v50_run_corrected.py B a1_quadrivariate_conditional_null.py
@@ -56,6 +59,9 @@ with the BLAS build in the same way.
 | `a1_walcl_reestimation.json` | `a1_walcl_core_reestimation.py`, package basket | the bivariate Engle-Granger tests (tau -2.92, p 0.13; tau -1.12, p 0.88) and the mortgage-backed-securities system's largest companion root (1.0228). Read its retraction note: its sized p-values on WALCL and ON RRP levels systems are void, and the section prints none of them |
 | `a1_walcl_robustness.json` | `a1_walcl_robustness_reestimation.py`, package basket | the March 2023 weekly jump in total assets (0.297 trillion); the same retraction note applies |
 | `a1_balance_sheet_kurtosis.json` | `a1_balance_sheet_kurtosis.py` | excess kurtosis of weekly log changes: total assets 41.6, securities held outright 0.02 |
+| `a1_money_market_granger.json` | `a1_money_market_granger.py` | the money-market Granger tests: ON RRP to supply at lag 2 (F 3.91, p 0.022), supply to ON RRP at lag 5 (F 4.13, p 0.002), on weekly first differences of the daily series |
+| `a1_gregory_hansen.json` | `a1_gregory_hansen.py` | the Gregory-Hansen break test, C/S model, ADF* -4.28 (critical values are tabulated in Gregory and Hansen 1996 by model and number of regressors, here 2) |
+| `a1_null_calibration_200draws.json` | `a1_null_calibration.py --draws 200` | the simulate-all-three null's measured size on the ON RRP levels cells (up to 1.00), and its calibration on every other cell |
 | `yield_spread_variants.json` | `robustness_variants.py` | the growth regression (coefficient -0.164, t -4.96, interaction p 0.84) and the spread's ADF (p 0.053 on 156 weeks, 0.049 on 155) |
 | `../scripts/a1_conditional_null.json` | `../scripts/a1_conditional_null.py`, package basket | the mortgage-backed-securities sub-portfolio: validity check 0.038, placebos 0.36 and 0.39, seeds and lags 0.036 to 0.043, block design 0.058, regime split 0.051 and 0.049 |
 | `../data/processed/yield_spread_correlation.json` | `../scripts/17_yield_spread_robustness.py` | the correlation of the Aave and Compound spreads (r = 0.76) |

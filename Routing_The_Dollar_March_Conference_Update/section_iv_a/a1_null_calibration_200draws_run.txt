@@ -1,0 +1,19 @@
+A1 NULL CALIBRATION: false-rejection rate against an independent synthetic third series
+A correctly sized 5 percent test rejects about 1 draw in 20. Above 3 of 15 the p-values
+from that specification are void in BOTH directions.
+
+sample          T specification               exc kurt  false rej   size  verdict
+2023-02-01    157 log WSHOMCB, log ON RRP         0.04   3 of 200   0.01  CALIBRATED
+2023-02-01    157 log WALCL, log ON RRP          41.60 200 of 200   1.00  MISCALIBRATED
+2023-02-01    157 log WALCL, ON RRP LEVELS       41.60 200 of 200   1.00  MISCALIBRATED
+2023-04-05    148 log WSHOMCB, log ON RRP        -0.05   3 of 200   0.01  CALIBRATED
+2023-04-05    148 log WALCL, log ON RRP           2.08  26 of 200   0.13  CALIBRATED
+2023-04-05    148 log WALCL, ON RRP LEVELS        2.08  95 of 200   0.47  MISCALIBRATED
+2023-08-01    131 log WALCL, log ON RRP           2.43  10 of 200   0.05  CALIBRATED
+2023-08-01    131 log WALCL, ON RRP LEVELS        2.43 188 of 200   0.94  MISCALIBRATED
+
+  headline specification (log WALCL, log ON RRP, from 2023-08-01): CALIBRATED
+  same specification on the FULL sample: size 1.00, which is why the
+  nine weeks through 2023-08-01 are excluded rather than kept for length.
+  ON RRP in LEVELS on the headline sample: size 0.94; that branch stays unusable.
+EXIT=0

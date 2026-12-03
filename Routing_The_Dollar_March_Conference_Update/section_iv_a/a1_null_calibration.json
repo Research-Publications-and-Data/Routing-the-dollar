@@ -1,0 +1,70 @@
+{
+  "seed": 20260825,
+  "headline_start": "2023-08-01",
+  "results": {
+    "2023-02-01|WSHOMCB|log": {
+      "T": 157,
+      "excess_kurtosis": 0.04406734638831322,
+      "false_rejections": 0,
+      "draws": 15,
+      "size": 0.0,
+      "calibrated": true
+    },
+    "2023-02-01|WALCL|log": {
+      "T": 157,
+      "excess_kurtosis": 41.59522713927235,
+      "false_rejections": 15,
+      "draws": 15,
+      "size": 1.0,
+      "calibrated": false
+    },
+    "2023-02-01|WALCL|lvl": {
+      "T": 157,
+      "excess_kurtosis": 41.59522713927235,
+      "false_rejections": 15,
+      "draws": 15,
+      "size": 1.0,
+      "calibrated": false
+    },
+    "2023-04-05|WSHOMCB|log": {
+      "T": 148,
+      "excess_kurtosis": -0.052858883519794286,
+      "false_rejections": 2,
+      "draws": 15,
+      "size": 0.13333333333333333,
+      "calibrated": true
+    },
+    "2023-04-05|WALCL|log": {
+      "T": 148,
+      "excess_kurtosis": 2.0838402150998325,
+      "false_rejections": 3,
+      "draws": 15,
+      "size": 0.2,
+      "calibrated": true
+    },
+    "2023-04-05|WALCL|lvl": {
+      "T": 148,
+      "excess_kurtosis": 2.0838402150998325,
+      "false_rejections": 4,
+      "draws": 15,
+      "size": 0.26666666666666666,
+      "calibrated": false
+    },
+    "2023-08-01|WALCL|log": {
+      "T": 131,
+      "excess_kurtosis": 2.4279601875878045,
+      "false_rejections": 2,
+      "draws": 15,
+      "size": 0.13333333333333333,
+      "calibrated": true
+    },
+    "2023-08-01|WALCL|lvl": {
+      "T": 131,
+      "excess_kurtosis": 2.4279601875878045,
+      "false_rejections": 15,
+      "draws": 15,
+      "size": 1.0,
+      "calibrated": false
+    }
+  }
+}
