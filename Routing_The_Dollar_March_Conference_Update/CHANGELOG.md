@@ -61,3 +61,15 @@
 - Added data/raw/compound_v3_usdc_daily.csv (DefiLlama yields API, Compound V3 USDC on Ethereum, base lending rate). The manifest already listed a Compound V3 USDC rate; no file shipped.
 - 17_yield_spread_robustness.py now reproduces what the revised manuscript prints: Aave lag-1 F = 11.30, reverse lag-2 F = 9.40, Compound lag-1 F = 8.61 (p = 0.004), correlation of the two spreads 0.76. The Compound values earlier versions of the paper printed (F = 17.70, Aave on the same window F = 14.42, r = 0.84) were not reproducible from any Compound series and are replaced in the revised manuscript. The March conference version shipped in this folder (Routing_the_Dollar_March_Conference_Update.docx and .pdf, paper_v25.md) is the earlier text and still prints them, and media/exhibit13_yield_spread.png still plots the earlier 18-token series; regenerate it with build_exhibit4_data.py to plot the ten-token series.
 - verify_claims.py checks those F values (within 0.05), not only p < 0.01.
+
+## Section IV.A Producers
+
+- New folder section_iv_a/ carries the scripts behind the numbers Section IV.A prints after its re-estimation on
+  securities held outright under a conditional null: the corrected-basket wrapper (a1_v50_run_corrected.py) with the
+  DefiLlama TrueUSD series it reads, the weak-exogeneity and Table 3 run, ON RRP in logs versus levels, the four-variable
+  systems, the specification grid, the block bootstrap, the regenerated exhibits' diagnostics, the deterministic-order
+  designs, the total-assets re-estimations, the balance-sheet kurtosis and the yield-spread robustness statistics. Each
+  script's JSON output and run log ship beside it; section_iv_a/README.md maps each output to what the section prints.
+- scripts/a1_conditional_null.py's output (a1_conditional_null.json) and run log now ship beside it.
+- 17_yield_spread_robustness.py also writes the correlation of the two spreads it prints (r = 0.76) to
+  data/processed/yield_spread_correlation.json; its CSV is unchanged.

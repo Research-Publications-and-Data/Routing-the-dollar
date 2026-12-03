@@ -13,6 +13,7 @@ Routing_The_Dollar_March_Conference_Update/
 ├── config/
 │   └── settings.py                      # Chart style, Dune API key
 ├── scripts/                             # Numbered Python pipeline (70+ scripts)
+├── section_iv_a/                        # Producers of the numbers Section IV.A prints (see its README.md)
 ├── queries/
 │   └── dune/                            # 29 Dune Analytics SQL queries
 ├── data/
@@ -114,6 +115,9 @@ python phase2_phase3_compute.py     # CLII robustness (no-freeze, PCA)
 python 16_quadrivariate_robustness.py      # DTWEXBGS + VIX quadrivariate Johansen
 python build_exhibit4_data.py              # Exhibit 4 weekly series: ten-token basket, percent change, 155 weeks
 python 17_yield_spread_robustness.py       # Yield-spread Granger causality, Aave V3 and Compound V3 spreads
+
+# Section IV.A producers (conditional null, corrected basket): see section_iv_a/README.md for every command
+python a1_conditional_null.py              # mortgage-backed-securities sub-portfolio under the conditional null
 
 # Verification
 python verify_claims.py             # Verify paper statistics
