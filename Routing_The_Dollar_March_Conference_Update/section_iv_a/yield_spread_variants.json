@@ -1,0 +1,121 @@
+{
+  "series": {
+    "basket": "ten-token package basket",
+    "growth": "percent change",
+    "weeks": 155,
+    "start": "2023-02-15",
+    "end": "2026-01-28",
+    "spread_weeks": 156,
+    "spread_start": "2023-02-08",
+    "spread_end": "2026-01-28"
+  },
+  "variants": [
+    {
+      "fed": "WSHOMCB",
+      "split": "easing after 2024-08-31 (the earlier drafts' split)",
+      "tightening_weeks": 81,
+      "easing_weeks": 74,
+      "n": 155,
+      "coef": -0.1643138105887352,
+      "t": -4.752559414516365,
+      "p_rrp": 0.6451270050357869,
+      "p_fed": 0.8679152211044272,
+      "interaction_p": 0.8309800343464898,
+      "levels_t": -4.370892329671112
+    },
+    {
+      "fed": "WSHOMCB",
+      "split": "easing from 2024-09-18 (the first FOMC cut, the week of the cut in easing)",
+      "tightening_weeks": 83,
+      "easing_weeks": 72,
+      "n": 155,
+      "coef": -0.1643138105887352,
+      "t": -4.752559414516365,
+      "p_rrp": 0.6451270050357869,
+      "p_fed": 0.8679152211044272,
+      "interaction_p": 0.8388724281286919,
+      "levels_t": -4.370892329671112
+    },
+    {
+      "fed": "WSHOMCB",
+      "split": "easing after 2024-09-18 (the week of the cut in tightening)",
+      "tightening_weeks": 84,
+      "easing_weeks": 71,
+      "n": 155,
+      "coef": -0.1643138105887352,
+      "t": -4.752559414516365,
+      "p_rrp": 0.6451270050357869,
+      "p_fed": 0.8679152211044272,
+      "interaction_p": 0.8274483615827083,
+      "levels_t": -4.370892329671112
+    },
+    {
+      "fed": "WSHOSHO",
+      "split": "easing after 2024-08-31 (the earlier drafts' split)",
+      "tightening_weeks": 81,
+      "easing_weeks": 74,
+      "n": 155,
+      "coef": -0.1643900501879129,
+      "t": -4.956757065672609,
+      "p_rrp": 0.8239102863363519,
+      "p_fed": 0.1385006322756298,
+      "interaction_p": 0.826315307607746,
+      "levels_t": -3.941256702771801
+    },
+    {
+      "fed": "WSHOSHO",
+      "split": "easing from 2024-09-18 (the first FOMC cut, the week of the cut in easing)",
+      "tightening_weeks": 83,
+      "easing_weeks": 72,
+      "n": 155,
+      "coef": -0.1643900501879129,
+      "t": -4.956757065672609,
+      "p_rrp": 0.8239102863363519,
+      "p_fed": 0.1385006322756298,
+      "interaction_p": 0.8355225569023124,
+      "levels_t": -3.941256702771801
+    },
+    {
+      "fed": "WSHOSHO",
+      "split": "easing after 2024-09-18 (the week of the cut in tightening)",
+      "tightening_weeks": 84,
+      "easing_weeks": 71,
+      "n": 155,
+      "coef": -0.1643900501879129,
+      "t": -4.956757065672609,
+      "p_rrp": 0.8239102863363519,
+      "p_fed": 0.1385006322756298,
+      "interaction_p": 0.8240808433010728,
+      "levels_t": -3.941256702771801
+    }
+  ],
+  "manuscript": {
+    "fed": "WSHOSHO",
+    "split": "easing from 2024-09-18 (the first FOMC cut, the week of the cut in easing)",
+    "coef": -0.1643900501879129,
+    "t": -4.956757065672609,
+    "interaction_p": 0.8355225569023124
+  },
+  "stationarity": [
+    {
+      "label": "the 155 weeks of the yield-spread tests",
+      "n": 155,
+      "adf_stat": -2.8662902412463938,
+      "adf_p": 0.04941075819430573,
+      "adf_lag": 3,
+      "kpss_stat": 0.32632246878187815,
+      "kpss_p": 0.1,
+      "kpss_cv5": 0.463
+    },
+    {
+      "label": "all 156 spread weeks",
+      "n": 156,
+      "adf_stat": -2.8347527567100155,
+      "adf_p": 0.05347849405458862,
+      "adf_lag": 3,
+      "kpss_stat": 0.34252597160005743,
+      "kpss_p": 0.1,
+      "kpss_cv5": 0.463
+    }
+  ]
+}

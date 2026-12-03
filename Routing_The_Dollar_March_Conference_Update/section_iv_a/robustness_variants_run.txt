@@ -1,0 +1,16 @@
+series: ten-token package basket, percent change; 155 weeks, 2023-02-15 to 2026-01-28; the spread has 156 weeks (2023-02-08 to 2026-01-28)
+
+Fed var   regime split (tightening / easing weeks)                                     n      coef        t  p(rrp)  p(fed) interact p levels t
+WSHOMCB   easing after 2024-08-31 (the earlier drafts' split) (81 / 74)              155  -0.16431  -4.7526   0.645   0.868    0.8310   -4.371
+WSHOMCB   easing from 2024-09-18 (the first FOMC cut, the week of the cut in easing) (83 / 72)   155  -0.16431  -4.7526   0.645   0.868    0.8389   -4.371
+WSHOMCB   easing after 2024-09-18 (the week of the cut in tightening) (84 / 71)      155  -0.16431  -4.7526   0.645   0.868    0.8274   -4.371
+WSHOSHO   easing after 2024-08-31 (the earlier drafts' split) (81 / 74)              155  -0.16439  -4.9568   0.824   0.139    0.8263   -3.941
+WSHOSHO   easing from 2024-09-18 (the first FOMC cut, the week of the cut in easing) (83 / 72)   155  -0.16439  -4.9568   0.824   0.139    0.8355   -3.941
+WSHOSHO   easing after 2024-09-18 (the week of the cut in tightening) (84 / 71)      155  -0.16439  -4.9568   0.824   0.139    0.8241   -3.941
+
+values for the manuscript if the model uses WSHOSHO and the stated split (easing from 2024-09-18): coefficient -0.164, t = -4.96, interaction p = 0.84
+
+the spread's own stationarity (constant, AIC lag): ADF p and KPSS
+  the 155 weeks of the yield-spread tests    n 155: ADF stat -2.8663, p 0.049411 (lag 3); KPSS stat 0.3263, reported p 0.100 (0.100 means 0.10 or more; the statistic is below the 5% critical value 0.463: does not reject stationarity)
+  all 156 spread weeks                       n 156: ADF stat -2.8348, p 0.053478 (lag 3); KPSS stat 0.3425, reported p 0.100 (0.100 means 0.10 or more; the statistic is below the 5% critical value 0.463: does not reject stationarity)
+EXIT=0

@@ -13,6 +13,7 @@ Values the revised manuscript prints (Section IV.A.1, "Yield spread channel", an
 Outputs:
   data/processed/yield_spread_robustness.csv   Granger F-stats at lags 1 to 4, both directions, for each spread
                                                (column spread_source: aave_v3 rows first, then compound_v3)
+  data/processed/yield_spread_correlation.json the correlation of the Aave V3 and Compound V3 spreads over the same weeks
 
 Data:
   data/processed/exhibit4_yield_spread_weekly.csv   Aave spread + supply_growth (written by build_exhibit4_data.py)
@@ -21,6 +22,7 @@ Data:
                                                     7da72d09-56ca-4ec5-a45f-59114353e487; supply_rate is the base rate (apyBase),
                                                     the lending rate; the apy column adds COMP incentive rewards
 """
+import json
 import pandas as pd
 import numpy as np
 import warnings
@@ -117,6 +119,10 @@ def main():
         sys.exit(1)
     r_spreads = float(np.corrcoef(df["spread"].values, comp_spread.values)[0, 1])
     print(f"\n  Correlation of the Aave and Compound spreads: r = {r_spreads:.2f}   (paper: 0.76)")
+    with open(DATA_PROC / "yield_spread_correlation.json", "w") as f:
+        json.dump({"r_aave_compound_spreads": r_spreads, "weeks": len(df),
+                   "start": str(df.index[0].date()), "end": str(df.index[-1].date())}, f, indent=2)
+        f.write("\n")
 
     out = pd.DataFrame(results)
     out.to_csv(DATA_PROC / "yield_spread_robustness.csv", index=False)
