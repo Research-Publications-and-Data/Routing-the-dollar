@@ -1,0 +1,29 @@
+============================================================================================================
+A1 v48 ITEM 4: ON RRP IN LOGS VERSUS LEVELS UNDER THE CONDITIONAL NULL (size 0.05 by construction)
+============================================================================================================
+  system : log WSHOSHO, ON RRP (log or levels), log total stablecoin supply; T = 157, 2023-02-01 to 2026-01-28
+  ON RRP : $1.1bn to $2,303.9bn over the window
+  cell                                        T   trace    cv95       p       MC 95 pct CI draws  verdict
+  -- POSITIVE CONTROL: the logged headline cell must reproduce --------------------------------------------
+  log ON RRP, lag 8 (headline)              157   46.01   43.33  0.0247 [0.0207, 0.0286]  6000  REJECTS
+     trace reproduces 46.01: True;  p in committed band (0.02, 0.031): True
+  -- ON RRP IN LEVELS, same design ------------------------------------------------------------------------
+  levels ON RRP, lag 8 (headline lag)       157   44.77   47.13  0.0870 [0.0799, 0.0941]  6000  does not reject
+  -- lag grid, both transforms (Ljung-Box min p over the three VECM residuals, lag 10) --------------------
+  log ON RRP, lag 4                         157   77.30   90.19  0.3200 [0.2996, 0.3404]  2000  does not reject   LB 0.012 INADEQUATE
+  log ON RRP, lag 6                         157   38.43   41.23  0.1095 [0.0958, 0.1232]  2000  does not reject   LB 0.285 adequate
+  log ON RRP, lag 8                         157   46.01   43.92  0.0305 [0.0230, 0.0380]  2000  REJECTS   LB 0.357 adequate
+  log ON RRP, lag 10                        157   54.08   46.24  0.0075 [0.0037, 0.0113]  2000  REJECTS   LB 0.254 adequate
+  log ON RRP, lag 12                        157   48.04   50.05  0.0815 [0.0695, 0.0935]  2000  does not reject   LB 0.250 adequate
+  levels ON RRP, lag 4                      157   76.52   74.49  0.0330 [0.0252, 0.0408]  2000  REJECTS   LB 0.340 adequate
+  levels ON RRP, lag 6                      157   42.95   42.15  0.0435 [0.0346, 0.0524]  2000  marginal   LB 0.448 adequate
+  levels ON RRP, lag 8                      157   44.77   46.96  0.0935 [0.0807, 0.1063]  2000  does not reject   LB 0.500 adequate
+  levels ON RRP, lag 10                     157   53.21   38.89  0.0005 [0.0000, 0.0015]  2000  REJECTS   LB 0.640 adequate
+  levels ON RRP, lag 12                     157   50.29   48.38  0.0310 [0.0234, 0.0386]  2000  REJECTS   LB 0.784 adequate
+  -- regime split at the first FOMC cut (2024-09-18), securities held outright, log ON RRP ---------------
+  tightening (WSHOSHO, lag 8)                85   49.65   47.41  0.0310 [0.0234, 0.0386]  2000  REJECTS
+  easing (WSHOSHO, lag 8)                    72   52.29   52.02  0.0480 [0.0386, 0.0574]  2000  marginal
+
+wrote onrrp_levels_null_B.json
+[a1_v50_run_corrected] mode=B corrected_frames=[2588]
+EXIT=0
