@@ -1,0 +1,72 @@
+
+== WSHOMCB det_order=0 lag=8 T_eff=149 trace=30.67 lam1=0.147844 eigctrl=3.9e-14 ll(closed-num)=-3.41e-12
+  variable          pkgLR        p  beta0 ML        p  alpha0 LR        p  alpha0 ML        p
+  WSHOMCB         15.30339.156e-05   15.30339.156e-05     1.5350   0.2154     1.5350   0.2154
+  RRPONTSYD       13.67160.0002177   13.67160.0002177     0.2899   0.5903     0.2899   0.5903
+  total_supply     5.0234  0.02501    5.0234  0.02501    13.86420.0001965    13.86420.0001965
+
+== WSHOMCB det_order=0 lag=10 T_eff=147 trace=38.48 lam1=0.168740 eigctrl=2.3e-15 ll(closed-num)=nan
+  variable          pkgLR        p  beta0 ML        p  alpha0 LR        p  alpha0 ML        p
+  WSHOMCB         16.42715.056e-05       nan      nan     1.8780   0.1706        nan      nan
+  RRPONTSYD       18.21331.975e-05       nan      nan     5.4538  0.01953        nan      nan
+  total_supply     3.8485  0.04979       nan      nan    13.40240.0002513        nan      nan
+
+== WSHOMCB det_order=0 lag=12 T_eff=145 trace=31.95 lam1=0.130662 eigctrl=1.1e-15 ll(closed-num)=nan
+  variable          pkgLR        p  beta0 ML        p  alpha0 LR        p  alpha0 ML        p
+  WSHOMCB          9.5434 0.002007       nan      nan     0.0705   0.7907        nan      nan
+  RRPONTSYD        8.5256 0.003502       nan      nan     4.7611  0.02911        nan      nan
+  total_supply     2.8525  0.09123       nan      nan     8.1744 0.004249        nan      nan
+
+== WSHOMCB det_order=-1 lag=8 T_eff=149 trace=46.99 lam1=0.247405 eigctrl=1.1e-13 ll(closed-num)=2.27e-12
+  variable          pkgLR        p  beta0 ML        p  alpha0 LR        p  alpha0 ML        p
+  WSHOMCB          5.2777   0.0216    5.2777   0.0216    32.85689.921e-09    32.85689.921e-09
+  RRPONTSYD        3.2772  0.07025    3.2772  0.07025     1.1066   0.2928     1.1066   0.2928
+  total_supply     6.7549 0.009349    6.7549 0.009349     2.8767  0.08987     2.8767  0.08987
+
+== WSHOSHO det_order=0 lag=8 T_eff=149 trace=46.01 lam1=0.182434 eigctrl=8.3e-17 ll(closed-num)=0.00e+00
+  variable          pkgLR        p  beta0 ML        p  alpha0 LR        p  alpha0 ML        p
+  WSHOSHO          1.1171   0.2905    1.1171   0.2905    15.12890.0001004    15.12890.0001004
+  RRPONTSYD        2.2504   0.1336    2.2504   0.1336     0.1113   0.7387     0.1113   0.7387
+  total_supply     1.4875   0.2226    1.4875   0.2226     0.1361   0.7122     0.1361   0.7122
+
+== WSHOSHO det_order=0 lag=10 T_eff=147 trace=54.08 lam1=0.201664 eigctrl=7.5e-16 ll(closed-num)=nan
+  variable          pkgLR        p  beta0 ML        p  alpha0 LR        p  alpha0 ML        p
+  WSHOSHO          2.4279   0.1192       nan      nan    15.31099.119e-05        nan      nan
+  RRPONTSYD        4.7533  0.02924       nan      nan     3.3170  0.06857        nan      nan
+  total_supply     0.2571   0.6121       nan      nan     0.3592    0.549        nan      nan
+
+== WSHOSHO det_order=0 lag=12 T_eff=145 trace=48.04 lam1=0.208443 eigctrl=5.8e-16 ll(closed-num)=nan
+  variable          pkgLR        p  beta0 ML        p  alpha0 LR        p  alpha0 ML        p
+  WSHOSHO          5.0494  0.02463       nan      nan    22.71781.876e-06        nan      nan
+  RRPONTSYD        5.2653  0.02175       nan      nan     4.7718  0.02893        nan      nan
+  total_supply     0.3823   0.5364       nan      nan     0.9521   0.3292        nan      nan
+
+== WSHOSHO det_order=-1 lag=8 T_eff=149 trace=36.50 lam1=0.181607 eigctrl=5.6e-13 ll(closed-num)=-1.14e-12
+  variable          pkgLR        p  beta0 ML        p  alpha0 LR        p  alpha0 ML        p
+  WSHOSHO          7.6026 0.005828    7.6026 0.005828    24.01809.544e-07    24.01809.544e-07
+  RRPONTSYD        2.5406    0.111    2.5406    0.111     0.0468   0.8287     0.0468   0.8287
+  total_supply     8.0446 0.004564    8.0446 0.004564     0.0259   0.8722     0.0259   0.8722
+
+VECM WSHOMCB det=n lag 8 beta=[1.0, -0.1079, -0.6214]
+  alpha[WSHOMCB      ] +0.002845 se 0.000459 t +6.195 p 0.0000
+  alpha[RRPONTSYD    ] -0.154417 se 0.142889 t -1.081 p 0.2798
+  alpha[total_supply ] -0.004191 se 0.002392 t -1.752 p 0.0797
+
+VECM WSHOMCB det=ci lag 8 beta=[1.0, -0.0221, 0.0753]
+  alpha[WSHOMCB      ] +0.021028 se 0.003694 t +5.692 p 0.0000
+  alpha[RRPONTSYD    ] -1.060060 se 1.131808 t -0.937 p 0.3490
+  alpha[total_supply ] -0.061386 se 0.018450 t -3.327 p 0.0009
+
+VECM WSHOSHO det=n lag 8 beta=[1.0, 0.0657, -0.6027]
+  alpha[WSHOSHO      ] -0.004269 se 0.000745 t -5.730 p 0.0000
+  alpha[RRPONTSYD    ] -0.056627 se 0.247668 t -0.229 p 0.8191
+  alpha[total_supply ] -0.000713 se 0.004169 t -0.171 p 0.8642
+
+VECM WSHOSHO det=ci lag 8 beta=[1.0, 0.0397, -0.2998]
+  alpha[WSHOSHO      ] -0.006744 se 0.001170 t -5.763 p 0.0000
+  alpha[RRPONTSYD    ] -0.117112 se 0.389358 t -0.301 p 0.7636
+  alpha[total_supply ] -0.003480 se 0.006550 t -0.531 p 0.5952
+
+wrote weak_exogeneity_B.json
+[a1_v50_run_corrected] mode=B corrected_frames=[2588, 2588, 2588, 2588, 2588, 2588, 2588, 2588, 2588, 2588, 2588, 2588]
+EXIT=0
