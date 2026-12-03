@@ -1,0 +1,6 @@
+Gregory-Hansen, log supply on log WSHOMCB and log ON RRP, T = 157, m = 2, trim 0.15
+  C    ADF* =  -3.535  break 2023-07-12  (ADF lag 5)
+  C/T  ADF* =  -3.468  break 2024-07-17  (ADF lag 14)
+  C/S  ADF* =  -4.284  break 2024-04-03  (ADF lag 14)
+wrote a1_gregory_hansen.json
+EXIT=0

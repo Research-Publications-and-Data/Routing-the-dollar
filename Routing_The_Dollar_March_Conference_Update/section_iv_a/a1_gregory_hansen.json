@@ -1,0 +1,28 @@
+{
+  "T": 157,
+  "start": "2023-02-01",
+  "end": "2026-01-28",
+  "m": 2,
+  "trim": 0.15,
+  "system": "log total_supply on log WSHOMCB and log RRPONTSYD",
+  "models": {
+    "C": {
+      "adf_star": -3.5353879423166132,
+      "break_index": 23,
+      "break_week": "2023-07-12",
+      "adf_lag": 5
+    },
+    "C/T": {
+      "adf_star": -3.4683410188507025,
+      "break_index": 76,
+      "break_week": "2024-07-17",
+      "adf_lag": 14
+    },
+    "C/S": {
+      "adf_star": -4.283839337500284,
+      "break_index": 61,
+      "break_week": "2024-04-03",
+      "adf_lag": 14
+    }
+  }
+}
