@@ -73,3 +73,12 @@
 - scripts/a1_conditional_null.py's output (a1_conditional_null.json) and run log now ship beside it.
 - 17_yield_spread_robustness.py also writes the correlation of the two spreads it prints (r = 0.76) to
   data/processed/yield_spread_correlation.json; its CSV is unchanged.
+
+## Supplement
+
+- The supplement's robustness table printed the Gregory-Hansen 5 percent critical value as -5.96, which is in no cell
+  of Gregory and Hansen (1996), Table 1. For the C/S model with two regressors (m = 2) the 5 percent value is -5.50, and
+  the table now prints it, in both copies of Routing_the_Dollar_Supplement_March_Conference_Update.docx (paper/ and this
+  folder) and in scripts/build_supplement.py, which writes it. ADF* = -4.28 does not reach even the 10 percent value
+  (-5.23), so the test still does not reject. paper_v25.md, the March conference text kept as a record, still prints
+  -5.96.

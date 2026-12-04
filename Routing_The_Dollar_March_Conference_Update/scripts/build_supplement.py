@@ -295,7 +295,7 @@ def build_s3_tables_f1_f3(doc):
         ["Cross-stablecoin: USDC", "2/5 lags pass (4, 6)", "Supportive"],
         ["USDT alpha (error correction)", "-0.005 (p = 0.005)", "Individually significant"],
         ["Beta stability (Sep 2024 break)", "Bootstrap p > 0.05 all elements", "Stable"],
-        ["Gregory-Hansen (C/S model)", "ADF* = -4.28 (cv 5% = -5.96)", "Not significant"],
+        ["Gregory-Hansen (C/S model)", "ADF* = -4.28 (cv 5% = -5.50)", "Not significant"],
         ["Yield spread Granger (lag 1)", "F = 11.30 (p = 0.001)", "Significant"],
         ["Supply -> spread Granger (lag 2)", "F = 9.40 (p < 0.001)", "Bidirectional"],
         ["ON RRP Granger (lag 1)", "F = 4.83 (p = 0.028)", "Significant"],
