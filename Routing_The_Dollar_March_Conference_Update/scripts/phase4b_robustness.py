@@ -589,8 +589,12 @@ def task_c2b():
     print("=" * 60)
 
     df = pd.read_csv(TIER_SHARES, parse_dates=['date_utc'])
+    # The shipped file stamps each day +00:00 and the lookups below use plain dates, so the zone is dropped.
+    df['date_utc'] = pd.to_datetime(df['date_utc'], utc=True).dt.tz_localize(None)
     df = df.rename(columns={'date_utc': 'date'}).set_index('date').sort_index()
-    df['tier1_pct'] = df['tier1_A_share'] * 100
+    # tier1_B_share: the measured daily Tier 1 share this file ships (08c_build_exhibit_intermediates.py builds it).
+    # The variant A share column this task first read is not shipped; CHANGELOG.md, Script Portability, says why.
+    df['tier1_pct'] = df['tier1_B_share'] * 100
 
     # Event: t=0 = March 10, 2023 (FDIC seizure)
     event_date = pd.Timestamp('2023-03-10')
@@ -923,7 +927,9 @@ def task_c3b():
             'pct_periods_cointegrated': round(pct_coint, 2),
         },
     }
-    save_json(results, 'cointegration_stability.json')
+    # Its own name: data/processed/cointegration_stability.json is a1_regenerate_cointegration_stability.py's, on
+    # the decided series, and this v21 computation would otherwise write over it.
+    save_json(results, 'cointegration_stability_phase4b.json')
     return results
 
 
@@ -975,7 +981,7 @@ def main():
     tight_rank = sub_tight.get('rank', '?') if sub_tight else '?'
     ease_rank = sub_ease.get('rank', '?') if sub_ease else '?'
     print(f"C3b     media/exhibit_cointegration_stability.png    Tight rank={tight_rank}, Ease rank={ease_rank}")
-    print(f"        data/processed/cointegration_stability.json   Rolling: {pct_coint:.0f}% of windows cointegrated")
+    print(f"        data/processed/cointegration_stability_phase4b.json   Rolling: {pct_coint:.0f}% of windows cointegrated")
 
     print("\n" + "=" * 60)
     print("ALL TASKS COMPLETE")

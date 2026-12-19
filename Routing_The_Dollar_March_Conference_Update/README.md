@@ -43,6 +43,7 @@ Routing_The_Dollar_March_Conference_Update/
 |------|-------------|
 | `data/raw/dune_eth_daily_expanded_v2.csv` | Daily USDC+USDT gateway volumes, 51 addresses, 19 entities, Feb 2023–Jan 2026 |
 | `data/raw/dune_eth_expanded_gateway_v2.csv` | Monthly gateway volumes by entity and token |
+| `data/raw/dune_gateway_volume.csv` | Daily USDC+USDT volumes through the original 12 gateway addresses (`queries/dune/query_b_gateway_volume.sql`; 10 carry volume), February 2023 to February 2026; read by `phase4_robustness.py` and `phase4b_robustness.py` |
 | `data/raw/fred_all_series.csv` | 10 FRED series: Fed assets, ON RRP, SOFR, DFF, DGS10, deposits |
 | `data/raw/stablecoin_supply_extended.csv` | Daily stablecoin market caps (2019–2026) |
 | `data/processed/unified_extended_dataset.csv` | Merged FRED + stablecoin supply (weekly) |

@@ -115,9 +115,14 @@ def task_c5():
     print("=" * 60)
 
     df = pd.read_csv(TIER_SHARES, parse_dates=['date_utc'])
+    # The shipped file stamps each day +00:00 and the comparisons below use plain dates, so the zone is dropped,
+    # as task_c4 does for the gateway volumes.
+    df['date_utc'] = pd.to_datetime(df['date_utc'], utc=True).dt.tz_localize(None)
     df = df.rename(columns={'date_utc': 'date'})
-    # Use tier1_A_share (variant A = paper's primary method)
-    df['tier1_share_pct'] = df['tier1_A_share'] * 100  # convert to pct
+    # tier1_B_share: the measured daily Tier 1 share this file ships (08c_build_exhibit_intermediates.py builds it
+    # from data/raw/exhibit_A_gateway_transfers.csv). The variant A share column this task first read is not shipped;
+    # CHANGELOG.md, Script Portability, says why.
+    df['tier1_share_pct'] = df['tier1_B_share'] * 100  # convert to pct
     df['dow'] = df['date'].dt.dayofweek  # 0=Mon, 6=Sun
     df['dow_name'] = df['date'].dt.day_name()
 
@@ -218,8 +223,9 @@ def task_c2():
     print("=" * 60)
 
     df = pd.read_csv(TIER_SHARES, parse_dates=['date_utc'])
+    df['date_utc'] = pd.to_datetime(df['date_utc'], utc=True).dt.tz_localize(None)  # plain dates, as in task_c5
     df = df.rename(columns={'date_utc': 'date'}).set_index('date').sort_index()
-    df['tier1_pct'] = df['tier1_A_share'] * 100
+    df['tier1_pct'] = df['tier1_B_share'] * 100  # the measured series, as in task_c5
 
     # SVB event window: 2023-03-09 to 2023-03-15
     svb_start = pd.Timestamp('2023-03-09')

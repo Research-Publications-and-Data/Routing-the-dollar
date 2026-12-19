@@ -125,3 +125,38 @@
   25_gateway_network_exhibit.py imports.
 - media/exhibit_clii_weight_grid.png is not regenerated: phase4b_robustness.py's weight-grid task reads
   data/raw/dune_gateway_volume.csv, which the package does not ship (Script Portability, above).
+
+## Phase 4 Script Inputs
+
+- data/raw/dune_gateway_volume.csv now ships. It is the output of queries/dune/query_b_gateway_volume.sql, daily USDC
+  and USDT volume through the original 12 gateway addresses (10 of them carry volume), 9,508 rows from 2023-02-01 to
+  2026-02-12, recovered from the working copy phase4_robustness.py and phase4b_robustness.py were written in. It agrees
+  with data/raw/dune_eth_daily_expanded_v2.csv, a separate pull: where an address is its entity's only address in the
+  expanded registry (Uniswap V3, Curve 3pool, Aave V3 and Tornado Cash), the two files give the same volume on all
+  4,780 day and token rows, and no address carries more volume than its expanded entity on any day.
+- With it, phase4_robustness.py's continuous-CLII robustness (C4) redraws media/exhibit_clii_continuous.png, which no
+  other script draws, with no pixel off by more than 2/255 (matplotlib 3.10.9). It gives the pooled r of -0.34, the
+  quartile means of 6.27x (Q1) to 0.61x (Q4) and the volume falsification r of -0.12 (p = 0.65) that paper_v25.md
+  prints for Exhibit C4. phase4b_robustness.py's weight grid (C7) redrew media/exhibit_clii_weight_grid.png the same
+  way on the scripts as they stood before the CLII Dimension Scores change above, moving only Robinhood, as
+  paper_v25.md says for Exhibit C7. On Table B2's dimension scores C7 now rescales three DeFi entities back to the
+  composites in its CLII_SCORES, which are the registry's (1inch and Curve 3pool 0.12 where Table B2 has 0.18), so
+  media/exhibit_clii_weight_grid.png is left as it stands until those composites are corrected.
+- phase4_robustness.py's day-of-week baseline (C5) and stress placebo (C2) and phase4b_robustness.py's event-time
+  alignment (C2b) read a variant A Tier 1 share from a pre-release exhibit file in that working copy. Its values are
+  placeholders, not measurements: its variant A share is its variant B share plus exactly 0.05 on every one of its
+  1,096 days, and it is uncorrelated with every measured Tier 1 share series in the package (|r| below 0.02). That
+  file is not shipped. The three tasks now read tier1_B_share of
+  data/processed/exhibit_C1_gateway_shares_daily_upgraded.csv, the measured series 08c_build_exhibit_intermediates.py
+  builds from data/raw/exhibit_A_gateway_transfers.csv, and drop the +00:00 that file stamps on each day. On it C5
+  gives weekday and weekend means of 44.8 and 30.9 percent, the 13.9 pp gap paper_v25.md prints for Exhibit C9, C2 an
+  SVB swing of 44.9 pp at the 96th percentile with 2 of 50 placebo windows above it, and C2b puts the SVB path below
+  the placebo band on 2 days, falling from 62.5 percent on 10 March 2023 to 13.2 percent on 12 March.
+- phase4b_robustness.py's cointegration stability (C3b) writes data/processed/cointegration_stability_phase4b.json.
+  data/processed/cointegration_stability.json is a1_regenerate_cointegration_stability.py's, on the decided series,
+  and C3b would otherwise write over it now that the script runs to its end.
+- Run from scripts/ (Python 3.11, numpy 2.4.6, pandas 3.0.5, scipy 1.17.1, statsmodels 0.15.0, matplotlib 3.10.9 or
+  3.11.1), both scripts finish. The other figures they draw (exhibit_coverage_sensitivity.png,
+  exhibit_placebo_t1_share.png, exhibit_trivariate_robustness.png, exhibit_cointegration_stability.png,
+  exhibit_event_time_alignment.png and exhibit_jackknife_stability.png) are their own versions. The shipped ones are
+  drawn by regen_exhibits_20_21_22_30_34.py and phase4_regen_exhibits.py, which reproduce them exactly.
