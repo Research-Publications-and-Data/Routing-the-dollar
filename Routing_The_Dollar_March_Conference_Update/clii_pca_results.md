@@ -1,5 +1,11 @@
 # CLII PCA Computation: Exact Spearman Rho
 
+> **Superseded (2026-12-19).** This page reports the run on the earlier dimension table that
+> scripts/vecm_clii_verification.py held before it took the manuscript's Table B2 scores. On Table B2 the first
+> principal component explains 90.2 percent of the variance and orders the entities as the equal-weight CLII does
+> (Spearman 1.00, and 0.998 against the baseline weights), as the manuscript prints.
+> data/processed/clii_pca_results.json holds that run. The page below is kept as the record of the earlier one.
+
 ## Summary
 
 A first principal component of the five standardized CLII dimensions explains **75.2%** of variance and produces a nearly identical entity ordering to the equal-weighted composite (Spearman rho = **0.9947**, p < 0.001, n = 19). Tier membership is fully preserved under PCA ranking.

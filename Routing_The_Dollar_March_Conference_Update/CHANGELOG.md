@@ -105,3 +105,23 @@
   TypeError. requirements.txt now asks for matplotlib>=3.9, the first release with tick_labels=, which
   regen_exhibits_20_21_22_30_34.py already needed. Under matplotlib 3.10.9 both write the same bytes as before, and
   under 3.11.1 both finish.
+
+## CLII Dimension Scores
+
+- The manuscript scores CLII on the dimension scores of its Table B2. Four tables in the package did not carry them:
+  phase4b_robustness.py and vecm_clii_verification.py held an earlier calibration (18 of 19 entities differ, and DeFi
+  reserve transparency is 0.80 to 0.95 where Table B2 has 0.15 to 0.25), and phase2_phase3_compute.py and
+  regen_clii_csv.py held Robinhood as (0.75, 0.50, 0.85, 0.90, 0.75) where Table B2 has (0.90, 0.55, 0.65, 0.85,
+  0.75). All four now hold Table B2.
+- data/processed/clii_nofreeze_robustness.csv and media/exhibit_clii_nofreeze_robustness.png are regenerated.
+  Without the freeze dimension Robinhood now moves from 0.75 to 0.7719, into Tier 1, the one tier change the
+  manuscript reports (the CSV had read 0.725 and no change), and the figure, which had plotted earlier scores still,
+  now plots the CSV.
+- data/processed/clii_pca_results.json is regenerated. The first principal component explains 90.2 percent of the
+  variance and orders the entities as the equal-weight CLII does (Spearman 1.00, and 0.998 against the baseline
+  weights), as the manuscript prints. It had read 75.2 percent and 0.995. clii_pca_results.md keeps the earlier run
+  as a record, under a note.
+- requirements.txt lists scikit-learn, which vecm_clii_verification.py imports, and networkx, which
+  25_gateway_network_exhibit.py imports.
+- media/exhibit_clii_weight_grid.png is not regenerated: phase4b_robustness.py's weight-grid task reads
+  data/raw/dune_gateway_volume.csv, which the package does not ship (Script Portability, above).
