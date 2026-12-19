@@ -78,7 +78,7 @@ fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.5, 6.0), gridspec_kw={'height_ra
 
 # Panel A: Box-and-whisker by day of week
 dow_data = [df[df['day_of_week'] == d]['t1_share'].values * 100 for d in dow_order]
-bp = ax1.boxplot(dow_data, labels=[d[:3] for d in dow_order], patch_artist=True,
+bp = ax1.boxplot(dow_data, tick_labels=[d[:3] for d in dow_order], patch_artist=True,
                  widths=0.6, showfliers=False)
 for patch, day in zip(bp['boxes'], dow_order):
     patch.set_facecolor(GOLD if day in ('Saturday', 'Sunday') else NAVY)

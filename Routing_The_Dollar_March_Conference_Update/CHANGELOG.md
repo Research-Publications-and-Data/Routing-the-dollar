@@ -100,3 +100,8 @@
   variant B only (tier1_B_share), or the earlier ten-gateway volumes in data/raw/dune_gateway_volume.csv, which the
   package does not ship. The other two, phase4_robustness.py's trivariate extension (C3) and phase4b_robustness.py's
   cointegration stability (C3b), run when called on their own.
+- phase2_phase3_compute.py and regen_exhibit31.py pass tick_labels= to boxplot, as regen_exhibits_20_21_22_30_34.py
+  already does. matplotlib removed the labels= keyword in 3.11, so on a current install these two stopped with a
+  TypeError. requirements.txt now asks for matplotlib>=3.9, the first release with tick_labels=, which
+  regen_exhibits_20_21_22_30_34.py already needed. Under matplotlib 3.10.9 both write the same bytes as before, and
+  under 3.11.1 both finish.
