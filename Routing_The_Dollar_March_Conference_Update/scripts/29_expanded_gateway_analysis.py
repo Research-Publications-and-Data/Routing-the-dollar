@@ -101,7 +101,9 @@ def phase1_address_discovery():
     })
 
     # Save expanded registry
-    save_csv(registry, "gateway_registry_expanded.csv")
+    # Its own name: data/processed/gateway_registry_expanded.csv is the registry of record, which a later pass
+    # rebuilt in another layout, and this script would otherwise write its own version over it.
+    save_csv(registry, "gateway_registry_expanded_29.csv")
 
     # Print summary
     entity_summary = registry.groupby("entity").agg(
@@ -268,7 +270,8 @@ ORDER BY d.day, d.tier, d.gateway
             entity_vol.loc[exp_name, "old_share_pct"] = orig_share[orig_name]
 
     entity_vol = entity_vol.fillna(0)
-    save_csv(entity_vol, "gateway_volume_summary.csv")
+    # Its own name: data/processed/gateway_volume_summary.csv is a later pass's Table 2 source, with other values.
+    save_csv(entity_vol, "gateway_volume_summary_29.csv")
 
     print(f"\n  Gateway Volume Summary:")
     print(f"  {'Entity':30s} {'Tier':4s} {'Addrs':5s} {'Volume':>10s} {'New %':>6s} {'Old %':>6s}")

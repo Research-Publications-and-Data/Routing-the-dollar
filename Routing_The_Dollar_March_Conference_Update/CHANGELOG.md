@@ -160,3 +160,24 @@
   exhibit_placebo_t1_share.png, exhibit_trivariate_robustness.png, exhibit_cointegration_stability.png,
   exhibit_event_time_alignment.png and exhibit_jackknife_stability.png) are their own versions. The shipped ones are
   drawn by regen_exhibits_20_21_22_30_34.py and phase4_regen_exhibits.py, which reproduce them exactly.
+
+## Gateway Registry Module
+
+- config/gateway_registry.py now ships. Twelve scripts import it and stopped at that import:
+  20_multichain_gateway_queries.py, 20b_retry_failed_queries.py, 20c_smart_retry.py, 20d_final_retry.py,
+  20e_eth_tier2_batches.py, 20f_solana_expansion.py, 20g_solana_remaining.py, 21_crosschain_unification.py,
+  22d_registry_update_and_requery.py, 22f_merge_and_validate.py, 29_expanded_gateway_analysis.py and
+  30_integrate_kraken_okx.py. The module, recovered from the working copy the scripts were written in, is the
+  multi-chain address registry (Etherscan and Arkham labels) the Dune queries were built from.
+- data/raw/dune_eth_expanded_gateway.csv and data/raw/dune_eth_tier2_gateway.csv now ship, from the same working copy.
+  With them 21_crosschain_unification.py rewrites data/processed/multichain_entity_volumes.csv byte for byte. Without
+  them, once the module ships, it falls back to data/raw/dune_gateway_volume.csv and writes a 17-entity table over the
+  shipped 23-entity one, which phase4_robustness.py's continuous-CLII task reads.
+- 29_expanded_gateway_analysis.py writes its registry and volume summary as gateway_registry_expanded_29.csv and
+  gateway_volume_summary_29.csv. data/processed/gateway_registry_expanded.csv (the registry of record, which
+  verify_claims.py and 33_recompute_metrics_v2.py read) and data/processed/gateway_volume_summary.csv (the Table 2
+  source) are a later pass's, in another layout and with other values, and this script would otherwise replace them.
+- Run from scripts/ (network blocked, no API keys): 21, 22f, 29, 33_recompute_metrics_v2.py and verify_claims.py finish,
+  and every file they write is new or equal to the shipped one. Seven of the Dune query scripts stop at their own
+  "Set DUNE_API_KEY" check, 20f_solana_expansion.py stops at its first Dune request, and 30_integrate_kraken_okx.py
+  stops on data/raw/dune_kraken_okx_discovery.csv, which 29's Dune step writes.

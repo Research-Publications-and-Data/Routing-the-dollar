@@ -43,6 +43,8 @@ Routing_The_Dollar_March_Conference_Update/
 |------|-------------|
 | `data/raw/dune_eth_daily_expanded_v2.csv` | Daily USDC+USDT gateway volumes, 51 addresses, 19 entities, Feb 2023–Jan 2026 |
 | `data/raw/dune_eth_expanded_gateway_v2.csv` | Monthly gateway volumes by entity and token |
+| `data/raw/dune_eth_expanded_gateway.csv` | Monthly USDC+USDT volumes by entity and token, the earlier 35-address expanded registry; read by `21_crosschain_unification.py` and `29_expanded_gateway_analysis.py` |
+| `data/raw/dune_eth_tier2_gateway.csv` | Monthly Ethereum Tier 2 gateway volumes by entity and token; read by `21_crosschain_unification.py` |
 | `data/raw/dune_gateway_volume.csv` | Daily USDC+USDT volumes through the original 12 gateway addresses (`queries/dune/query_b_gateway_volume.sql`; 10 carry volume), February 2023 to February 2026; read by `phase4_robustness.py` and `phase4b_robustness.py` |
 | `data/raw/fred_all_series.csv` | 10 FRED series: Fed assets, ON RRP, SOFR, DFF, DGS10, deposits |
 | `data/raw/stablecoin_supply_extended.csv` | Daily stablecoin market caps (2019–2026) |
