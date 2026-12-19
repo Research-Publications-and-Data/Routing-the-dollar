@@ -14,7 +14,7 @@ from scipy import stats
 warnings.filterwarnings("ignore")
 
 # ── Paths ────────────────────────────────────────────────────
-BASE = Path('/home/user/Claude/handoff')
+BASE = Path(__file__).resolve().parent.parent   # the package root
 MEDIA = BASE / 'media'
 DATA_PROC = BASE / 'data' / 'processed'
 DATA_RAW = BASE / 'data' / 'raw'

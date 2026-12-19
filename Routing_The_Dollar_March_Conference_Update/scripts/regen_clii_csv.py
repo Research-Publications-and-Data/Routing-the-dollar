@@ -1,11 +1,15 @@
 """Regenerate clii_nofreeze_robustness.csv with v42 docx Table 2a authoritative values."""
 import pandas as pd
 import numpy as np
+import os
 from pathlib import Path
 
-PROC = Path('/home/user/Claude/handoff/data/processed')
-PROC.mkdir(parents=True, exist_ok=True)
 PROC2 = Path(__file__).resolve().parent.parent / 'data' / 'processed'
+# Optional mirror of the CSV: set ROUTING_HANDOFF_DIR to also write it under that directory.
+HANDOFF = Path(os.environ['ROUTING_HANDOFF_DIR']) if os.environ.get('ROUTING_HANDOFF_DIR') else None
+OUT_DIRS = ([HANDOFF / 'data' / 'processed'] if HANDOFF else []) + [PROC2]
+for p in OUT_DIRS:
+    p.mkdir(parents=True, exist_ok=True)
 
 w_base = np.array([0.25, 0.20, 0.20, 0.20, 0.15])
 w_nofreeze_raw = np.array([0.25, 0.20, 0.0, 0.20, 0.15])
@@ -78,7 +82,7 @@ for entity in sorted(KNOWN_CLII.keys()):
 
 df = pd.DataFrame(rows).sort_values('baseline_clii', ascending=False)
 
-for p in [PROC, PROC2]:
+for p in OUT_DIRS:
     df.to_csv(p / 'clii_nofreeze_robustness.csv', index=False)
     print(f'Saved: {p / "clii_nofreeze_robustness.csv"}')
 

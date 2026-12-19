@@ -2,7 +2,9 @@
 import json
 import os
 
-OUTPUT_PATH = "/home/user/Claude/handoff/data/processed/international_clii_mapping.json"
+# The package's data/processed folder, found from this script's own location.
+OUTPUT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))),
+                           'data', 'processed', 'international_clii_mapping.json')
 
 data = {
     "metadata": {

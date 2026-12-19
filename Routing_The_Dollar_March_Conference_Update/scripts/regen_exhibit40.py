@@ -11,18 +11,16 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import os
 from pathlib import Path
 
 # ── Paths ────────────────────────────────────────────────────
-HANDOFF = Path('/home/user/Claude/handoff')
 V25 = Path(__file__).resolve().parent.parent
-CACHE = HANDOFF / 'data' / 'processed' / 'irf_bootstrap_cache.npz'
+CACHE = V25 / 'data' / 'processed' / 'irf_bootstrap_cache.npz'
 
-OUTPUT_DIRS = [
-    HANDOFF / 'media',
-    HANDOFF / 'exhibits',
-    V25 / 'media',
-]
+# Optional mirror of the figure: set ROUTING_HANDOFF_DIR to also write it under that directory.
+HANDOFF = Path(os.environ['ROUTING_HANDOFF_DIR']) if os.environ.get('ROUTING_HANDOFF_DIR') else None
+OUTPUT_DIRS = ([HANDOFF / 'media', HANDOFF / 'exhibits'] if HANDOFF else []) + [V25 / 'media']
 
 # ── Style ────────────────────────────────────────────────────
 NAVY = '#1B2A4A'

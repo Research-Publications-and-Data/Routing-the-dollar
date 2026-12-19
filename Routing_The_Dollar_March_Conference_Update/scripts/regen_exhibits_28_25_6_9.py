@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import matplotlib.dates as mdates
 from matplotlib.ticker import FuncFormatter
+import os
 from pathlib import Path
 import warnings
 warnings.filterwarnings('ignore')
@@ -22,11 +23,11 @@ MEDIA = ROOT / 'media'
 DATA_RAW = ROOT / 'data' / 'raw'
 DATA_PROC = ROOT / 'data' / 'processed'
 
-HANDOFF = Path('/home/user/Claude/handoff')
-HANDOFF_MEDIA = HANDOFF / 'media'
-HANDOFF_EXHI = HANDOFF / 'exhibits'
+# Optional mirror of the figures: set ROUTING_HANDOFF_DIR to also write them under that directory.
+HANDOFF = Path(os.environ['ROUTING_HANDOFF_DIR']) if os.environ.get('ROUTING_HANDOFF_DIR') else None
+OUT_DIRS = [MEDIA] + ([HANDOFF / 'media', HANDOFF / 'exhibits'] if HANDOFF else [])
 
-for d in [MEDIA, HANDOFF_MEDIA, HANDOFF_EXHI]:
+for d in OUT_DIRS:
     d.mkdir(parents=True, exist_ok=True)
 
 # ── Fed paper aesthetic ──────────────────────────────────────
@@ -63,7 +64,7 @@ def add_source(fig, text="Source: Author's calculations using FRED and DefiLlama
 
 def save_all(fig, name):
     """Save to all output directories."""
-    for d in [MEDIA, HANDOFF_MEDIA, HANDOFF_EXHI]:
+    for d in OUT_DIRS:
         path = d / name
         fig.savefig(path, dpi=300, bbox_inches='tight', facecolor='white')
         print(f"  Saved: {path}")
@@ -307,7 +308,7 @@ def fix_exhibits_6_9():
 
     # Save as BOTH filenames so existing references work
     for name in ['exhibit02_rolling_correlations.png', 'exhibit14_rolling_corr_extended.png']:
-        for d in [MEDIA, HANDOFF_MEDIA, HANDOFF_EXHI]:
+        for d in OUT_DIRS:
             path = d / name
             fig.savefig(path, dpi=300, bbox_inches='tight', facecolor='white')
             print(f"  Saved: {path}")

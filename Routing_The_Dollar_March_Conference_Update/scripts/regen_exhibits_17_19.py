@@ -8,6 +8,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import matplotlib.ticker as mticker
+import os
 from pathlib import Path
 import sys
 import warnings
@@ -19,11 +20,11 @@ MEDIA = BASE / 'media'
 DATA_PROC = BASE / 'data' / 'processed'
 EXHIBITS_DIR = BASE / 'data' / 'exhibits'
 
-HANDOFF = Path('/home/user/Claude/handoff')
-HANDOFF_MEDIA = HANDOFF / 'media'
-HANDOFF_EXHI = HANDOFF / 'exhibits'
+# Optional mirror of the figures: set ROUTING_HANDOFF_DIR to also write them under that directory.
+HANDOFF = Path(os.environ['ROUTING_HANDOFF_DIR']) if os.environ.get('ROUTING_HANDOFF_DIR') else None
+OUT_DIRS = [MEDIA] + ([HANDOFF / 'media', HANDOFF / 'exhibits'] if HANDOFF else [])
 
-for d in [MEDIA, EXHIBITS_DIR, HANDOFF_MEDIA, HANDOFF_EXHI]:
+for d in OUT_DIRS + [EXHIBITS_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, str(BASE / 'scripts'))
@@ -94,7 +95,7 @@ def fix_exhibit17():
         fig.savefig(EXHIBITS_DIR / f'{fname}{ext}',
                     dpi=300, bbox_inches='tight', facecolor='white')
     # Copy to media locations
-    for d in [MEDIA, HANDOFF_MEDIA, HANDOFF_EXHI]:
+    for d in OUT_DIRS:
         fig.savefig(d / f'{fname}.png',
                     dpi=300, bbox_inches='tight', facecolor='white')
         print(f'  Saved: {d / fname}.png')
@@ -205,7 +206,7 @@ def fix_exhibit19():
     fig.tight_layout(rect=[0, 0, 0.97, 0.95])
 
     fname = 'exhibit21b_network_timeseries.png'
-    for d in [MEDIA, HANDOFF_MEDIA, HANDOFF_EXHI]:
+    for d in OUT_DIRS:
         path = d / fname
         fig.savefig(path, dpi=300, bbox_inches='tight', facecolor='white')
         print(f'  Saved: {path}')

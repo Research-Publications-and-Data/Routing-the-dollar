@@ -82,3 +82,21 @@
   folder) and in scripts/build_supplement.py, which writes it. ADF* = -4.28 does not reach even the 10 percent value
   (-5.23), so the test still does not reject. paper_v25.md, the March conference text kept as a record, still prints
   -5.96.
+
+## Script Portability
+
+- Fourteen scripts read their inputs from, or wrote copies of their outputs to, /home/user/Claude, the folder they
+  were written in, which exists on no reader's machine, so each stopped before computing anything:
+  12_international_clii_mapping.py, phase2_phase3_compute.py, phase4_robustness.py, phase4b_robustness.py,
+  regen_clii_csv.py, regen_exhibit10_usecase.py, regen_exhibit31.py, regen_exhibit40.py, regen_exhibit4_tbill_defi.py,
+  regen_exhibit4_title.py, regen_exhibits.py, regen_exhibits_17_19.py, regen_exhibits_20_21_22_30_34.py and
+  regen_exhibits_28_25_6_9.py. Each now finds the package from its own location and reads and writes the package's
+  data/ and media/ folders. A second copy of a figure or CSV goes under ROUTING_HANDOFF_DIR only when that variable is
+  set, as build_exhibit4_data.py already does. No computation changes.
+- Run from scripts/ (Python 3.11, numpy 2.4.6, pandas 3.0.5, scipy 1.17.1, statsmodels 0.15.0, matplotlib 3.10.9),
+  twelve of the fourteen now finish, and the eight CSV files they write are byte-identical to the ones the package
+  ships. phase4_robustness.py and phase4b_robustness.py still stop at their first task. Seven of their nine tasks read
+  the variant A tier shares (tier1_A_share), while data/processed/exhibit_C1_gateway_shares_daily_upgraded.csv ships
+  variant B only (tier1_B_share), or the earlier ten-gateway volumes in data/raw/dune_gateway_volume.csv, which the
+  package does not ship. The other two, phase4_robustness.py's trivariate extension (C3) and phase4b_robustness.py's
+  cointegration stability (C3b), run when called on their own.

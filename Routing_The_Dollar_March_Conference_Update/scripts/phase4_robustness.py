@@ -18,7 +18,7 @@ from scipy import stats
 warnings.filterwarnings("ignore")
 
 # ── Paths ────────────────────────────────────────────────────
-BASE = Path('/home/user/Claude/handoff')
+BASE = Path(__file__).resolve().parent.parent   # the package root
 MEDIA = BASE / 'media'
 DATA_PROC = BASE / 'data' / 'processed'
 DATA_RAW = BASE / 'data' / 'raw'
@@ -26,8 +26,8 @@ MEDIA.mkdir(parents=True, exist_ok=True)
 DATA_PROC.mkdir(parents=True, exist_ok=True)
 
 # Actual file locations (adapted from exploration)
-TIER_SHARES = '/home/user/Claude/exhibit_C1_gateway_shares_daily_upgraded.csv'
-CONCENTRATION = '/home/user/Claude/exhibit_C2_concentration_daily_upgraded.csv'
+TIER_SHARES = str(DATA_PROC / 'exhibit_C1_gateway_shares_daily_upgraded.csv')
+CONCENTRATION = str(DATA_PROC / 'exhibit_C2_concentration_daily_upgraded.csv')
 GATEWAY_VOL = BASE / 'data' / 'raw' / 'dune_gateway_volume.csv'
 ETH_TOTAL = BASE / 'data' / 'raw' / 'dune_eth_total_v2.csv'
 FRED = BASE / 'data' / 'raw' / 'fred_wide.csv'

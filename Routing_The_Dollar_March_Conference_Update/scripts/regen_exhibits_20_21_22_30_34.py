@@ -6,6 +6,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import matplotlib.ticker as mticker
+import os
 from pathlib import Path
 import warnings
 warnings.filterwarnings('ignore')
@@ -16,11 +17,11 @@ MEDIA = BASE / 'media'
 DATA_PROC = BASE / 'data' / 'processed'
 DATA_RAW = BASE / 'data' / 'raw'
 
-HANDOFF = Path('/home/user/Claude/handoff')
-HF_MEDIA = HANDOFF / 'media'
-HF_EXHI = HANDOFF / 'exhibits'
+# Optional mirror of the figures: set ROUTING_HANDOFF_DIR to also write them under that directory.
+HANDOFF = Path(os.environ['ROUTING_HANDOFF_DIR']) if os.environ.get('ROUTING_HANDOFF_DIR') else None
+OUT_DIRS = [MEDIA] + ([HANDOFF / 'media', HANDOFF / 'exhibits'] if HANDOFF else [])
 
-for d in [MEDIA, HF_MEDIA, HF_EXHI]:
+for d in OUT_DIRS:
     d.mkdir(parents=True, exist_ok=True)
 
 # ── Colors ───────────────────────────────────────────────────
@@ -37,7 +38,7 @@ RED = '#CC3333'
 
 
 def save_all(fig, name):
-    for d in [MEDIA, HF_MEDIA, HF_EXHI]:
+    for d in OUT_DIRS:
         fig.savefig(d / name, dpi=300, bbox_inches='tight', facecolor='white')
         print(f'  Saved: {d / name}')
     plt.close(fig)

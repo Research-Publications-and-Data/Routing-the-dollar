@@ -9,17 +9,20 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import warnings
+import os
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
 
 # ── Paths ────────────────────────────────────────────────────
-BASE = Path('/home/user/Claude/handoff')
+BASE = Path(__file__).resolve().parent.parent   # the package root
 RAW = BASE / 'data' / 'raw'
 PROC = BASE / 'data' / 'processed'
-EXHI = BASE / 'exhibits'
 MEDIA = BASE / 'media'
-for d in [PROC, EXHI, MEDIA]:
+# Optional mirror of the figures: set ROUTING_HANDOFF_DIR to also write them under that directory.
+HANDOFF = Path(os.environ['ROUTING_HANDOFF_DIR']) if os.environ.get('ROUTING_HANDOFF_DIR') else None
+FIG_DIRS = ([HANDOFF / 'exhibits', HANDOFF / 'media'] if HANDOFF else []) + [MEDIA]
+for d in [PROC] + FIG_DIRS:
     d.mkdir(parents=True, exist_ok=True)
 
 EXPANDED = RAW / 'dune_eth_daily_expanded_v2.csv'
@@ -54,10 +57,10 @@ matplotlib.rcParams.update({
 
 
 def save_fig(fig, filename):
-    for d in [EXHI, MEDIA]:
+    for d in FIG_DIRS:
         fig.savefig(d / filename, dpi=300, bbox_inches='tight', facecolor='white')
     plt.close(fig)
-    print(f"  Saved: {EXHI / filename}")
+    print(f"  Saved: {MEDIA / filename}")
 
 
 def save_csv(df, filename):

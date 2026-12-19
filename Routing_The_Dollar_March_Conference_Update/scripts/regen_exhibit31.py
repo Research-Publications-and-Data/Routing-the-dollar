@@ -8,15 +8,17 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import os
 from pathlib import Path
 
 # ── Paths ────────────────────────────────────────────────────
-BASE = Path('/home/user/Claude/handoff')
+BASE = Path(__file__).resolve().parent.parent   # the package root
 PROC = BASE / 'data' / 'processed'
-EXHI = BASE / 'exhibits'
-MEDIA = BASE / 'media'
-MEDIA_V25 = Path(__file__).resolve().parent.parent / 'media'
-for d in [EXHI, MEDIA, MEDIA_V25]:
+MEDIA_V25 = BASE / 'media'
+# Optional mirror of the figure: set ROUTING_HANDOFF_DIR to also write it under that directory.
+HANDOFF = Path(os.environ['ROUTING_HANDOFF_DIR']) if os.environ.get('ROUTING_HANDOFF_DIR') else None
+OUT_DIRS = ([HANDOFF / 'exhibits', HANDOFF / 'media'] if HANDOFF else []) + [MEDIA_V25]
+for d in OUT_DIRS:
     d.mkdir(parents=True, exist_ok=True)
 
 # ── Style ────────────────────────────────────────────────────
@@ -106,7 +108,7 @@ ax2.legend(fontsize=8)
 fig.tight_layout()
 
 # Save to all output locations
-for d in [EXHI, MEDIA, MEDIA_V25]:
+for d in OUT_DIRS:
     outpath = d / 'exhibit_weekend_dayofweek.png'
     fig.savefig(outpath, dpi=300, bbox_inches='tight', facecolor='white')
     print(f"Saved: {outpath}")

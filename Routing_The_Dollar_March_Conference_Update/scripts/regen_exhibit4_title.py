@@ -9,14 +9,15 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
+import os
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 MEDIA = BASE / 'media'
 
-HANDOFF = Path('/home/user/Claude/handoff')
-HANDOFF_MEDIA = HANDOFF / 'media'
-HANDOFF_EXHI = HANDOFF / 'exhibits'
+# Optional mirror of the figures: set ROUTING_HANDOFF_DIR to also write them under that directory.
+HANDOFF = Path(os.environ['ROUTING_HANDOFF_DIR']) if os.environ.get('ROUTING_HANDOFF_DIR') else None
+OUT_DIRS = [MEDIA] + ([HANDOFF / 'media', HANDOFF / 'exhibits'] if HANDOFF else [])
 
 # ── Load FRED data ───────────────────────────────────────────
 fred = pd.read_csv(BASE / 'data' / 'raw' / 'fred_wide.csv',
@@ -63,7 +64,7 @@ fig.tight_layout()
 
 # Save to all locations
 filename = 'exhibit13_yield_spread.png'
-for d in [MEDIA, HANDOFF_MEDIA, HANDOFF_EXHI]:
+for d in OUT_DIRS:
     d.mkdir(parents=True, exist_ok=True)
     path = d / filename
     fig.savefig(path, dpi=200, bbox_inches='tight')
