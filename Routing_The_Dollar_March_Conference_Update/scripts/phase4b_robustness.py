@@ -69,8 +69,8 @@ CLII_SCORES = {
     'Circle': 0.92, 'Paxos': 0.88, 'PayPal': 0.88, 'Coinbase': 0.85,
     'Gemini': 0.82, 'BitGo': 0.80, 'Robinhood': 0.75, 'Kraken': 0.58,
     'Tether': 0.45, 'Bybit': 0.40, 'OKX': 0.40, 'Binance': 0.38,
-    'Aave V3': 0.18, 'Compound V3': 0.18, 'Uniswap V3': 0.15,
-    'Uniswap Universal Router': 0.15, '1inch': 0.12, 'Curve 3pool': 0.12,
+    'Aave V3': 0.20, 'Compound V3': 0.18, 'Uniswap V3': 0.15,
+    'Uniswap Universal Router': 0.15, '1inch': 0.18, 'Curve 3pool': 0.18,
     'Tornado Cash': 0.02
 }
 

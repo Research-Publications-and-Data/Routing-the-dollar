@@ -128,6 +128,7 @@ python audit_replication_package.py # Structural audit
 
 # Exhibits
 python regen_exhibits.py            # Regenerate all paper exhibits
+python clii_retention_exhibit19.py  # C4: CLII and stress-window retention (the manuscript's Exhibit 19)
 python build_supplement.py          # Build online supplement docx
 ```
 

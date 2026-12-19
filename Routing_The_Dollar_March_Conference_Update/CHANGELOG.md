@@ -181,3 +181,28 @@
   and every file they write is new or equal to the shipped one. Seven of the Dune query scripts stop at their own
   "Set DUNE_API_KEY" check, 20f_solana_expansion.py stops at its first Dune request, and 30_integrate_kraken_okx.py
   stops on data/raw/dune_kraken_okx_discovery.csv, which 29's Dune step writes.
+
+## CLII Composites
+
+- Four producers computed with CLII composites other than the manuscript's Table B2 (the Table 2a scores).
+  phase4_robustness.py and phase4b_robustness.py (CLII_SCORES) and regen_exhibits.py (regen_c6) held the gateway
+  registry's composites for Aave V3, 1inch and Curve 3pool (0.18, 0.12 and 0.12, where Table B2 has 0.20, 0.18 and
+  0.18). 38_phase1_net_computations.py held seven older scores (Kraken 0.42, Bybit 0.38, Robinhood 0.38, Uniswap V3
+  and Uniswap Universal Router 0.12, Compound V3 0.15 and Aave V3 0.10, where Table B2 has 0.58, 0.40, 0.75, 0.15,
+  0.18 and 0.20). All four now hold Table B2's composites.
+- C4 (media/exhibit_clii_continuous.png) is now drawn by scripts/clii_retention_exhibit19.py, the manuscript's
+  Exhibit 19 producer run on the package's own data (data/raw/dune_eth_daily_expanded_v2.csv,
+  data/processed/gateway_registry_expanded.csv and data/processed/svb_retention_v2.json), 12 gateways per episode,
+  on Table B2's composites. Its printed output is the manuscript producer's, line for line: SVB r = -0.38 (p = 0.23,
+  n = 12), BUSD r = -0.41 (p = 0.19, n = 12), pooled r = -0.30 (p = 0.15, n = 24), pooled log retention on CLII with
+  episode effects -0.95 (HC3 p = 0.030), and CLII against log gateway volume r = -0.07 (p = 0.78, 17 entities). It
+  also writes data/processed/clii_retention.json.
+- phase4_robustness.py's own C4 task (the ten-gateway file, SVB n = 8, BUSD n = 6) now writes
+  media/exhibit_clii_continuous_tengateway.png, so running it no longer replaces C4. On Table B2's composites its
+  pooled r is -0.30 (p = 0.29, n = 14), where the registry's gave -0.34.
+- C7 (media/exhibit_clii_weight_grid.png) is redrawn on Table B2's composites. Its findings are unchanged: 18 of 19
+  entities keep their tier under all five weightings, and Robinhood moves from Tier 2 to Tier 1 under the
+  license-heavy and compliance-heavy weights (the manuscript's Exhibit 22).
+- paper_v25.md and the March supplement are not edited: the current manuscript supersedes them. They still print
+  C4's March numbers (pooled r = -0.34 and a monotonic quartile gradient, from the ten-gateway file) and C8's 0/19
+  tier changes, where C8's figure, redrawn on Table B2's dimension scores, shows 1/19 (Robinhood).

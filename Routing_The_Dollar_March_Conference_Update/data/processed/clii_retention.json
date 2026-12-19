@@ -1,0 +1,240 @@
+{
+  "positive_control": {
+    "svb_matched_of_12": 11,
+    "svb_r": -0.419329813108688,
+    "busd_r": -0.3939013919426578
+  },
+  "clii_differences_in_set": {
+    "Curve 3pool": [
+      0.18,
+      0.12
+    ],
+    "1inch": [
+      0.18,
+      0.12
+    ]
+  },
+  "printed": {
+    "svb": {
+      "n": 12,
+      "pearson": -0.3751199022172914,
+      "pearson_p": 0.22954889919356022,
+      "spearman": -0.5114837324790473,
+      "spearman_p": 0.08918443060782336,
+      "pearson_log": -0.40195733838480874,
+      "pearson_log_p": 0.19522806866011475
+    },
+    "svb_drop_circle": {
+      "n": 11,
+      "pearson": -0.28468763832702937,
+      "pearson_p": 0.396159558424696,
+      "spearman": -0.4000264261883815,
+      "spearman_p": 0.22283492947925324,
+      "pearson_log": -0.2609484827673958,
+      "pearson_log_p": 0.4383169904115574
+    },
+    "svb_clean_baseline": {
+      "n": 12,
+      "pearson": -0.38693988720949984,
+      "pearson_p": 0.2140175574636798,
+      "spearman": -0.46915404427388474,
+      "spearman_p": 0.12388713354998176,
+      "pearson_log": -0.3155138488904275,
+      "pearson_log_p": 0.3177967769819161
+    },
+    "busd": {
+      "n": 12,
+      "pearson": -0.4098623353807935,
+      "pearson_p": 0.1857603878933733,
+      "spearman": -0.402132037949044,
+      "spearman_p": 0.195015688108231,
+      "pearson_log": -0.30848009313777475,
+      "pearson_log_p": 0.32928830545680365
+    },
+    "pooled_log_fe": {
+      "n": 24,
+      "coef": -0.9546967842180369,
+      "t": -2.1741458835604823,
+      "p": 0.02969418102381144,
+      "r2": 0.37275691227473273
+    },
+    "pooled_raw": {
+      "n": 24,
+      "pearson": -0.30493896528870335,
+      "pearson_p": 0.14736185729851312,
+      "spearman": -0.37029685203364215,
+      "spearman_p": 0.07488463185993215,
+      "pearson_log": -0.29815132299870306,
+      "pearson_log_p": 0.15704301584476177
+    },
+    "svb_quartile_means": [
+      4.5834165615123,
+      6.020671312855586,
+      2.187135382965221,
+      3.6531286425694596
+    ],
+    "svb_quartile_members": [
+      [
+        "Uniswap V3 0.15",
+        "Compound V3 0.18",
+        "1inch 0.18"
+      ],
+      [
+        "Curve 3pool 0.18",
+        "Binance 0.38",
+        "Bybit 0.40"
+      ],
+      [
+        "OKX 0.40",
+        "Tether 0.45",
+        "Kraken 0.58"
+      ],
+      [
+        "BitGo 0.80",
+        "Coinbase 0.85",
+        "Circle 0.92"
+      ]
+    ],
+    "svb_tercile_means": [
+      6.547651269323743,
+      2.5055961912996496,
+      3.2800164643035323
+    ],
+    "svb_tercile_members": [
+      [
+        "Uniswap V3 0.15",
+        "Compound V3 0.18",
+        "1inch 0.18",
+        "Curve 3pool 0.18"
+      ],
+      [
+        "Binance 0.38",
+        "Bybit 0.40",
+        "OKX 0.40",
+        "Tether 0.45"
+      ],
+      [
+        "Kraken 0.58",
+        "BitGo 0.80",
+        "Coinbase 0.85",
+        "Circle 0.92"
+      ]
+    ],
+    "all_episode_estimates_negative": true
+  },
+  "registry_file": {
+    "svb": {
+      "n": 12,
+      "pearson": -0.419329813108688,
+      "pearson_p": 0.1748034036400023,
+      "spearman": -0.5719333452453407,
+      "spearman_p": 0.052015142433990275,
+      "pearson_log": -0.4362020756641491,
+      "pearson_log_p": 0.15630159755359577
+    },
+    "svb_drop_circle": {
+      "n": 11,
+      "pearson": -0.33966766816093436,
+      "pearson_p": 0.3067933996621582,
+      "spearman": -0.4794570532260843,
+      "spearman_p": 0.1356259343726006,
+      "pearson_log": -0.307013606753291,
+      "pearson_log_p": 0.35844010046137603
+    },
+    "svb_clean_baseline": {
+      "n": 12,
+      "pearson": -0.43402524300920575,
+      "pearson_p": 0.1586153423385878,
+      "spearman": -0.5263190293668779,
+      "spearman_p": 0.07877314499701281,
+      "pearson_log": -0.3523845638207143,
+      "pearson_log_p": 0.2612622151413946
+    },
+    "busd": {
+      "n": 12,
+      "pearson": -0.3939013919426578,
+      "pearson_p": 0.20517637811968212,
+      "spearman": -0.42807281055172736,
+      "spearman_p": 0.165052806369413,
+      "pearson_log": -0.3069691680806128,
+      "pearson_log_p": 0.3317859124769455
+    },
+    "pooled_log_fe": {
+      "n": 24,
+      "coef": -0.9561618818307697,
+      "t": -2.2709140022907963,
+      "p": 0.023152184441032977,
+      "r2": 0.38070788437894776
+    },
+    "pooled_raw": {
+      "n": 24,
+      "pearson": -0.3275172585405737,
+      "pearson_p": 0.11821861277159434,
+      "spearman": -0.3858340073143436,
+      "spearman_p": 0.06258367853796949,
+      "pearson_log": -0.31119958790154645,
+      "pearson_log_p": 0.13881546220496183
+    },
+    "svb_quartile_means": [
+      7.719702943033684,
+      2.884384931334202,
+      2.187135382965221,
+      3.6531286425694596
+    ],
+    "svb_quartile_members": [
+      [
+        "1inch 0.12",
+        "Curve 3pool 0.12",
+        "Uniswap V3 0.15"
+      ],
+      [
+        "Compound V3 0.18",
+        "Binance 0.38",
+        "Bybit 0.40"
+      ],
+      [
+        "OKX 0.40",
+        "Tether 0.45",
+        "Kraken 0.58"
+      ],
+      [
+        "BitGo 0.80",
+        "Coinbase 0.85",
+        "Circle 0.92"
+      ]
+    ],
+    "svb_tercile_means": [
+      6.547651269323743,
+      2.5055961912996496,
+      3.2800164643035323
+    ],
+    "svb_tercile_members": [
+      [
+        "1inch 0.12",
+        "Curve 3pool 0.12",
+        "Uniswap V3 0.15",
+        "Compound V3 0.18"
+      ],
+      [
+        "Binance 0.38",
+        "Bybit 0.40",
+        "OKX 0.40",
+        "Tether 0.45"
+      ],
+      [
+        "Kraken 0.58",
+        "BitGo 0.80",
+        "Coinbase 0.85",
+        "Circle 0.92"
+      ]
+    ],
+    "all_episode_estimates_negative": true
+  },
+  "volume_falsification": {
+    "n": 17,
+    "r": -0.07452510519707209,
+    "p": 0.7762074005886243,
+    "r_registry_file": -0.07645146851375552,
+    "p_registry_file": 0.7705663781472897
+  }
+}

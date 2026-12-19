@@ -26,10 +26,10 @@ INTERNAL_RATES = {
 # ── CLII scores ──────────────────────────────────────────────
 CLII = {
     "Circle": 0.92, "Paxos": 0.88, "Coinbase": 0.85, "Gemini": 0.82, "BitGo": 0.80,
-    "Tether": 0.45, "Binance": 0.38, "Kraken": 0.42, "OKX": 0.40, "Bybit": 0.38,
-    "Robinhood": 0.38,
-    "Curve 3pool": 0.18, "1inch": 0.18, "Uniswap V3": 0.12, "Uniswap Universal Router": 0.12,
-    "Compound V3": 0.15, "Aave V3": 0.10, "Tornado Cash": 0.02,
+    "Tether": 0.45, "Binance": 0.38, "Kraken": 0.58, "OKX": 0.40, "Bybit": 0.40,
+    "Robinhood": 0.75,
+    "Curve 3pool": 0.18, "1inch": 0.18, "Uniswap V3": 0.15, "Uniswap Universal Router": 0.15,
+    "Compound V3": 0.18, "Aave V3": 0.20, "Tornado Cash": 0.02,
 }
 
 
