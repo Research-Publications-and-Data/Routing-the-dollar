@@ -4,7 +4,7 @@
 
 | Source | Series | Frequency | Access |
 |--------|--------|-----------|--------|
-| FRED | Fed total assets (WALCL), ON RRP (RRPONTSYD), T-bill (DTB3), SOFR, DFF, 10Y, deposits | Daily/Weekly | Public API, no key required |
+| FRED | Fed total assets (WALCL), ON RRP (RRPONTSYD), T-bill (DTB3), SOFR, DFF, 10Y, 2Y (DGS2, listed by the paper and used by no result), deposits | Daily/Weekly | Public API, no key required |
 | DefiLlama | Stablecoin supply, Aave V3 USDC rate, Compound V3 USDC rate | Daily | Public API |
 | Dune Analytics | Gateway transfer volumes, address labels | Daily | Community plan (queries in `queries/dune/`) |
 | Artemis | Use-case decomposition, Solana/Tron categories | Aggregated | Via published report |

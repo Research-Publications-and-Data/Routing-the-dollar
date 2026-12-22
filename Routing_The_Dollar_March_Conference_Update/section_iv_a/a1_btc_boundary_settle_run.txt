@@ -1,0 +1,10 @@
+SETTLING THE TWO BOUNDARY CELLS: + log BTC at lags 8 and 10, 12000 draws, two seeds each.
+An independent 1,800-draw sweep gave 0.047 and 0.049 (rejects); a first pass gave 0.065 and 0.059 (does not).
+Both sit inside Monte Carlo error of 0.05 at the draw counts used, so more draws decide it.
+
+ lag     seed   trace    cv95       p       MC 95 pct CI  verdict
+   8    11111   63.00   63.78  0.0583 [0.0541, 0.0624]  does not reject
+   8    77777   63.00   63.32  0.0530 [0.0490, 0.0570]  STRADDLES 0.05
+  10    11111   67.16   67.77  0.0560 [0.0519, 0.0601]  does not reject
+  10    77777   67.16   67.58  0.0545 [0.0504, 0.0586]  does not reject
+EXIT=0

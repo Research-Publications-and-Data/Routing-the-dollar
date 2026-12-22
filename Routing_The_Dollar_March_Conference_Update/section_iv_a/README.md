@@ -36,6 +36,12 @@ python3 -I a1_v50_run_corrected.py B a1_regenerate_exhibits.py                # 
 python3 -I a1_v50_run_corrected.py B a1_multiverse_specification_grid.py
 python3 -I a1_v50_run_corrected.py B a1_verify_aggregate_block_bootstrap.py
 python3 -I a1_v50_run_corrected.py B a1_det_order_draw_designs.py
+python3 -I a1_v50_run_corrected.py B a1_v48_macro_correlations.py --basket B --fig-dir figures_B   # Exhibits 5, 6, Table 4
+python3 a1_v48_macro_correlations.py                                         # package basket (control)
+python3 -I a1_v50_run_corrected.py B a1_quadrivariate_lag_sweep.py           # Appendix D, about 20 minutes
+python3 a1_btc_boundary_settle.py                                            # Appendix D, earlier basket
+python3 -I a1_v50_run_corrected.py C a1_v48_macro_correlations.py --basket C  # Table 4 note (Coin Metrics series)
+python3 -I a1_v50_usdt_coverage.py                                         # Table 4 note (Coin Metrics series)
 cd ../scripts && python3 a1_conditional_null.py && python3 17_yield_spread_robustness.py
 ```
 
@@ -54,7 +60,7 @@ with the BLAS build in the same way.
 | `a1_quadrivariate_conditional_null_B.json` | `a1_quadrivariate_conditional_null.py`, corrected basket | Exhibit 20 under the conditional null: SOFR 0.012, federal funds 0.017, dollar index 0.035, VIX 0.061, 10-year yield 0.058 |
 | `a1_multiverse_B.json` | `a1_multiverse_specification_grid.py`, corrected basket | the specification grid's measured sizes (up to 1.000); total assets 0.15, securities held outright 0.025, Treasuries 0.011 |
 | `a1_verify_aggregate_block_bootstrap_B.json` | `a1_verify_aggregate_block_bootstrap.py`, corrected basket | the aggregate under the block bootstrap (0.032, interval 0.027 to 0.036), i.i.d. 0.027, Gaussian 0.032 |
-| `a1_regenerated_exhibits_B.json` | `a1_regenerate_exhibits.py`, corrected basket | the headline system's largest companion root (1.0048); its figures go to `figures_B/`, which is not committed |
+| `a1_regenerated_exhibits_B.json` | `a1_regenerate_exhibits.py`, corrected basket | the headline system's largest companion root (1.0048); its figures are `figures_B/exhibit01.png`, `exhibit02.png`, `exhibit03.png` and `exhibit20.png`, the paper's Exhibits 1, 2, 3 and 20 |
 | `a1_det_order_draw_designs_B.json` | `a1_det_order_draw_designs.py`, corrected basket | no deterministic term, p 0.06 to 0.42 across draw designs; linear trend, p 0.15 |
 | `a1_walcl_reestimation.json` | `a1_walcl_core_reestimation.py`, package basket | the bivariate Engle-Granger tests (tau -2.92, p 0.13; tau -1.12, p 0.88) and the mortgage-backed-securities system's largest companion root (1.0228). Read its retraction note: its sized p-values on WALCL and ON RRP levels systems are void, and the section prints none of them |
 | `a1_walcl_robustness.json` | `a1_walcl_robustness_reestimation.py`, package basket | the March 2023 weekly jump in total assets (0.297 trillion); the same retraction note applies |
@@ -65,6 +71,12 @@ with the BLAS build in the same way.
 | `yield_spread_variants.json` | `robustness_variants.py` | the growth regression (coefficient -0.164, t -4.96, interaction p 0.84) and the spread's ADF (p 0.053 on 156 weeks, 0.049 on 155) |
 | `../scripts/a1_conditional_null.json` | `../scripts/a1_conditional_null.py`, package basket | the mortgage-backed-securities sub-portfolio: validity check 0.038, placebos 0.36 and 0.39, seeds and lags 0.036 to 0.043, block design 0.058, regime split 0.051 and 0.049 |
 | `../data/processed/yield_spread_correlation.json` | `../scripts/17_yield_spread_robustness.py` | the correlation of the Aave and Compound spreads (r = 0.76) |
+| `macro_correlations_B.json` | `a1_v48_macro_correlations.py --basket B --fig-dir figures_B`, corrected basket | Exhibit 5 (supply against the fed funds rate -0.88, SOFR -0.86, ON RRP -0.74, securities held outright -0.87, total assets -0.87, MBS -0.95), Exhibit 6 (the 180-day window's mean -0.94 after the first cut) and Table 4 by regime on all three balance-sheet series; its figures are `figures_B/exhibit05.png` and `exhibit06.png`, the paper's Exhibits 5 and 6 |
+| `macro_correlations.json` | `a1_v48_macro_correlations.py`, package basket | the control: the Table 4 printed before the basket correction reproduces on WSHOMCB |
+| `a1_quadrivariate_lag_sweep_B.json` | `a1_quadrivariate_lag_sweep.py`, corrected basket | Appendix D's crypto-cycle controls across lags 6, 8, 10 and 12 with the adequacy filter (log Bitcoin p 0.006, 0.080, 0.077, 0.279; log Ethereum 0.235, 0.416, 0.116, 0.276), and Exhibit 20's systems across the same lags |
+| `a1_btc_boundary_settle_run.txt` | `a1_btc_boundary_settle.py`, package basket | Appendix D's two boundary cells on the earlier basket: log Bitcoin at lags 8 and 10, about 0.055 on 12,000 draws under two seeds each |
+| `macro_correlations_C.json` | `a1_v48_macro_correlations.py --basket C`, under mode C | the Table 4 note: with Coin Metrics USDT supply before June 2020 the pre-COVID row moves to -0.950, -0.446 and +0.198, and the COVID QE and full-sample rows change by at most 0.006 |
+| `usdt_coverage.json` | `a1_v50_usdt_coverage.py` | the Table 4 note's coverage: about 1 percent of Tether's issued supply in January 2019, about 67 percent at the end of 2019, roughly 90 percent or more from May 2020 |
 
 ## Inputs in this folder
 
@@ -73,3 +85,10 @@ with the BLAS build in the same way.
 - `WSHOSHO.csv`, `TREAST.csv`, `walcl_fred.csv`, `dtwexbgs_fred.csv`, `vixcls_fred.csv`: FRED series (securities held
   outright, Treasuries held outright, total assets, the broad dollar index, the VIX).
 - `btc_eth_weekly.csv`: the same file as `../scripts/btc_eth_weekly.csv`.
+- `data/coinmetrics_usdt_{omni,eth,trx}_2026-10-19.json` are NOT shipped: Coin Metrics community data is offered
+  under Coin Metrics' own terms, so the package does not redistribute it. Mode C of the wrapper and
+  `a1_v50_usdt_coverage.py` need them. Fetch each layer from the Coin Metrics community API v4 and save the response
+  body under that name in `data/`, for example
+  `https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=usdt_omni&metrics=CapMrktCurUSD,SplyCur&frequency=1d&start_time=2019-01-01&end_time=2021-01-01&page_size=10000`
+  (and the same with usdt_eth and usdt_trx). The committed runs read the copies retrieved 2026-10-19 (SHA-256 prefixes:
+  usdt_omni 494c3131c820, usdt_eth 49517cfd0f0e, usdt_trx d888450af671).

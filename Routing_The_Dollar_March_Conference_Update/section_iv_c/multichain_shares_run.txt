@@ -1,0 +1,45 @@
+========================================================================================================
+A1: MULTI-CHAIN TIER SHARES ON THE REFRESHED REGISTRIES
+========================================================================================================
+A. Is each Tier 3 volume a measurement or an allocation of an aggregate?
+   Tron   SunSwap   total $   627.1B  = 0.0375 x Artemis aggregate in 36 of 36 months (max dev 1.5e-14); n_transfers 0; source ['artemis_attributed']  -> ALLOCATION, NOT A MEASUREMENT
+   Tron   JustLend  total $   209.0B  = 0.0125 x Artemis aggregate in 36 of 36 months (max dev 1.5e-14); n_transfers 0; source ['artemis_attributed']  -> ALLOCATION, NOT A MEASUREMENT
+   Solana Jupiter   total $  2497.4B  = 0.6000 x Artemis aggregate in 36 of 36 months (max dev 3.3e-12); n_transfers 0; source ['artemis_attributed']  -> ALLOCATION, NOT A MEASUREMENT
+   Solana Raydium   total $  1040.6B  = 0.2500 x Artemis aggregate in 36 of 36 months (max dev 1.2e-11); n_transfers 0; source ['artemis_attributed']  -> ALLOCATION, NOT A MEASUREMENT
+   Solana Orca      total $   624.4B  = 0.1500 x Artemis aggregate in 36 of 36 months (max dev 1.2e-11); n_transfers 0; source ['artemis_attributed']  -> ALLOCATION, NOT A MEASUREMENT
+   Tron   Binance   total $   117.3B  n_transfers 340  source ['(blank)']  -> measured transfer volume
+   Tron   Tether    total $   480.8B  n_transfers 26,443,196  source ['(blank)']  -> measured transfer volume
+   Artemis total Tron stablecoin transfer volume, Feb 2023 to Jan 2026: $16,723.0B; 5 percent of it is $836.2B (= SunSwap + JustLend).
+
+B. Tron, ORIGINAL 10-address registry (positive control against Table G1)
+   Tier 2 $598.1B (41.7%)  Tier 3 $836.2B (58.3%)  total $1,434.3B
+   reproduces Table G1 ($1,434B; 58.3 / 41.7): True
+
+   Tron, REFRESHED 16-address registry (Dune 7561304, May 22, 2026; Table 2a Panel C)
+   Binance $1,750.3B, Bybit $371.6B, OKX $279.0B, Gate $120.4B, Tether $480.8B, Kraken $0.0B, HTX $0.0B
+   measured gateway volume $3,002.1B: Tier 1 0%, Tier 2 100%; Tier 3 not measured
+   if the synthetic Tier 3 $836.2B were counted: Tier 2 78.2%, Tier 3 21.8% of $3,838.3B
+   Tether row = original 2-address aggregate; TKHuVq alone in the refresh is $247.2B (Tier 3 share with that row instead: 23.2%)
+   neither Tier 3 contract appears in the top-20 USDT-Tron transfer-volume capture (rank 20 = $109.2B); whether that query covered contract addresses is not recorded.
+
+C. Solana, ORIGINAL 14-entity registry (positive control against the 11 percent Tier 1 share)
+   Tier 1 $49.8B (Coinbase 25.0 observed + Circle 24.8 proxy); Tier 2 $396.8B; Tier 1 share 11.1%; T1 + T2 = $446.6B (v25: $447B)
+   reproduces 11 percent and $447B: True
+
+   Solana, REFRESHED 19-entity registry (Dune 7561298, May 22, 2026; Table 2a Panel B)
+   Tier 1 $113.8B (Coinbase 89.0 observed + Circle 24.8 proxy); Tier 2 $510.2B (14 entities, Binance 305.4)
+   Tier 1 share 18.2%; Tier 2 81.8%; without Circle's proxy volume: Tier 1 14.9%
+
+D. Ethereum (51-address registry; unchanged by the refresh)
+   total $7,743.3B; volume-weighted tier shares T1 43.5%, T2 53.4%, T3 3.1% (manuscript: 43.5 / 53.4 / 3.1)
+   Tier 3 total $238.2B (the v47 sentence compared SunSwap with an Ethereum Tier 3 total of $310B)
+
+   Entity-level HHI on full-sample gross volume, measured gateway volume only
+   Ethereum only: 2,430
+   pooled across Ethereum, Solana and Tron: 2,502 (2,508 without Circle's Solana proxy)
+   largest pooled entities: Binance $4,951B (43.5%), Coinbase $1,989B (17.5%), Circle $1,490B (13.1%), Tether $859B (7.6%), Bybit $612B (5.4%)
+   Both sit above the 1,800 threshold of the 2023 Merger Guidelines. The manuscript's cross-chain figure
+   of about 2,538 has no producer and does not reproduce from the package's own multichain entity file.
+
+wrote multichain_shares.json
+EXIT=0

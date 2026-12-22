@@ -1,0 +1,242 @@
+{
+  "measured_at_utc": "2026-12-22T09:40:35Z",
+  "source": "api.stlouisfed.org (keyed FRED API)",
+  "sample_start": "2023-02-01",
+  "sample_end": "2026-01-31",
+  "calendar_days_in_sample_inclusive": 1096,
+  "series": [
+    {
+      "id": "DFF",
+      "title": "Federal Funds Effective Rate",
+      "frequency": "Daily, 7-Day",
+      "frequency_short": "D",
+      "units_short": "%",
+      "n": 1096,
+      "first": "2023-02-01",
+      "last": "2026-01-31",
+      "distinct_gap_days": [
+        1
+      ],
+      "distinct_weekdays": [
+        "Friday",
+        "Monday",
+        "Saturday",
+        "Sunday",
+        "Thursday",
+        "Tuesday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DGS2",
+      "title": "Market Yield on U.S. Treasury Securities at 2-Year Constant Maturity, Quoted on an Investment Basis",
+      "frequency": "Daily",
+      "frequency_short": "D",
+      "units_short": "%",
+      "n": 749,
+      "first": "2023-02-01",
+      "last": "2026-01-30",
+      "distinct_gap_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "distinct_weekdays": [
+        "Friday",
+        "Monday",
+        "Thursday",
+        "Tuesday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DGS10",
+      "title": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis",
+      "frequency": "Daily",
+      "frequency_short": "D",
+      "units_short": "%",
+      "n": 749,
+      "first": "2023-02-01",
+      "last": "2026-01-30",
+      "distinct_gap_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "distinct_weekdays": [
+        "Friday",
+        "Monday",
+        "Thursday",
+        "Tuesday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "SOFR",
+      "title": "Secured Overnight Financing Rate",
+      "frequency": "Daily",
+      "frequency_short": "D",
+      "units_short": "%",
+      "n": 748,
+      "first": "2023-02-01",
+      "last": "2026-01-30",
+      "distinct_gap_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "distinct_weekdays": [
+        "Friday",
+        "Monday",
+        "Thursday",
+        "Tuesday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "RRPONTSYD",
+      "title": "Overnight Reverse Repurchase Agreements: Treasury Securities Sold by the Federal Reserve in the Temporary Open Market Operations",
+      "frequency": "Daily",
+      "frequency_short": "D",
+      "units_short": "Bil. of US $",
+      "n": 748,
+      "first": "2023-02-01",
+      "last": "2026-01-30",
+      "distinct_gap_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "distinct_weekdays": [
+        "Friday",
+        "Monday",
+        "Thursday",
+        "Tuesday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "WSHOSHO",
+      "title": "Assets: Securities Held Outright: Securities Held Outright: Wednesday Level",
+      "frequency": "Weekly, As of Wednesday",
+      "frequency_short": "W",
+      "units_short": "Mil. of U.S. $",
+      "n": 157,
+      "first": "2023-02-01",
+      "last": "2026-01-28",
+      "distinct_gap_days": [
+        7
+      ],
+      "distinct_weekdays": [
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "WALCL",
+      "title": "Assets: Total Assets: Total Assets (Less Eliminations from Consolidation): Wednesday Level",
+      "frequency": "Weekly, As of Wednesday",
+      "frequency_short": "W",
+      "units_short": "Mil. of U.S. $",
+      "n": 157,
+      "first": "2023-02-01",
+      "last": "2026-01-28",
+      "distinct_gap_days": [
+        7
+      ],
+      "distinct_weekdays": [
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "WSHOMCB",
+      "title": "Assets: Securities Held Outright: Mortgage-Backed Securities: Wednesday Level",
+      "frequency": "Weekly, As of Wednesday",
+      "frequency_short": "W",
+      "units_short": "Mil. of U.S. $",
+      "n": 157,
+      "first": "2023-02-01",
+      "last": "2026-01-28",
+      "distinct_gap_days": [
+        7
+      ],
+      "distinct_weekdays": [
+        "Wednesday"
+      ]
+    }
+  ],
+  "dgs2_file_check": {
+    "file": "data/raw/DGS2_fred_source.csv",
+    "n": 749,
+    "differs_from_api": []
+  },
+  "decomposition_check": {
+    "weeks_compared": 157,
+    "residual_millions_min": 2346.0,
+    "residual_millions_max": 2348.0,
+    "residual_pct_of_total_min": 0.0292,
+    "residual_pct_of_total_max": 0.0376,
+    "components": "Treasury (TREAST) + MBS (WSHOMCB) + federal agency debt residual"
+  },
+  "extended_sample_check": {
+    "window": "2019-01-01 .. 2026-01-31",
+    "series": [
+      {
+        "id": "DFF",
+        "frequency": "Daily, 7-Day",
+        "n": 2588
+      },
+      {
+        "id": "DGS2",
+        "frequency": "Daily",
+        "n": 1770
+      },
+      {
+        "id": "DGS10",
+        "frequency": "Daily",
+        "n": 1770
+      },
+      {
+        "id": "SOFR",
+        "frequency": "Daily",
+        "n": 1768
+      },
+      {
+        "id": "RRPONTSYD",
+        "frequency": "Daily",
+        "n": 1767
+      },
+      {
+        "id": "WSHOSHO",
+        "frequency": "Weekly, As of Wednesday",
+        "n": 370
+      },
+      {
+        "id": "WALCL",
+        "frequency": "Weekly, As of Wednesday",
+        "n": 370
+      },
+      {
+        "id": "WSHOMCB",
+        "frequency": "Weekly, As of Wednesday",
+        "n": 370
+      },
+      {
+        "id": "DTB3",
+        "frequency": "Daily",
+        "n": 1770
+      }
+    ],
+    "total_observations_all_series": 12543,
+    "weekly_series": [
+      "WSHOSHO",
+      "WALCL",
+      "WSHOMCB"
+    ],
+    "series_set": "the paper's eight FRED series and DTB3, not the package pull Table C1's extended row reports",
+    "table_c1_row_producer": "a1_extended_sample_composition.py"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "A_synthetic_check": {
+    "Tron|SunSwap": {
+      "months": 36,
+      "share_of_aggregate": 0.0375,
+      "max_abs_deviation": 1.5480672299617027e-14,
+      "n_transfers": 0,
+      "data_source": [
+        "artemis_attributed"
+      ],
+      "total_B": 627.1141751276299,
+      "synthetic": true
+    },
+    "Tron|JustLend": {
+      "months": 36,
+      "share_of_aggregate": 0.0125,
+      "max_abs_deviation": 1.502790947238708e-14,
+      "n_transfers": 0,
+      "data_source": [
+        "artemis_attributed"
+      ],
+      "total_B": 209.03805837586995,
+      "synthetic": true
+    },
+    "Solana|Jupiter": {
+      "months": 36,
+      "share_of_aggregate": 0.6,
+      "max_abs_deviation": 3.2641667147004227e-12,
+      "n_transfers": 0,
+      "data_source": [
+        "artemis_attributed"
+      ],
+      "total_B": 2497.41842026705,
+      "synthetic": true
+    },
+    "Solana|Raydium": {
+      "months": 36,
+      "share_of_aggregate": 0.25,
+      "max_abs_deviation": 1.16157083951407e-11,
+      "n_transfers": 0,
+      "data_source": [
+        "artemis_attributed"
+      ],
+      "total_B": 1040.5910084446302,
+      "synthetic": true
+    },
+    "Solana|Orca": {
+      "months": 36,
+      "share_of_aggregate": 0.15,
+      "max_abs_deviation": 1.1779494046848527e-11,
+      "n_transfers": 0,
+      "data_source": [
+        "artemis_attributed"
+      ],
+      "total_B": 624.3546050667501,
+      "synthetic": true
+    }
+  },
+  "A_artemis_tron_total_B": 16723.044670070638,
+  "B_tron_original": {
+    "tier2_B": 598.1432480656373,
+    "tier3_B_synthetic": 836.1522335035,
+    "total_B": 1434.2954815691373,
+    "tier3_share": 0.582970694845067,
+    "tier2_share": 0.41702930515493297,
+    "reproduces_table_g1": true
+  },
+  "D_tron_refreshed": {
+    "entities_B": {
+      "Binance": 1750.3300000000002,
+      "Bybit": 371.555,
+      "OKX": 279.043,
+      "Gate": 120.382,
+      "Tether": 480.8003391597081,
+      "Kraken": 0.0,
+      "HTX": 0.0
+    },
+    "measured_total_B": 3002.1103391597085,
+    "tier1_share_measured": 0.0,
+    "tier2_share_measured": 1.0,
+    "tier3_B_synthetic": 836.1522335035,
+    "tier2_share_if_synthetic_counted": 0.7821534567596481,
+    "tier3_share_if_synthetic_counted": 0.2178465432403519,
+    "tether_tkhuvq_only_B": 247.171,
+    "top20_min_B": 109.209
+  },
+  "C_solana_original": {
+    "tier1_B": 49.77406441762193,
+    "tier2_B": 396.82273394661433,
+    "tier1_share": 0.11145190605918115,
+    "reproduces": true
+  },
+  "D_solana_refreshed": {
+    "tier1_B": 113.847,
+    "coinbase_B": 89.047,
+    "circle_proxy_B": 24.8,
+    "tier2_B": 510.210621052411,
+    "tier2_entities_B": {
+      "Binance": 305.388,
+      "Crypto.com": 34.383,
+      "Kraken": 40.358,
+      "Bybit": 33.636,
+      "OKX": 19.306,
+      "Bitfinex": 17.526,
+      "Gate.io": 14.534,
+      "KuCoin": 13.988,
+      "MEXC": 8.259,
+      "Bitget": 7.233,
+      "Backpack": 7.05,
+      "HTX": 5.141,
+      "Ceffu": 1.848,
+      "Tether": 1.5606210524109472
+    },
+    "tier1_share": 0.18243026951262667,
+    "tier2_share": 0.8175697304873734,
+    "tier1_share_without_circle_proxy": 0.14859552364743636
+  },
+  "D_ethereum": {
+    "total_B": 7743.298501627363,
+    "tier_B": {
+      "1": 3367.5045442023566,
+      "2": 4137.599670437572,
+      "3": 238.1942869874351
+    },
+    "tier_shares_volume_weighted": {
+      "1": 0.4348927712775929,
+      "2": 0.5343458823869437,
+      "3": 0.030761346335463527
+    }
+  },
+  "D_hhi": {
+    "ethereum_only": 2429.5053408963645,
+    "pooled_three_chains": 2502.2744810140075,
+    "pooled_without_circle_proxy": 2507.5324140167018,
+    "pooled_total_B": 11369.46646183948,
+    "pooled_entities_B": {
+      "1inch": 62.72200506233883,
+      "Aave V3": 1.5867371e-07,
+      "Binance": 4950.698705871972,
+      "BitGo": 2.612324615144169,
+      "Bybit": 611.5785704621551,
+      "Circle": 1489.9279059611301,
+      "Coinbase": 1988.8113136047443,
+      "Compound V3": 19.45805468545068,
+      "Curve 3pool": 126.27948554224179,
+      "Gemini": 2.1337726e-08,
+      "Kraken": 431.1746108851855,
+      "OKX": 566.7298721017976,
+      "Robinhood": 5e-08,
+      "Tether": 859.3948712785811,
+      "Tornado Cash": 0.0017848150200970002,
+      "Uniswap": 29.732956723710004,
+      "Crypto.com": 34.383,
+      "Bitfinex": 17.526,
+      "Gate": 134.916,
+      "KuCoin": 13.988,
+      "MEXC": 8.259,
+      "Bitget": 7.233,
+      "Backpack": 7.05,
+      "HTX": 5.141,
+      "Ceffu": 1.848
+    }
+  }
+}

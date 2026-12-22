@@ -1,0 +1,137 @@
+{
+  "measured_at_utc": "2026-12-22T09:40:40Z",
+  "window_source": "config/settings.py",
+  "count_source": "data/raw/fred_all_series.csv",
+  "window": {
+    "start": "2019-01-01",
+    "end": "2026-01-31",
+    "primary_start": "2023-02-01"
+  },
+  "rows_outside_window_in_pull": 34,
+  "series": [
+    {
+      "id": "DFF",
+      "fred_frequency": "Daily, 7-Day",
+      "class": "calendar-daily",
+      "rows": 2588,
+      "nonnull": 2588,
+      "first": "2019-01-01",
+      "last": "2026-01-31"
+    },
+    {
+      "id": "DGS10",
+      "fred_frequency": "Daily",
+      "class": "business-daily",
+      "rows": 1849,
+      "nonnull": 1770,
+      "first": "2019-01-01",
+      "last": "2026-01-30"
+    },
+    {
+      "id": "RRPONTSYD",
+      "fred_frequency": "Daily",
+      "class": "business-daily",
+      "rows": 1849,
+      "nonnull": 1767,
+      "first": "2019-01-01",
+      "last": "2026-01-30"
+    },
+    {
+      "id": "SOFR",
+      "fred_frequency": "Daily",
+      "class": "business-daily",
+      "rows": 1849,
+      "nonnull": 1768,
+      "first": "2019-01-01",
+      "last": "2026-01-30"
+    },
+    {
+      "id": "DPSACBW027SBOG",
+      "fred_frequency": "Weekly, Ending Wednesday",
+      "class": "weekly",
+      "rows": 370,
+      "nonnull": 370,
+      "first": "2019-01-02",
+      "last": "2026-01-28"
+    },
+    {
+      "id": "LTDACBW027SBOG",
+      "fred_frequency": "Weekly, Ending Wednesday",
+      "class": "weekly",
+      "rows": 370,
+      "nonnull": 370,
+      "first": "2019-01-02",
+      "last": "2026-01-28"
+    },
+    {
+      "id": "WSHOMCB",
+      "fred_frequency": "Weekly, As of Wednesday",
+      "class": "weekly",
+      "rows": 370,
+      "nonnull": 370,
+      "first": "2019-01-02",
+      "last": "2026-01-28"
+    },
+    {
+      "id": "DEMDEPSL",
+      "fred_frequency": "Monthly",
+      "class": "monthly",
+      "rows": 84,
+      "nonnull": 84,
+      "first": "2019-01-01",
+      "last": "2025-12-01"
+    },
+    {
+      "id": "SAVINGSL",
+      "fred_frequency": "Monthly",
+      "class": "monthly",
+      "rows": 25,
+      "nonnull": 16,
+      "first": "2019-01-01",
+      "last": "2021-01-01"
+    }
+  ],
+  "series_count": 9,
+  "total_rows": 9354,
+  "total_nonnull": 9103,
+  "rows_by_class": {
+    "calendar-daily": 2588,
+    "business-daily": 5547,
+    "weekly": 1110,
+    "monthly": 109
+  },
+  "table_c1_row": {
+    "total": 9354,
+    "series": 9,
+    "by_class": {
+      "calendar-daily": 2588,
+      "business-daily": 5547,
+      "weekly": 1110,
+      "monthly": 109
+    }
+  },
+  "reconstructs": true,
+  "table_c1_deposit_rows": {
+    "DPSACBW027SBOG": {
+      "n": 157,
+      "last_observation": "2026-01-28",
+      "printed": 157
+    },
+    "LTDACBW027SBOG": {
+      "n": 157,
+      "last_observation": "2026-01-28",
+      "printed": 157
+    },
+    "DEMDEPSL": {
+      "n": 35,
+      "last_observation": "2025-12-01",
+      "printed": 35
+    },
+    "SAVINGSL": {
+      "n": 0,
+      "last_observation": "2020-04-01",
+      "printed": 0
+    }
+  },
+  "deposit_rows_match": true
+}

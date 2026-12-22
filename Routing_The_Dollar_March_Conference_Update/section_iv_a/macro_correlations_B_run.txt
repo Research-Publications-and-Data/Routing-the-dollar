@@ -1,0 +1,42 @@
+[a1_v50_run_corrected] mode=B corrected_frames=[2588]
+====================================================================================================
+A1: EXHIBIT 5, EXHIBIT 6 AND TABLE 4
+====================================================================================================
+basket B: the corrected basket of Section III.C; matplotlib 3.10.9, pandas 3.0.5, numpy 2.4.6
+Exhibit 5 (weekly, n = 157): correlation of total stablecoin supply with
+   Total supply               +1.000
+   USDT                       +0.985
+   USDC                       +0.973
+   Fed funds rate             -0.877
+   SOFR                       -0.861
+   10-year Treasury           +0.238
+   ON RRP                     -0.736
+   Securities held outright   -0.865
+   Fed total assets           -0.873
+   Fed MBS holdings           -0.946
+   native-frequency, pairwise (the v47 text's basis): WALCL -0.873, WSHOMCB -0.946, DFF -0.887, SOFR -0.868
+
+Table 4: regime correlations, weekly H.4.1 Wednesdays, January 2019 to January 2026
+   CHECK 1: the corrected-basket Table 4 the paper prints (Section IV.A.3) reproduces to 3 decimals on WSHOMCB, WSHOSHO and WALCL: True
+   regime          n   MBS (WSHOMCB)   SHO (WSHOSHO)   total (WALCL)
+   Pre-COVID      61          -0.979          -0.097          +0.522
+   COVID QE      109          +0.929          +0.903          +0.878
+   Tightening    126          -0.034          -0.026          -0.130
+   Easing         74          -0.984          -0.977          -0.964
+   Full sample   370          +0.570          +0.521          +0.468
+   pre-COVID path ($ trillion, first and last H.4.1 week): WSHOMCB 1.64 to 1.37, WSHOSHO 3.86 to 3.85, WALCL 4.06 to 4.16; WALCL low 3.76 on 2019-08-28
+
+Exhibit 6: rolling correlations on the series the published figure plots (WSHOMCB)
+   WSHOMCB  full-sample r +0.570; 180-day mean before the cut: since January 2019 +0.288, primary sample +0.065; after the cut -0.943
+   WSHOSHO  full-sample r +0.521; 180-day mean before the cut: since January 2019 +0.472, primary sample +0.053; after the cut -0.946
+   WALCL    full-sample r +0.468; 180-day mean before the cut: since January 2019 +0.436, primary sample -0.147; after the cut -0.938
+   v47 text: 'averaged -0.95 on the 180-day window after the September 2024 rate cut versus -0.29
+   before it'. After reproduces at -0.94; no window before the cut gives -0.29,
+   and the January 2019 to cut average is +0.29, the same magnitude with
+   the opposite sign.
+
+   CHECK 2: the Exhibit 5 and Exhibit 6 values Section IV.A.2 and the two captions print reproduce at two decimals (n = 157): True
+   Exhibit 5 DFF -0.88; Exhibit 5 SOFR -0.86; Exhibit 5 RRPONTSYD -0.74; Exhibit 5 WSHOSHO -0.87; Exhibit 5 WALCL -0.87; Exhibit 5 WSHOMCB -0.95; Exhibit 6 WSHOMCB r180_mean_after_cut -0.94; Exhibit 6 WSHOMCB r180_mean_before_cut_since_2019 +0.29; Exhibit 6 WSHOMCB r180_mean_before_cut_primary +0.06; Exhibit 6 WSHOMCB full_sample_r +0.57
+
+wrote macro_correlations_B.json, section_iv_a/figures_B/exhibit05.png, section_iv_a/figures_B/exhibit06.png
+EXIT=0

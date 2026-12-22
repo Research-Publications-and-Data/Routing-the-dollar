@@ -1,0 +1,2 @@
+wrote figures/exhibit13.png (1938, 1759)
+EXIT=0

@@ -1,0 +1,37 @@
+[a1_v50_run_corrected] mode=C corrected_frames=[2588] usdt_rows_replaced_before_2020-06-01=['517 (2019-01-01 to 2020-05-31)']
+====================================================================================================
+A1: EXHIBIT 5, EXHIBIT 6 AND TABLE 4
+====================================================================================================
+basket C: the corrected basket with Coin Metrics USDT before June 2020 (the Table 4 note); matplotlib 3.10.9, pandas 3.0.5, numpy 2.4.6
+Exhibit 5 (weekly, n = 157): correlation of total stablecoin supply with
+   Total supply               +1.000
+   USDT                       +0.985
+   USDC                       +0.973
+   Fed funds rate             -0.877
+   SOFR                       -0.861
+   10-year Treasury           +0.238
+   ON RRP                     -0.736
+   Securities held outright   -0.865
+   Fed total assets           -0.873
+   Fed MBS holdings           -0.946
+   native-frequency, pairwise (the v47 text's basis): WALCL -0.873, WSHOMCB -0.946, DFF -0.887, SOFR -0.868
+
+Table 4: regime correlations, weekly H.4.1 Wednesdays, January 2019 to January 2026
+   CHECK 1: the Table 4 note's Coin Metrics pre-COVID row (-0.950, -0.446, +0.198) reproduces to 3 decimals: True
+   regime          n   MBS (WSHOMCB)   SHO (WSHOSHO)   total (WALCL)
+   Pre-COVID      61          -0.950          -0.446          +0.198
+   COVID QE      109          +0.927          +0.901          +0.876
+   Tightening    126          -0.034          -0.026          -0.130
+   Easing         74          -0.984          -0.977          -0.964
+   Full sample   370          +0.566          +0.516          +0.462
+   pre-COVID path ($ trillion, first and last H.4.1 week): WSHOMCB 1.64 to 1.37, WSHOSHO 3.86 to 3.85, WALCL 4.06 to 4.16; WALCL low 3.76 on 2019-08-28
+
+Exhibit 6: rolling correlations on the series the published figure plots (WSHOMCB)
+   WSHOMCB  full-sample r +0.566; 180-day mean before the cut: since January 2019 +0.303, primary sample +0.065; after the cut -0.943
+   WSHOSHO  full-sample r +0.516; 180-day mean before the cut: since January 2019 +0.473, primary sample +0.053; after the cut -0.946
+   WALCL    full-sample r +0.462; 180-day mean before the cut: since January 2019 +0.435, primary sample -0.147; after the cut -0.938
+
+   CHECK 2: the note's 'changes the COVID QE and full-sample rows by at most 0.006' against macro_correlations_B.json: largest change 0.0059 (WALCL Full sample): True
+
+wrote macro_correlations_C.json; figures not written (pass --fig-dir to render Exhibits 5 and 6)
+EXIT=0

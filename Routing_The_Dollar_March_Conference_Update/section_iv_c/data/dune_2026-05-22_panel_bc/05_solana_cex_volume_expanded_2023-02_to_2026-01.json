@@ -1,0 +1,42 @@
+{
+  "query": "TS-SOL-A1-PANELB-CEX-VOLUME-EXPANDED v1",
+  "query_id": 7561298,
+  "execution_id": "01KS8Z4J3A3K5DCKS175JVBNF5",
+  "execution_date": "2026-05-22T23:00:00Z",
+  "execution_cost_credits": 21.955,
+  "data_window": "2023-02-01 to 2026-01-31 (A1 paper sample period)",
+  "spell_source": "cex_solana.addresses (expanded registry; 27 CEXes covered)",
+  "tokens": ["USDC", "USDT"],
+  "notes": "Per-CEX gross transfer volume on Solana via expanded cex_solana.addresses spell. Compared to A1 Panel B (built on 1-address-per-entity registry), this captures dramatically more gateway flow because cex_solana.addresses has up to 32 addresses per CEX (OKX) vs A1's 1. Material findings: Bitfinex newly emerges as significant gateway ($17.5B; A1 originally absent); KuCoin volume grew 14x ($1B to $14B); Coinbase grew 3.6x ($25B to $89B); Bitget grew 7x; OKX declined 40% (may indicate A1's original OKX address was particularly high-velocity).",
+  "rows": [
+    {"entity": "Binance", "gross_volume_usd_b": 305.388, "n_transfer_legs": 10674087, "n_addresses_active": 5, "a1_panel_b_original_vol_b": 278, "delta_pct": "+10%"},
+    {"entity": "Coinbase", "gross_volume_usd_b": 89.047, "n_transfer_legs": 4434994, "n_addresses_active": 3, "a1_panel_b_original_vol_b": 25, "delta_pct": "+256% (3.6x)"},
+    {"entity": "Kraken", "gross_volume_usd_b": 40.358, "n_transfer_legs": 1629119, "n_addresses_active": 2, "a1_panel_b_original_vol_b": 21, "delta_pct": "+92%"},
+    {"entity": "Crypto.com", "gross_volume_usd_b": 34.383, "n_transfer_legs": 1066661, "n_addresses_active": 2, "a1_panel_b_original_vol_b": 28, "delta_pct": "+23%"},
+    {"entity": "Bybit", "gross_volume_usd_b": 33.636, "n_transfer_legs": 3696547, "n_addresses_active": 2, "a1_panel_b_original_vol_b": 20, "delta_pct": "+68%"},
+    {"entity": "OKX", "gross_volume_usd_b": 19.306, "n_transfer_legs": 2046518, "n_addresses_active": 9, "a1_panel_b_original_vol_b": 32, "delta_pct": "-40% (verify methodology divergence)"},
+    {"entity": "Bitfinex", "gross_volume_usd_b": 17.526, "n_transfer_legs": 75285, "n_addresses_active": 3, "a1_panel_b_original_vol_b": null, "delta_pct": "NEW Tier 2 entity (Patch 4 surfaced; volume now confirmed at $17.5B)"},
+    {"entity": "Gate.io", "gross_volume_usd_b": 14.534, "n_transfer_legs": 1505094, "n_addresses_active": 2, "a1_panel_b_original_vol_b": 15, "delta_pct": "-3%"},
+    {"entity": "KuCoin", "gross_volume_usd_b": 13.988, "n_transfer_legs": 2136749, "n_addresses_active": 4, "a1_panel_b_original_vol_b": 1, "delta_pct": "+1300% (14x)"},
+    {"entity": "MEXC", "gross_volume_usd_b": 8.259, "n_transfer_legs": 2000950, "n_addresses_active": 1, "a1_panel_b_original_vol_b": null, "delta_pct": "NEW (not in A1 Panel B; consider Tier 2 inclusion)"},
+    {"entity": "Bitget", "gross_volume_usd_b": 7.233, "n_transfer_legs": 1402158, "n_addresses_active": 1, "a1_panel_b_original_vol_b": null, "delta_pct": "<1B was placeholder; actual 7.2B (+700%+)"},
+    {"entity": "Backpack", "gross_volume_usd_b": 7.05, "n_transfer_legs": 1252438, "n_addresses_active": 6, "a1_panel_b_original_vol_b": null, "delta_pct": "NEW (not in A1 Panel B; Solana-native CEX; consider Tier 2 inclusion)"},
+    {"entity": "HTX", "gross_volume_usd_b": 5.141, "n_transfer_legs": 446502, "n_addresses_active": 4, "a1_panel_b_original_vol_b": null, "delta_pct": "NEW on Panel B (was Panel C only); consider Solana Tier 2 inclusion"},
+    {"entity": "Ceffu", "gross_volume_usd_b": 1.848, "n_transfer_legs": 1007, "n_addresses_active": 3, "a1_panel_b_original_vol_b": null, "delta_pct": "NEW; Binance institutional custody arm"},
+    {"entity": "Swissborg", "gross_volume_usd_b": 1.398, "n_transfer_legs": 2914506, "n_addresses_active": 3},
+    {"entity": "FTX", "gross_volume_usd_b": 0.046, "n_transfer_legs": 183, "n_addresses_active": 2},
+    {"entity": "CoinDCX", "gross_volume_usd_b": 0.001, "n_transfer_legs": 26, "n_addresses_active": 1},
+    {"entity": "AscendEX", "gross_volume_usd_b": 0, "n_transfer_legs": 22, "n_addresses_active": 1},
+    {"entity": "Bitstamp", "gross_volume_usd_b": 0, "n_transfer_legs": 65, "n_addresses_active": 1}
+  ],
+  "totals": {
+    "cex_gross_volume_usd_b": 600.144,
+    "a1_panel_b_original_cex_total_b": 442,
+    "delta_pct": "+36% (additional coverage from expanded registry surfaces ~$158B of gateway flow)"
+  },
+  "open_items": [
+    "Circle volume not captured (cex_solana.addresses does not label issuer wallets; A1 uses proxy estimate ~$25B; Patch 4 cited 901.7M direct treasury custody but transfer-volume side requires separate query)",
+    "Tether volume not captured (same; not in cex_solana.addresses)",
+    "Tier 3 Jupiter/Raydium/Orca volume not captured (these are DEXes; cex_solana.addresses does not cover them; A1 uses Artemis synthetic estimates which are not gateway-comparable)"
+  ]
+}

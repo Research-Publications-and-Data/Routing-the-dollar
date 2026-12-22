@@ -10,6 +10,7 @@ Routing_The_Dollar_March_Conference_Update/
 │   └── settings.py                      # Chart style, Dune API key
 ├── scripts/                             # Numbered Python pipeline (70+ scripts)
 ├── section_iv_a/                        # Producers of the numbers Section IV.A prints (see its README.md)
+├── section_iv_c/                        # Producers of the multi-chain tier shares and Exhibit 13 (see its README.md)
 ├── queries/
 │   └── dune/                            # 29 Dune Analytics SQL queries
 ├── data/
@@ -55,6 +56,9 @@ Routing_The_Dollar_March_Conference_Update/
 | `data/processed/placebo_analysis.json` | SVB stress placebo on the expanded registry's daily Tier 1 share (seven-day windows): the numbers `media/exhibit_placebo_t1_share.png` prints; written by `regen_exhibits.py` |
 | `data/raw/dtwexbgs_weekly.csv` | FRED DTWEXBGS trade-weighted dollar index (weekly) |
 | `data/raw/vixcls_weekly.csv` | FRED VIXCLS closing VIX (weekly) |
+| `data/raw/DGS2_fred_source.csv` | FRED DGS2, the two-year Treasury yield over the primary sample (FRED's public CSV export, 749 observations). The paper lists it as a source, and no result uses it |
+| `data/processed/a1_fred_frequency_and_counts.json` | The paper's Table C1, first three FRED rows: FRED's frequency label and the primary-sample count of the eight macro series; written by `a1_fred_frequency_and_counts.py` |
+| `data/processed/a1_extended_sample_composition.json` | Table C1's other three FRED rows, the extended sample and the two deposit rows, rebuilt from `fred_all_series.csv`; written by `a1_extended_sample_composition.py` |
 | `data/processed/quadrivariate_robustness.csv` | Johansen trace stats for baseline, +DTWEXBGS, +VIX |
 | `data/processed/quadrivariate_alpha.csv` | VECM alpha coefficients for quadrivariate systems |
 | `data/processed/quadrivariate_unit_roots.csv` | ADF unit root tests on all 5 series |
@@ -116,8 +120,13 @@ python 16_quadrivariate_robustness.py      # DTWEXBGS + VIX quadrivariate Johans
 python build_exhibit4_data.py              # Exhibit 4 weekly series: ten-token basket, percent change, 155 weeks
 python 17_yield_spread_robustness.py       # Yield-spread Granger causality, Aave V3 and Compound V3 spreads
 
-# Section IV.A producers (conditional null, corrected basket): see section_iv_a/README.md for every command
+# Section IV.A and Appendix D producers (conditional null, corrected basket, Exhibits 1, 2, 3, 5, 6 and 20):
+# see section_iv_a/README.md for every command. Section IV.C and Appendix G (Table G1, Exhibit 13): section_iv_c/README.md
 python a1_conditional_null.py              # mortgage-backed-securities sub-portfolio under the conditional null
+
+# Table C1's FRED rows (both read FRED_API_KEY from the environment; the second runs its counts without it)
+python a1_fred_frequency_and_counts.py    # the eight macro series: frequency and primary-sample count
+python a1_extended_sample_composition.py  # the extended-sample and deposit rows, from data/raw/fred_all_series.csv
 
 # Verification
 python verify_claims.py             # Verify paper statistics

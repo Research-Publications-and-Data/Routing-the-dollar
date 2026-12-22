@@ -235,3 +235,43 @@
   same results, writes media/exhibit_placebo_t1_share_phase4.png and data/processed/placebo_analysis_phase4.json, so
   running it no longer replaces the shipped figure or its numbers.
 - scripts/audit_replication_package.py checks for the v51 paper files in ../paper/ in place of the March ones.
+
+## Producers for the Paper's Figures, Appendix D and Table G1
+
+- section_iv_a/figures_B/ is committed: the paper's Exhibits 1, 2, 3 and 20 (a1_regenerate_exhibits.py on the
+  corrected basket) and Exhibits 5 and 6 (a1_v48_macro_correlations.py), each matching the paper's figure with no
+  pixel off by more than 2/255 (matplotlib 3.10.9). .gitignore now keeps only section_iv_a/figures/, the
+  package-basket render, out.
+- section_iv_a/a1_v48_macro_correlations.py draws Exhibit 5 and Exhibit 6 and computes Table 4 from one producer. Under
+  a1_v50_run_corrected.py B its two checks require the values the paper prints (Table 4 on all three balance-sheet
+  series to three decimals; Exhibit 5 and Exhibit 6 to two), and on the package basket its control reproduces the
+  Table 4 printed before the basket correction. Both runs ship with their JSON.
+- section_iv_a/a1_quadrivariate_lag_sweep.py gives Appendix D's crypto-cycle controls across lags 6, 8, 10 and 12,
+  counting only cells with adequate residuals, on the corrected basket: with log Bitcoin p = 0.006, 0.080, 0.077 and
+  0.279, with log Ethereum p = 0.235, 0.416, 0.116 and 0.276, and Exhibit 20's systems across the same lags.
+  section_iv_a/a1_btc_boundary_settle.py settles the two Bitcoin cells at lags 8 and 10 on the package basket with
+  12,000 draws under two seeds each (about 0.055, as Appendix D prints).
+- New folder section_iv_c/: a1_v48_multichain_shares.py, the source of Table G1 and of the multi-chain tier shares in
+  Sections IV.C and V (its checks first prove that the Tron and Solana Tier 3 volumes are allocations of an Artemis
+  aggregate and that the original registries reproduce the figures printed before the refresh), with the two Dune
+  captures of May 22, 2026 it needs; and a1_exhibit13_3panel_figure_generator.py, which draws Exhibit 13 to match the
+  paper's figure. Both read the package's own data otherwise.
+- The Table 4 note's figures have producers too. section_iv_a/a1_v50_run_corrected.py gains mode C (USDT before June
+  2020 taken from Coin Metrics community supply on the Omni, Ethereum and Tron layers), under which
+  a1_v48_macro_correlations.py --basket C reproduces the note's pre-COVID row (-0.950, -0.446 and +0.198), and
+  section_iv_a/a1_v50_usdt_coverage.py reproduces its coverage figures (about 1, 67 and 90 percent). Coin Metrics
+  community data is offered under Coin Metrics' own terms, so the series are not redistributed here:
+  section_iv_a/README.md gives the community API request that fetches them, and both runs' outputs ship.
+
+## Table C1's FRED Rows
+
+- data/raw/DGS2_fred_source.csv ships the two-year Treasury yield over the primary sample, as FRED's public CSV export
+  returns it (749 observations). The paper's Data Sources section and its Table C1 list DGS2, and no file in this folder
+  carried it. No result in the paper uses it.
+- scripts/a1_fred_frequency_and_counts.py gives the table's first three FRED rows, the eight macro series: FRED's own
+  frequency label, and the primary-sample count (1,096 for DFF, 749 for DGS2 and DGS10, 748 for SOFR and RRPONTSYD, and
+  157 for WSHOSHO, WALCL and WSHOMCB). It also checks the DGS2 file against FRED's API: no observation differs.
+- scripts/a1_extended_sample_composition.py gives the other three from data/raw/fred_all_series.csv. The extended sample
+  holds 9 series and 9,354 rows, of which 2,588 are calendar-daily, 5,547 business-daily, 1,110 weekly and 109 monthly.
+  The deposit rows hold 157 weekly observations for each H.8 series, and 35 and 0 monthly for the H.6 ones.
+- Both write their JSON to data/processed/, and both ship.

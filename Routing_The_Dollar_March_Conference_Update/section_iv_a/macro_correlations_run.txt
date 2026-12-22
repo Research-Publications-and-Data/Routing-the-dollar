@@ -1,0 +1,37 @@
+====================================================================================================
+A1: EXHIBIT 5, EXHIBIT 6 AND TABLE 4
+====================================================================================================
+Exhibit 5 (weekly, n = 157): correlation of total stablecoin supply with
+   Total supply               +1.000
+   USDT                       +0.986
+   USDC                       +0.973
+   Fed funds rate             -0.876
+   SOFR                       -0.860
+   10-year Treasury           +0.238
+   ON RRP                     -0.740
+   Securities held outright   -0.868
+   Fed total assets           -0.876
+   Fed MBS holdings           -0.947
+   native-frequency, pairwise (the v47 text's basis): WALCL -0.876, WSHOMCB -0.947, DFF -0.886, SOFR -0.866
+
+Table 4: regime correlations, weekly H.4.1 Wednesdays, January 2019 to January 2026
+   CHECK 1: the published Table 4 reproduces to 3 decimals on WSHOMCB: True
+   regime          n   MBS (WSHOMCB)   SHO (WSHOSHO)   total (WALCL)
+   Pre-COVID      61          -0.977          -0.087          +0.530
+   COVID QE      109          +0.927          +0.899          +0.875
+   Tightening    126          +0.039          +0.047          -0.051
+   Easing         74          -0.984          -0.977          -0.964
+   Full sample   370          +0.576          +0.528          +0.474
+   pre-COVID path ($ trillion, first and last H.4.1 week): WSHOMCB 1.64 to 1.37, WSHOSHO 3.86 to 3.85, WALCL 4.06 to 4.16; WALCL low 3.76 on 2019-08-28
+
+Exhibit 6: rolling correlations on the series the published figure plots (WSHOMCB)
+   WSHOMCB  full-sample r +0.576; 180-day mean before the cut: since January 2019 +0.286, primary sample +0.077; after the cut -0.943
+   WSHOSHO  full-sample r +0.528; 180-day mean before the cut: since January 2019 +0.464, primary sample +0.063; after the cut -0.946
+   WALCL    full-sample r +0.474; 180-day mean before the cut: since January 2019 +0.428, primary sample -0.147; after the cut -0.938
+   v47 text: 'averaged -0.95 on the 180-day window after the September 2024 rate cut versus -0.29
+   before it'. After reproduces at -0.94; no window before the cut gives -0.29,
+   and the January 2019 to cut average is +0.29, the same magnitude with
+   the opposite sign.
+
+wrote macro_correlations.json; figures not written (pass --fig-dir to render Exhibits 5 and 6)
+EXIT=0

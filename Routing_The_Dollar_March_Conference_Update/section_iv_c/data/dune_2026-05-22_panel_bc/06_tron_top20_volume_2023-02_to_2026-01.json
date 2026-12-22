@@ -1,0 +1,51 @@
+{
+  "query": "TS-TRON-A1-PANELC-TOP-VOLUME-WALLETS v1",
+  "query_id": 7561304,
+  "execution_id": "01KS8ZBDR9CSP26AYJGBBT22AW",
+  "execution_date": "2026-05-22T23:10:00Z",
+  "execution_cost_credits": 49.979,
+  "data_window": "2023-02-01 to 2026-01-31 (A1 paper sample period)",
+  "tokens": ["USDT"],
+  "notes": "Top-20 USDT-Tron transfer-volume wallets across A1 paper window. Tron has no cex_tron.addresses spell equivalent of cex_solana.addresses; wallets are ranked by volume and attributed manually per Patch 4 spec + Nansen labels. Confirmed Patch 4 abbreviated address matches: TDqSqu (Binance), TWd4Wr (Binance), TU4vEr (Bybit), TLaGjw (OKX), TBA6Cy (Gate), TKHuVq (Tether/Bitfinex Treasury).",
+  "rows": [
+    {"rank": 1, "wallet": "TDqSquXBgUCLYvYC4XZgrprLK589dkhSCf", "gross_volume_usd_b": 1632.987, "n_transfer_legs": 77147692, "attribution": "Binance (TDqSqu per Patch 4); 14x A1 Panel C Binance original 117B; high-velocity hot wallet"},
+    {"rank": 2, "wallet": "TU4vEruvZwLLkSfV9bNw12EJTPvNr7Pvaa", "gross_volume_usd_b": 371.555, "n_transfer_legs": 73387413, "attribution": "Bybit (TU4vEr per Patch 4); high-velocity hot wallet"},
+    {"rank": 3, "wallet": "TTd9qHyjqiUkfTxe3gotbuTMpjU8LEbpkN", "gross_volume_usd_b": 333.618, "n_transfer_legs": 4563409, "attribution": "Unknown; medium-velocity; requires Nansen verification"},
+    {"rank": 4, "wallet": "TV6MuMXfmLbBqPZvBHdwFsDnQeVfnmiuSi", "gross_volume_usd_b": 310.178, "n_transfer_legs": 15451700, "attribution": "Unknown"},
+    {"rank": 5, "wallet": "TLaGjwhvA8XQYSxFAcAXy7Dvuue9eGYitv", "gross_volume_usd_b": 279.043, "n_transfer_legs": 66962668, "attribution": "OKX (TLaGjw per Patch 4); high-velocity"},
+    {"rank": 6, "wallet": "TFTWNgDBkQ5wQoP8RXpRznnHvAVV8x5jLu", "gross_volume_usd_b": 258.767, "n_transfer_legs": 22791823, "attribution": "Unknown"},
+    {"rank": 7, "wallet": "TKHuVq1oKVruCGLvqVexFs6dawKv6fQgFs", "gross_volume_usd_b": 247.171, "n_transfer_legs": 7887, "attribution": "Tether/Bitfinex Treasury (TKHuVq per Patch 4); LOW velocity (7,887 legs over 3 years; issuer-treasury signature)"},
+    {"rank": 8, "wallet": "TAzsQ9Gx8eqFNFSKbeXrbi45CuVPHzA8wr", "gross_volume_usd_b": 229.148, "n_transfer_legs": 26722020, "attribution": "Unknown"},
+    {"rank": 9, "wallet": "TM1zzNDZD2DPASbKcgdVoTYhfmYgtfwx9R", "gross_volume_usd_b": 228.143, "n_transfer_legs": 57310802, "attribution": "Unknown; high-velocity (~57M legs)"},
+    {"rank": 10, "wallet": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G", "gross_volume_usd_b": 226.974, "n_transfer_legs": 26173263, "attribution": "Unknown"},
+    {"rank": 11, "wallet": "TJDENsfBJs4RFETt1X1W8wMDc8M5XnJhCe", "gross_volume_usd_b": 226.804, "n_transfer_legs": 25962102, "attribution": "Unknown"},
+    {"rank": 12, "wallet": "TYASr5UV6HEcXatwdFQfmLVUqQQQMUxHLS", "gross_volume_usd_b": 224.456, "n_transfer_legs": 25908123, "attribution": "Unknown"},
+    {"rank": 13, "wallet": "TQrY8tryqsYVCYS3MFbtffiPp2ccyn4STm", "gross_volume_usd_b": 220.374, "n_transfer_legs": 25562717, "attribution": "Unknown"},
+    {"rank": 14, "wallet": "TXFBqBbqJommqZf7BV8NNYzePh97UmJodJ", "gross_volume_usd_b": 215.316, "n_transfer_legs": 1217485, "attribution": "Unknown; medium-velocity"},
+    {"rank": 15, "wallet": "TBPxhVAsuzoFnKyXtc1o2UySEydPHgATto", "gross_volume_usd_b": 146.6, "n_transfer_legs": 136, "attribution": "Unknown; EXTREMELY low velocity (136 legs); cold-storage signature"},
+    {"rank": 16, "wallet": "TK4ykR48cQQoyFcZ5N4xZCbsBaHcg6n3gJ", "gross_volume_usd_b": 124.156, "n_transfer_legs": 11150352, "attribution": "Unknown"},
+    {"rank": 17, "wallet": "TBA6CypYJizwA9XdC7Ubgc5F1bxrQ7SqPt", "gross_volume_usd_b": 120.382, "n_transfer_legs": 13698931, "attribution": "Gate (TBA6Cy per Patch 4)"},
+    {"rank": 18, "wallet": "TWd4WrZ9wn84f5x1hZhL4DHvk738ns5jwb", "gross_volume_usd_b": 117.343, "n_transfer_legs": 340, "attribution": "Binance (TWd4Wr per Patch 4); cold-storage signature (340 legs)"},
+    {"rank": 19, "wallet": "TNJkqw1L1QV3R6LPGpfRRd38ZagAoT7M9k", "gross_volume_usd_b": 112.583, "n_transfer_legs": 43675, "attribution": "Unknown; low-velocity"},
+    {"rank": 20, "wallet": "TJ5usJLLwjwn7Pw3TPbdzreG7dvgKzfQ5y", "gross_volume_usd_b": 109.209, "n_transfer_legs": 10807288, "attribution": "Unknown; high-velocity"}
+  ],
+  "patch_4_attributed_total_volume_b": {
+    "Binance": 1750.330,
+    "Bybit_TU4vEr": 371.555,
+    "OKX_TLaGjw": 279.043,
+    "Tether_Bitfinex_TKHuVq": 247.171,
+    "Gate_TBA6Cy": 120.382
+  },
+  "deltas_vs_a1_panel_c_original": {
+    "Binance": {"original_vol_b": 117, "refresh_vol_b": 1750, "delta_pct": "+1395% (15x); expanded registry captures TDqSqu high-velocity hot wallet"},
+    "Bybit": {"original_vol_b": "<0.1", "refresh_vol_b": 371.555, "delta_pct": "TU4vEr alone is +370x prior placeholder"},
+    "OKX": {"original_vol_b": "<0.1", "refresh_vol_b": 279.043, "delta_pct": "TLaGjw alone is +279x prior placeholder"},
+    "Gate": {"original_vol_b": "<0.1 (NEW per Patch 4)", "refresh_vol_b": 120.382, "delta_pct": "Patch 4 included Gate as <0.1B placeholder; actual is 120B"},
+    "Tether": {"original_vol_b": 481, "refresh_vol_b": 247.171, "delta_pct": "TKHuVq refresh is ~half of A1's Tether figure; A1 may aggregate multiple Tether-Tron addresses"}
+  },
+  "open_items": [
+    "Unknown ranks 3-15 + 19 require Nansen attribution to determine entity (cumulative ~$3T volume unaccounted for at entity level)",
+    "Bybit additional addresses TPsMJ3, TRdfD4 from Patch 4 spec not in top-20 by volume (likely smaller cold wallets)",
+    "Bybit TR fdD4 + TPsMJ3 individual volume requires targeted query"
+  ]
+}

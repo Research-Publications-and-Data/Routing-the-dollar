@@ -1,0 +1,58 @@
+{
+  "span": [
+    "2019-01-01",
+    "2021-01-01"
+  ],
+  "days": 732,
+  "jan_2019": {
+    "min": 1.0,
+    "median": 1.0,
+    "max": 1.0
+  },
+  "dec_2019": {
+    "min": 58.6,
+    "median": 66.4,
+    "max": 67.2,
+    "on_2019_12_31": 67.1
+  },
+  "jan_2020_first_days": {
+    "2020-01-01": 67.1,
+    "2020-01-02": 67.1,
+    "2020-01-03": 89.9,
+    "2020-01-04": 89.8,
+    "2020-01-05": 89.9,
+    "2020-01-06": 89.8
+  },
+  "jan_2020_median": 89.8,
+  "jan_apr_2020_monthly": {
+    "2020-01": {
+      "min": 67.1,
+      "median": 89.8
+    },
+    "2020-02": {
+      "min": 87.8,
+      "median": 90.0
+    },
+    "2020-03": {
+      "min": 65.6,
+      "median": 77.5
+    },
+    "2020-04": {
+      "min": 62.7,
+      "median": 91.0
+    }
+  },
+  "from_may_2020": {
+    "days": 246,
+    "median": 93.6,
+    "share_days_ge_90": 98.8,
+    "min": 84.6,
+    "min_on": "2020-09-15",
+    "through": "2021-01-01"
+  },
+  "checks": {
+    "CHECK 1: every day of January 2019 rounds to 1 percent": true,
+    "CHECK 2: 31 December 2019 rounds to 67 percent": true,
+    "CHECK 3: from May 2020 the median is at least 90 percent and at least 95 percent of days are at or above 90 percent": true
+  }
+}
