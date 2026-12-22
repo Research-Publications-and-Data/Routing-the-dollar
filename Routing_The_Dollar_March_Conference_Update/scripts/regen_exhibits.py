@@ -162,13 +162,13 @@ def regen_c2():
     ylim = ax2.get_ylim()
     ax2.annotate(f'SVB swing: {svb_swing:.1f} pp\n(>{pctile:.0f}th percentile)',
                  xy=(svb_swing, ylim[1] * 0.7),
-                 xytext=(svb_swing - 8, ylim[1] * 0.85),
+                 xytext=(svb_swing - 1.5, ylim[1] * 0.85), ha='right',  # the text ends left of the SVB line
                  fontsize=9, color=FED_RED, fontweight='bold',
                  arrowprops=dict(arrowstyle='->', color=FED_RED, lw=1.5))
     ax2.set_xlabel('Tier 1 Share Swing (percentage points)')
     ax2.set_ylabel('Frequency')
     ax2.set_title('Distribution of Placebo Tier 1 Share Swings (7-Day Windows)')
-    ax2.legend(loc='upper right')
+    ax2.legend(loc='center right')  # off the swing annotation, which sits at the top of the panel
 
     fig.tight_layout()
     save_fig(fig, 'exhibit_placebo_t1_share.png')

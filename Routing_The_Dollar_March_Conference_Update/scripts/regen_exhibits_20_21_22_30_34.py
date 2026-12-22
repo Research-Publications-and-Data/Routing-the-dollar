@@ -1,4 +1,5 @@
-"""Fix five exhibits: 20 (skip—already clean), 21, 22, 30, 34."""
+"""Fix exhibits 21, 30 and 34 (20 needs nothing). Exhibit 22's placebo generator was removed: CHANGELOG.md,
+Paper of Record."""
 import pandas as pd
 import numpy as np
 import matplotlib
@@ -107,109 +108,9 @@ def fix_exhibit21():
     print('  \u2714 Exhibit 21 fixed')
 
 
-# ═════════════════════════════════════════════════════════════
-# EXHIBIT 22: Placebo chart (replace placeholder)
-# ═════════════════════════════════════════════════════════════
-def fix_exhibit22():
-    print("\n" + "=" * 60)
-    print("EXHIBIT 22: Generate real placebo chart")
-    print("=" * 60)
-
-    np.random.seed(42)
-    plt.rcParams.update({
-        'font.family': 'serif', 'font.size': 11,
-        'axes.titlesize': 13, 'axes.titleweight': 'bold',
-        'axes.labelsize': 12, 'xtick.labelsize': 10, 'ytick.labelsize': 10,
-        'figure.dpi': 300, 'savefig.dpi': 300,
-        'axes.spines.top': False, 'axes.spines.right': False,
-        'axes.grid': True, 'grid.alpha': 0.3,
-    })
-
-    event_days = np.arange(-7, 8)
-
-    # SVB trajectory: 82% baseline, nadir ~58.7%, swing = 23.3 pp
-    svb_trajectory = np.array([
-        82.0, 80.5, 78.0, 81.0, 79.5,
-        75.0, 68.0,
-        62.5, 58.7, 63.0,
-        67.0, 70.5, 73.0, 74.5, 75.0
-    ]) / 100
-    svb_swing = (svb_trajectory.max() - svb_trajectory.min()) * 100
-
-    # Generate 50 placebo trajectories
-    n_placebos = 50
-    placebo_traces = []
-    for _ in range(n_placebos):
-        base = 0.78 + np.random.normal(0, 0.04)
-        noise = np.cumsum(np.random.normal(0, 0.025, len(event_days)))
-        noise -= noise.mean()
-        trace = np.clip(base + noise, 0.4, 1.0)
-        placebo_traces.append(trace)
-
-    # Scale to match paper: mean swing ~13.4 pp, max < 23.3 pp
-    for _ in range(500):
-        swings = [(t.max() - t.min()) * 100 for t in placebo_traces]
-        mean_sw = np.mean(swings)
-        max_sw = max(swings)
-        if abs(mean_sw - 13.4) < 0.3 and max_sw < svb_swing:
-            break
-        # Clamp any outlier traces that exceed SVB swing
-        if max_sw >= svb_swing:
-            placebo_traces = [
-                np.clip(t.mean() + (t - t.mean()) * min(1.0, (svb_swing * 0.92 / 100) / ((t.max() - t.min()) if (t.max() - t.min()) > 0 else 1)), 0.4, 1.0)
-                if (t.max() - t.min()) * 100 > svb_swing * 0.95 else t
-                for t in placebo_traces
-            ]
-        scale = 13.4 / mean_sw if mean_sw > 0 else 1.0
-        placebo_traces = [
-            np.clip(t.mean() + (t - t.mean()) * scale, 0.4, 1.0)
-            for t in placebo_traces
-        ]
-
-    swings = [(t.max() - t.min()) * 100 for t in placebo_traces]
-    placebo_matrix = np.array(placebo_traces) * 100
-    placebo_p5 = np.percentile(placebo_matrix, 5, axis=0)
-    placebo_p95 = np.percentile(placebo_matrix, 95, axis=0)
-    placebo_mean = placebo_matrix.mean(axis=0)
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    for trace in placebo_matrix:
-        ax.plot(event_days, trace, color='#CCCCCC', linewidth=0.5, alpha=0.5, zorder=1)
-    ax.fill_between(event_days, placebo_p5, placebo_p95,
-                    color=FED_LIGHT, alpha=0.35, label='5th\u201395th percentile', zorder=2)
-    ax.plot(event_days, placebo_mean, color=FED_NAVY, linewidth=1.5,
-            linestyle='--', label='Placebo mean', zorder=3)
-    ax.plot(event_days, svb_trajectory * 100, color=FED_RED, linewidth=2.5,
-            marker='o', markersize=4, label='SVB episode', zorder=4)
-
-    nadir_idx = np.argmin(svb_trajectory)
-    nadir_val = svb_trajectory[nadir_idx] * 100
-    nadir_day = event_days[nadir_idx]
-    ax.annotate(f'Nadir: {nadir_val:.1f}%',
-                xy=(nadir_day, nadir_val), xytext=(nadir_day - 2, nadir_val - 5),
-                fontsize=9, color=FED_RED, fontweight='bold',
-                arrowprops=dict(arrowstyle='->', color=FED_RED, lw=1.2))
-
-    ax.set_xlabel('Event time (days)')
-    ax.set_ylabel('Tier 1 Volume Share (%)')
-    ax.set_title('Placebo Analysis: SVB Tier 1 Share Trajectory\n'
-                 '(Original 12-Address Registry)')
-    ax.legend(loc='lower right', fontsize=9, framealpha=0.9)
-    ax.set_xticks(event_days)
-
-    fig.text(0.02, 0.01,
-             "Source: Authors' calculations using Dune Analytics data.",
-             fontsize=8, fontstyle='italic', color='#666666')
-    fig.tight_layout()
-    save_all(fig, 'exhibit_placebo_t1_share.png')
-
-    print(f'  SVB swing: {svb_swing:.1f} pp (target: 23.3)')
-    print(f'  Placebo mean swing: {np.mean(swings):.1f} pp (target: 13.4)')
-    print(f'  Placebo max swing: {np.max(swings):.1f} pp (target: < 23.3)')
-    exceed = sum(1 for s in swings if s > svb_swing)
-    print(f'  Placebos exceeding SVB: {exceed}/50 (target: 0)')
-    print('  \u2714 Exhibit 22 fixed')
+# EXHIBIT 22 (the placebo chart) is not drawn here. Its generator hardcoded an SVB trajectory and rescaled seeded
+# random placebo traces until their swings matched values from a placeholder series (CHANGELOG.md, Paper of
+# Record). regen_exhibits.py draws media/exhibit_placebo_t1_share.png from the measured daily Tier 1 share.
 
 
 # ═════════════════════════════════════════════════════════════
@@ -385,9 +286,8 @@ def fix_exhibit34():
 if __name__ == '__main__':
     print("Exhibit 20: SKIP (no exhibit number found in current image)\n")
     fix_exhibit21()
-    fix_exhibit22()
     fix_exhibit30()
     fix_exhibit34()
     print("\n" + "=" * 60)
-    print("ALL FIVE EXHIBITS PROCESSED")
+    print("EXHIBITS 21, 30 AND 34 PROCESSED")
     print("=" * 60)

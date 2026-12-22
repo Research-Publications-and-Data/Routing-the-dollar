@@ -1,15 +1,11 @@
-# Routing the Dollar: Gateway Infrastructure as Monetary Policy Transmission Channel
+# Routing the Dollar: Replication Package
 
-Replication package for "The Control Layer of Tokenized Dollar Assets: Gateway Infrastructure as Monetary Policy Transmission Channel," prepared for the Fifth Conference on the International Roles of the U.S. Dollar, Federal Reserve Board & Federal Reserve Bank of New York.
+Replication package for "Routing the Dollar: Gateway Infrastructure, Monetary Policy Transmission, and the Dollar's International Functions in Digital Markets," first prepared for the Fifth Conference on the International Roles of the U.S. Dollar, Federal Reserve Board & Federal Reserve Bank of New York. The paper (v51, SSRN abstract 6267698) is in [`../paper/`](../paper/).
 
 ## Repository Structure
 
 ```
 Routing_The_Dollar_March_Conference_Update/
-├── Routing_the_Dollar_March_Conference_Update.docx     # Main paper (current)
-├── Routing_the_Dollar_March_Conference_Update.pdf      # Main paper PDF
-├── Routing_the_Dollar_Supplement_March_Conference_Update.docx  # Online supplement
-├── paper_v25.md                         # Markdown source (supplement builder input)
 ├── config/
 │   └── settings.py                      # Chart style, Dune API key
 ├── scripts/                             # Numbered Python pipeline (70+ scripts)
@@ -20,7 +16,7 @@ Routing_The_Dollar_March_Conference_Update/
 │   ├── raw/                             # Source data (FRED, Dune, Artemis, CoinGecko, DefiLlama)
 │   ├── processed/                       # Computed intermediates backing paper claims
 │   └── exhibits/                        # Generated chart PNGs and PDFs
-├── media/                               # 74 exhibit PNGs embedded in paper/supplement
+├── media/                               # Exhibit PNGs the scripts write
 ├── requirements.txt
 └── .gitignore
 ```
@@ -56,6 +52,7 @@ Routing_The_Dollar_March_Conference_Update/
 | `data/processed/vecm_reconciliation.json` | VECM coefficients and Johansen test results |
 | `data/processed/fomc_events.csv` | FOMC event study: supply changes at t+1,3,5,10 |
 | `data/processed/placebo_swing_stats.csv` | SVB placebo test (50 windows) |
+| `data/processed/placebo_analysis.json` | SVB stress placebo on the expanded registry's daily Tier 1 share (seven-day windows): the numbers `media/exhibit_placebo_t1_share.png` prints; written by `regen_exhibits.py` |
 | `data/raw/dtwexbgs_weekly.csv` | FRED DTWEXBGS trade-weighted dollar index (weekly) |
 | `data/raw/vixcls_weekly.csv` | FRED VIXCLS closing VIX (weekly) |
 | `data/processed/quadrivariate_robustness.csv` | Johansen trace stats for baseline, +DTWEXBGS, +VIX |
@@ -129,7 +126,6 @@ python audit_replication_package.py # Structural audit
 # Exhibits
 python regen_exhibits.py            # Regenerate all paper exhibits
 python clii_retention_exhibit19.py  # C4: CLII and stress-window retention (the manuscript's Exhibit 19)
-python build_supplement.py          # Build online supplement docx
 ```
 
 ### Dune SQL Queries
@@ -165,3 +161,4 @@ Tier cutoffs: Tier 1 > 0.75 (strict), Tier 2 >= 0.30, Tier 3 < 0.30.
 | v41 | Full paper revision: 19 entities (51 addresses), multi-chain data, expanded econometrics |
 | v42 | Supplement sync: fixed 3 stale CLII values, added Robinhood to Table B2, verified all 11 references resolve |
 | v43 | Appendix K CLARITY reference updated to Senate substitute; ON RRP bridging clause added; static TOC removed; repeating table headers on all tables; image alt text added |
+| v51 | The paper of record (SSRN abstract 6267698) replaces the March conference text in `../paper/`; the March text and its supplement stay at the v42-conference and v43-post-conference tags (CHANGELOG.md, Paper of Record) |

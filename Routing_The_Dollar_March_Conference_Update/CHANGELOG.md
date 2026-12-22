@@ -206,3 +206,32 @@
 - paper_v25.md and the March supplement are not edited: the current manuscript supersedes them. They still print
   C4's March numbers (pooled r = -0.34 and a monotonic quartile gradient, from the ten-gateway file) and C8's 0/19
   tier changes, where C8's figure, redrawn on Table B2's dimension scores, shows 1/19 (Robinhood).
+
+## Paper of Record
+
+- The package's paper is now v51 in its 20 December 2026 revision, the version SSRN serves for abstract 6267698.
+  ../paper/ carries its PDF and DOCX and the markdown source both were rendered from, byte for byte, with the 28
+  figures that source embeds; ../paper/README.md gives their SHA-256. The repository README's author line, abstract
+  and citation follow that version.
+- The March 2026 conference text retires from main: its PDF and DOCX (in ../paper/ and in this folder), the markdown
+  it was written in (paper_v25.md), its online supplement (both copies) and scripts/build_supplement.py, which built
+  that supplement from paper_v25.md. All of them stay at the v42-conference and v43-post-conference tags, the releases
+  the paper's data statement links.
+- The March text's Exhibit C2 figures (in paper_v25.md and the supplement: an SVB swing of 23.3 pp above all 50
+  placebo windows, whose largest swing was 21.9 pp and mean 13.4 pp) are withdrawn. They reproduce exactly from the
+  placeholder variant A Tier 1 share described under Phase 4 Script Inputs, not from measured data. On the measured
+  daily Tier 1 share the SVB episode does not exceed every placebo window: regen_exhibits.py's C2 (seven-day windows)
+  gives a swing of 44.9 pp at the 96th percentile, with 2 of 50 windows above it, and the paper's Exhibit 23 (15-day
+  windows, phase2_phase3_compute.py, data/processed/placebo_swing_stats.csv) a swing of 51.8 pp at the 94th
+  percentile.
+- scripts/regen_exhibits_20_21_22_30_34.py no longer carries fix_exhibit22, which drew the C2 figure from a hardcoded
+  SVB trajectory and 50 seeded random traces rescaled until their mean swing was 13.4 pp and none reached 23.3 pp.
+  scripts/phase4_regen_exhibits.py no longer writes media/exhibit_placebo_t1_share.png as a text card printing the
+  withdrawn figures.
+- media/exhibit_placebo_t1_share.png is now regen_exhibits.py's C2, drawn from the measured expanded-registry daily
+  Tier 1 share, and data/processed/placebo_analysis.json, which the same run writes, ships beside it with the numbers
+  the figure prints. Its swing annotation now ends left of the SVB line, and its legend moves to the middle of the
+  right edge, so neither covers the other. phase4_robustness.py's C2, the same test on the variant B series with the
+  same results, writes media/exhibit_placebo_t1_share_phase4.png and data/processed/placebo_analysis_phase4.json, so
+  running it no longer replaces the shipped figure or its numbers.
+- scripts/audit_replication_package.py checks for the v51 paper files in ../paper/ in place of the March ones.

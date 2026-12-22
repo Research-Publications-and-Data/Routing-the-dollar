@@ -312,7 +312,9 @@ def task_c2():
     ax2.legend(loc='upper right')
 
     fig.tight_layout()
-    save_fig(fig, 'exhibit_placebo_t1_share.png')
+    # Its own name: media/exhibit_placebo_t1_share.png is regen_exhibits.py's C2 (the same test on the expanded
+    # registry's daily share, with the same results), and this script would otherwise write over it.
+    save_fig(fig, 'exhibit_placebo_t1_share_phase4.png')
 
     results = {
         "metadata": {**metadata(), "data_sources": [TIER_SHARES]},
@@ -334,7 +336,8 @@ def task_c2():
         },
         "placebo_windows": placebo_results,
     }
-    save_json(results, "placebo_analysis.json")
+    # Its own name too: data/processed/placebo_analysis.json is regen_exhibits.py's record of the shipped figure.
+    save_json(results, "placebo_analysis_phase4.json")
     return results
 
 
@@ -889,7 +892,7 @@ def main():
 
     # C2
     pctile = r_c2['placebo']['svb_percentile']
-    print(f"C2      media/exhibit_placebo_t1_share.png              SVB swing: >{pctile:.0f}th percentile")
+    print(f"C2      media/exhibit_placebo_t1_share_phase4.png       SVB swing: >{pctile:.0f}th percentile")
 
     # C4
     pooled_r = r_c4['retention_regression']['pooled']['r']

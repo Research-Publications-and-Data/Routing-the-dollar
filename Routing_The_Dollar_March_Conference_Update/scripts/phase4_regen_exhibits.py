@@ -611,49 +611,9 @@ def exhibit_22_tron_vs_eth():
         print(f"    {ent}: ${val/1e6:.0f}M ({pct:.1f}%) [{tier_label}]")
 
 
-# ═══════════════════════════════════════════════════════════════
-# EXHIBIT C2: Placebo T1 Share (relabel title)
-# ═══════════════════════════════════════════════════════════════
-def exhibit_c2_placebo_relabel():
-    print("\n" + "=" * 60)
-    print("EXHIBIT C2: Placebo T1 Share (relabel)")
-    print("=" * 60)
-    apply_style()
-
-    # The original 12-address data is not available in this clean repo.
-    # The expanded version (C10) was already generated. We regenerate C2
-    # from placebo_swing_stats.csv which has both original and expanded data.
-    # Since we can't regenerate the original 12-address chart, we'll create
-    # a note exhibit directing readers to C10.
-
-    # Actually, try to read placebo_swing_stats to see if original data exists
-    swing = pd.read_csv(DATA_PROC / 'placebo_swing_stats.csv')
-    print(f"  Swing stats columns: {list(swing.columns)}")
-    print(f"  Rows: {len(swing)}")
-
-    # Check if we have the data to reconstruct
-    # The task says "skip if old data unavailable" — the 12-address daily shares
-    # don't exist in this repo. Let's create a minimal relabeled version.
-
-    # Read the existing image and add title overlay is complex without PIL.
-    # Instead, create a simple redirect exhibit.
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    ax.text(0.5, 0.6,
-            'Placebo Analysis of Tier 1 Share Swings\n(Original 12-Address Registry)',
-            ha='center', va='center', fontsize=13, fontweight='bold', color=FED_NAVY,
-            transform=ax.transAxes)
-    ax.text(0.5, 0.4,
-            'SVB swing: 23.3 pp  •  SVB percentile: 100th  •  0/50 placebos exceed\n\n'
-            'Note: This exhibit uses the original 12-address gateway registry.\n'
-            'See Exhibit 32 for the expanded 51-address registry version\n'
-            '(swing: 44.9 pp, 96th percentile, 2/50 placebos exceed).',
-            ha='center', va='center', fontsize=10, color=FED_DARK,
-            transform=ax.transAxes)
-    ax.axis('off')
-    add_source(fig, "Source: Authors' calculations using Dune Analytics data.")
-    save(fig, 'exhibit_placebo_t1_share.png')
-    print("  Created placeholder — original 12-address data not in clean repo")
+# EXHIBIT C2 is not drawn here. This script wrote media/exhibit_placebo_t1_share.png as a text card printing
+# placebo figures that came from a placeholder series, now withdrawn (CHANGELOG.md, Paper of Record).
+# regen_exhibits.py draws that figure from the measured daily Tier 1 share.
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -836,7 +796,6 @@ if __name__ == '__main__':
     exhibit_c2b_event_time()
     exhibit_c3b_cointegration()
     exhibit_22_tron_vs_eth()
-    exhibit_c2_placebo_relabel()
     exhibit_c5_trivariate()
 
     print("\n" + "=" * 60)
@@ -844,7 +803,7 @@ if __name__ == '__main__':
     print("=" * 60)
     for f in ['exhibit_jackknife_stability.png', 'exhibit_cointegration_stability.png',
               'exhibit_event_time_alignment.png', 'exhibit22_tron_vs_eth_comparison.png',
-              'exhibit_placebo_t1_share.png', 'exhibit_trivariate_robustness.png']:
+              'exhibit_trivariate_robustness.png']:
         path = MEDIA / f
         if path.exists():
             size_kb = os.path.getsize(path) / 1024

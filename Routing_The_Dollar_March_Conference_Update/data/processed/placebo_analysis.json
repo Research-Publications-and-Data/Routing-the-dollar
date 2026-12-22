@@ -1,0 +1,18 @@
+{
+  "svb_window": {
+    "start": "2023-03-09",
+    "end": "2023-03-15",
+    "pre_max_t1": 58.1663,
+    "during_min_t1": 13.2242,
+    "swing_pp": 44.9421
+  },
+  "placebo": {
+    "n_windows": 50,
+    "mean_swing": 25.6757,
+    "median_swing": 25.6505,
+    "max_swing": 52.3628,
+    "n_exceeding_svb": 2,
+    "svb_percentile": 96.0
+  },
+  "registry": "expanded_v2 (19 entities, 51 addresses)"
+}
